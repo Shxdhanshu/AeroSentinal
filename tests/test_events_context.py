@@ -36,8 +36,6 @@ class Session:
 TRUCK = dict(color="blue", make="Ford", model="F150")
 
 
-# --- Grouping / no duplicates -------------------------------------------------------------
-
 def test_consecutive_detections_form_one_event():
     s = Session()
     for ts in ["10:00:00", "10:01:00", "10:02:00"]:
@@ -86,23 +84,21 @@ def test_activity_needs_observed_evidence(actions, expected):
     assert classify_activity(s.ctx.events[1]) == expected
 
 
-# --- Closure ------------------------------------------------------------------------------
-
 def test_absent_while_drone_watches_zone_closes_event():
     s = Session()
     s.frame("10:00:00", "main_gate", det("person", "red", "stationary"))
     s.frame("10:01:00", "main_gate", det("person", "red", "stationary"))
-    assert s.frame("10:01:30", "main_gate")["closed"] == []  # one empty frame: possible detector miss
+    assert s.frame("10:01:30", "main_gate")["closed"] == []
     out = s.frame("10:02:00", "main_gate")
     e = s.ctx.events[1]
     assert out["closed"] == [e] and e.close_reason == "absent_in_view"
-    assert e.end_ts == "10:01:00" and e.duration_s == 60  # ends at last sighting, not at closing time
+    assert e.end_ts == "10:01:00" and e.duration_s == 60
 
 
 def test_event_stays_open_while_drone_looks_elsewhere():
     s = Session()
     s.frame("10:00:00", "garage", det("truck", action="stationary", **TRUCK))
-    s.frame("10:01:00", "parking")  # drone looking away: absence unknown
+    s.frame("10:01:00", "parking")
     assert s.ctx.events[1].status == "open"
     s.frame("10:02:00", "garage", det("truck", action="stationary", **TRUCK))
     assert len(s.ctx.events) == 1 and s.ctx.events[1].frame_ids == [1, 3]
@@ -131,8 +127,6 @@ def test_finalize_closes_everything():
     assert closed[0].close_reason == "session_end" and not s.ctx.open_events
 
 
-# --- Repeated appearances / identity evidence ---------------------------------------------
-
 def test_stated_make_model_links_separate_visits():
     s = Session()
     for ts in ["08:00:00", "12:00:00", "15:00:00"]:
@@ -149,7 +143,7 @@ def test_label_only_sightings_never_linked():
     s = Session()
     s.frame("08:00:00", "main_gate", det("person", action="moving"))
     s.frame("12:00:00", "main_gate", det("person", action="moving"))
-    assert len(s.ctx.tracks) == 2  # no evidence they are the same person
+    assert len(s.ctx.tracks) == 2
 
 
 def test_colour_only_link_is_flagged_as_appearance():
@@ -176,8 +170,6 @@ def test_context_for_reports_history():
     c = s.ctx.context_for(s.ctx.events[3])
     assert c["previous_sightings"] == 2 and c["previous_entries"] == 1
 
-
-# --- Timestamps and midnight --------------------------------------------------------------
 
 def test_event_across_midnight():
     s = Session()
@@ -208,8 +200,6 @@ def test_daytime_event_labelled_day():
     assert s.ctx.events[1].time_of_day == "day"
 
 
-# --- Telemetry association ----------------------------------------------------------------
-
 def test_event_uses_telemetry_zone_and_drone_state():
     s = Session()
     s.ctx.process_frame(Frame(1, "10:00:00"), tele("10:00:00", "garage", battery=80), [det("truck", **TRUCK)])
@@ -218,8 +208,6 @@ def test_event_uses_telemetry_zone_and_drone_state():
     assert d["zone"] == "garage"
     assert d["drone"]["start"]["battery"] == 80 and d["drone"]["end"]["battery"] == 79
 
-
-# --- Video mode motion cue ----------------------------------------------------------------
 
 def test_motion_from_boxes():
     shape = (480, 640, 3)
@@ -239,8 +227,6 @@ def test_tracker_id_used_as_identity_in_video_mode():
     assert identity_signature(det("person", track_id=7))[1] == IdentityEvidence.TRACKER_ID
     assert e.actions == ["stationary"] and len(e.frame_ids) == 2
 
-
-# --- Full dataset -------------------------------------------------------------------------
 
 @pytest.fixture(scope="module")
 def day():

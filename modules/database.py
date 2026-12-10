@@ -24,7 +24,7 @@ from modules.models import Alert, Detection, Event, Frame, Telemetry, Track
 
 log = get_logger(__name__)
 
-SCHEMA_VERSION = 2  # bump when tables change; older files are rebuilt (all data is regenerable)
+SCHEMA_VERSION = 2
 TABLES = ["frames_fts", "alerts", "event_frames", "events", "tracks", "detections", "telemetry", "frames", "sessions"]
 
 SCHEMA = """
@@ -119,14 +119,14 @@ class Database:
         if self.db_path != ":memory:":
             Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
         try:
-            self.conn = sqlite3.connect(self.db_path, check_same_thread=False, timeout=30)  # wait out a busy writer
+            self.conn = sqlite3.connect(self.db_path, check_same_thread=False, timeout=30)
         except sqlite3.Error as exc:
             log.error("Could not open database %s: %s", self.db_path, exc)
             raise
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA foreign_keys = ON")
         if self.db_path != ":memory:":
-            self.conn.execute("PRAGMA journal_mode = WAL")  # safe concurrent reads from the dashboard
+            self.conn.execute("PRAGMA journal_mode = WAL")
         self._depth = 0
 
     def __enter__(self) -> Database:
@@ -138,13 +138,12 @@ class Database:
     def close(self) -> None:
         self.conn.close()
 
-    def __del__(self) -> None:  # discarded without close() (e.g. a cleared Streamlit cache): don't leak the file handle
+    def __del__(self) -> None:
         try:
             self.conn.close()
         except Exception:
             pass
 
-    # --- schema & transactions ----------------------------------------------------------
 
     def init_schema(self) -> None:
         try:
@@ -152,7 +151,7 @@ class Database:
             if version != SCHEMA_VERSION and self.table_names():
                 log.warning("Database schema v%s is outdated (need v%s); rebuilding tables.", version, SCHEMA_VERSION)
                 for table in TABLES + ["sessions_old"]:
-                    self.conn.execute(f"DROP TABLE IF EXISTS {table}")  # fixed names, not user input
+                    self.conn.execute(f"DROP TABLE IF EXISTS {table}")
             self.conn.executescript(SCHEMA)
             self.conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
             self.conn.commit()
@@ -183,7 +182,6 @@ class Database:
     def _rows(self, sql: str, params: tuple | list = ()) -> list[dict[str, Any]]:
         return [dict(r) for r in self.conn.execute(sql, params).fetchall()]
 
-    # --- saving -------------------------------------------------------------------------
 
     def save_session(self, session_id: str, source: str = "simulated", start_date: str | None = None) -> None:
         with self.transaction():
@@ -321,7 +319,6 @@ class Database:
                 (status, _now(), session_id, alert_id))
         return cur.rowcount == 1
 
-    # --- frame queries ------------------------------------------------------------------
 
     def _frame_rows(self, where: str, params: list, join: str = "") -> list[dict[str, Any]]:
         sql = (f"SELECT DISTINCT f.* FROM frames f {join} WHERE {where} "
@@ -399,14 +396,13 @@ class Database:
         params: list = [match] + ([session_id] if session_id else []) + [limit]
         return self._rows(sql, params)
 
-    # --- event / alert queries ----------------------------------------------------------
 
     def event_history(self, session_id: str | None = None, track_id: int | None = None, label: str | None = None,
                       zone: str | None = None, activity: str | None = None) -> list[dict]:
         where, params = self._session_clause(session_id, "e")
         for column, value in (("track_id", track_id), ("label", label), ("zone", zone), ("activity", activity)):
             if value is not None:
-                where += f" AND e.{column} = ?"  # column names come from this fixed list only
+                where += f" AND e.{column} = ?"
                 params.append(value)
         rows = self._rows(f"SELECT e.* FROM events e WHERE {where} ORDER BY e.session_id, e.start_abs_s, e.event_id", params)
         for r in rows:

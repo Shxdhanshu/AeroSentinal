@@ -100,7 +100,7 @@ def run_video_analysis(video_path: Path | str, sample_every_s: float | None = No
     zone = zone or config.VIDEO_ZONE
     if zone not in config.ZONES:
         raise ValueError(f"Unknown zone {zone!r}; use one of {config.ZONES}")
-    if frames is None:  # `frames` is passed when replaying a recorded sample (no video decoding needed)
+    if frames is None:
         from modules.video_processor import OpenCVVideoSource
 
         source = OpenCVVideoSource(video_path, sample_every_s=sample_every_s or config.FRAME_SAMPLE_EVERY_S,
@@ -120,7 +120,7 @@ def run_video_analysis(video_path: Path | str, sample_every_s: float | None = No
         tele = telemetry[frame.frame_id]
         update = ctx.process_frame(frame, tele, detections)
         engine.evaluate(frame.frame_id, frame.ts, ctx.clock.last, tele, update, ctx)
-        frame.image = None  # free memory; the jpg is on disk
+        frame.image = None
         frame.image_path = relative_to_root(frame.image_path)
         records.append(FrameRecord(frame, tele, detections, ctx.clock.last, ctx._iso(ctx.clock.last)))
     engine.evaluate(frames[-1].frame_id, frames[-1].ts, ctx.clock.last or 0, None, {"closed": ctx.finalize()}, ctx)
@@ -253,7 +253,7 @@ def inject_frame(db: Database, session_id: str, description: str, zone: str, ts:
     tele = {t["frame_id"]: t for t in db.telemetry(session_id)}
     last = frames[-1]
     ts = ts or format_ts(parse_ts(last["ts"]) + 60)
-    parse_ts(ts)  # validates HH:MM:SS
+    parse_ts(ts)
     prev = tele[last["frame_id"]]
     lat, lon = TelemetrySimulator()._to_latlon(*config.ZONE_OFFSETS_M[zone])
     keep = ("ts", "lat", "lon", "altitude", "speed", "heading", "battery", "zone")
@@ -270,10 +270,10 @@ def inject_frame(db: Database, session_id: str, description: str, zone: str, ts:
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / f"{live_id}.json"
         path.write_text(json.dumps({"name": live_id, "start_date": session["start_date"], "frames": raw}), encoding="utf-8")
-        result = run_analysis(path)  # raises ValueError if the new time is out of order
-    existing = db.alerts(live_id) or db.alerts(session_id)  # first injection: compare with the original session
+        result = run_analysis(path)
+    existing = db.alerts(live_id) or db.alerts(session_id)
     before = {a["alert_id"] for a in existing}
-    with db.transaction():  # rebuilt from scratch: drop old live rows so nothing stale survives
+    with db.transaction():
         db.delete_session(live_id)
         save_analysis(db, result, live_id)
     new_alerts = [a.to_dict() for a in result.alerts.alerts if a.alert_id not in before]

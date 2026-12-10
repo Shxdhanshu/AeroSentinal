@@ -30,8 +30,6 @@ def tagged(frames, tag):
     return [f for f in frames if tag in f["tags"]]
 
 
-# --- Structure ----------------------------------------------------------------------------
-
 def test_at_least_30_frames(data, frames):
     assert len(frames) >= 30 and data["frame_count"] == len(frames)
 
@@ -55,8 +53,6 @@ def test_loads_through_video_source():
     assert len(loaded) >= 30 and loaded[0].ts == "07:58:00"
 
 
-# --- Timestamps ---------------------------------------------------------------------------
-
 def test_datetimes_strictly_increasing(frames):
     times = [datetime.fromisoformat(f["datetime"]) for f in frames]
     assert all(b > a for a, b in zip(times, times[1:]))
@@ -74,8 +70,6 @@ def test_time_of_day_label_correct(frames):
         assert f["time_of_day"] == ("night" if night else "day")
 
 
-# --- Scenario coverage --------------------------------------------------------------------
-
 @pytest.mark.parametrize("tag", ["empty", "people_enter", "people_leave", "gate_person",
                                  "vehicle_enter", "vehicle_leave", "restricted_activity"])
 def test_every_scenario_type_present(frames, tag):
@@ -92,7 +86,7 @@ def test_blue_truck_appears_multiple_times_across_missions(frames):
     assert len(trucks) >= 3
     assert len({f["mission_id"] for f in trucks}) >= 3
     enters = [f for f in trucks if "vehicle_enter" in f["tags"]]
-    assert len(enters) >= 2  # truck came back after leaving
+    assert len(enters) >= 2
     for f in trucks:
         truck = next(o for o in f["objects"] if o["label"] == "truck")
         assert (truck["color"], truck["make"], truck["model"]) == ("blue", "Ford", "F150")
@@ -108,14 +102,12 @@ def test_restricted_activity_happens_in_restricted_zone(frames):
         assert f["location"] in config.RESTRICTED_ZONES
 
 
-# --- Midnight-crossing event --------------------------------------------------------------
-
 def test_event_crosses_midnight(frames):
     event = tagged(frames, "midnight_event")
     dates = {datetime.fromisoformat(f["datetime"]).date() for f in event}
-    assert len(dates) == 2  # starts one day, ends the next
+    assert len(dates) == 2
     ids = [f["frame_id"] for f in event]
-    assert ids == list(range(ids[0], ids[-1] + 1))  # one unbroken run of frames
+    assert ids == list(range(ids[0], ids[-1] + 1))
     assert len({f["mission_id"] for f in event}) == 1
 
 
@@ -124,8 +116,6 @@ def test_person_loiters_at_gate_on_both_sides_of_midnight(frames):
     hours = {datetime.fromisoformat(f["datetime"]).hour for f in gate}
     assert 23 in hours and 0 in hours
 
-
-# --- Description vs ground truth consistency ----------------------------------------------
 
 def test_description_mentions_location(frames):
     words = {"main_gate": "gate", "garage": "garage", "parking": "parking", "restricted_zone": "restricted"}
@@ -151,8 +141,6 @@ def test_object_counts_reasonable(frames):
     assert {"van", "car"} <= counts.keys()
 
 
-# --- Telemetry association ----------------------------------------------------------------
-
 def test_telemetry_matches_frame_time_and_location(frames):
     for f in frames:
         assert f["telemetry"]["ts"] == f["ts"]
@@ -177,8 +165,6 @@ def test_battery_recharges_between_missions(frames):
         levels = [f["telemetry"]["battery"] for f in frames if f["mission_id"] == mission]
         assert levels == sorted(levels, reverse=True)
 
-
-# --- Reproducibility ----------------------------------------------------------------------
 
 def _load_builder():
     spec = importlib.util.spec_from_file_location("build_dataset", config.DATA_DIR / "build_dataset.py")

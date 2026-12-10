@@ -34,8 +34,6 @@ class Detector(ABC):
         """Return detections for one frame (empty list when nothing is found)."""
 
 
-# --- Simulated mode ------------------------------------------------------------------------
-
 NOUN_TO_LABEL: dict[str, str] = {
     **dict.fromkeys(["person", "people", "man", "woman", "guard", "employee", "employees", "courier",
                      "worker", "workers", "driver", "intruder", "visitor"], "person"),
@@ -46,13 +44,11 @@ NOUN_TO_LABEL: dict[str, str] = {
     **dict.fromkeys(["bicycle", "bike"], "bicycle"),
     "cat": "cat", "dog": "dog",
 }
-# Make/model only when the description names it: (tokens) -> (label, make, model)
 KNOWN_MODELS: dict[tuple[str, str], tuple[str, str, str]] = {("ford", "f150"): ("truck", "Ford", "F150")}
 COLORS = {"black", "white", "gray", "grey", "silver", "red", "blue", "green", "yellow", "navy",
           "orange", "brown", "purple"}
 NUMBERS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
 NEGATIONS = {"no", "without"}
-# Verb -> action. Only words that actually say what the object is doing.
 ACTION_WORDS: dict[str, str] = {
     **dict.fromkeys(["entering", "enters", "entered", "arriving", "arrives"], "entering"),
     **dict.fromkeys(["leaving", "leaves", "exiting", "exits", "departing"], "leaving"),
@@ -62,9 +58,9 @@ ACTION_WORDS: dict[str, str] = {
     **dict.fromkeys(["walking", "moving", "pacing", "climbing", "crossing", "running", "stepping",
                      "intruding", "driving"], "moving"),
 }
-DESTINATION_WORDS = {"to", "toward", "towards"}  # "walking to their cars": a destination, not seen in frame
+DESTINATION_WORDS = {"to", "toward", "towards"}
 POSSESSIVES = {"their", "his", "her"}
-OUT_VERBS = {"walking", "walks", "driving", "drives", "going", "heading", "running"}  # "walking out" = leaving
+OUT_VERBS = {"walking", "walks", "driving", "drives", "going", "heading", "running"}
 
 
 class SimulatedDetector(Detector):
@@ -78,7 +74,6 @@ class SimulatedDetector(Detector):
             return []
         tokens = re.findall(r"[a-z0-9]+", frame.description.lower())
         used: set[int] = set()
-        # (index of the noun, last index of the noun phrase, kwargs for _make, count)
         mentions: list[tuple[int, int, dict, int]] = []
 
         for i, tok in enumerate(tokens):
@@ -88,15 +83,14 @@ class SimulatedDetector(Detector):
             if (tok, nxt) in KNOWN_MODELS:
                 label, make, model = KNOWN_MODELS[(tok, nxt)]
                 used.update({i, i + 1})
-                # "Ford F150 pickup truck" is one truck, not three
                 used.update(j for j in range(i + 2, min(i + 4, len(tokens))) if NOUN_TO_LABEL.get(tokens[j]) == label)
                 end = max(j for j in used if j >= i and j < i + 4)
                 mentions.append((i, end, dict(label=label, color=self._color(tokens, i), make=make, model=model), 1))
             elif tok in NOUN_TO_LABEL:
                 if NEGATIONS & set(tokens[max(0, i - 3):i]):
-                    continue  # "no vehicles", "without a car"
+                    continue
                 if i >= 2 and tokens[i - 1] in POSSESSIVES and tokens[i - 2] in DESTINATION_WORDS:
-                    continue  # "walking to their cars": where they are going, not an object in view
+                    continue
                 used.add(i)
                 end = i
                 if tok == "pickup" and nxt in ("truck", "trucks"):
@@ -124,13 +118,11 @@ class SimulatedDetector(Detector):
 
     @staticmethod
     def _color(tokens: list[str], i: int) -> str | None:
-        # colour right before the noun ("silver sedan", "white delivery van") ...
         for t in reversed(tokens[max(0, i - 2):i]):
             if t in NOUN_TO_LABEL:
                 break
             if t in COLORS:
                 return "gray" if t == "grey" else t
-        # ... or clothing after it ("person in black hoodie", "worker in a yellow vest")
         if i + 1 < len(tokens) and tokens[i + 1] == "in":
             for t in tokens[i + 2:i + 4]:
                 if t in COLORS:
@@ -147,8 +139,6 @@ class SimulatedDetector(Detector):
         return Detection(frame_id=frame.frame_id, label=label, attributes=attrs, confidence=1.0)
 
 
-# --- YOLO mode -----------------------------------------------------------------------------
-
 def estimate_color(image: Any, bbox: tuple[int, int, int, int]) -> str | None:
     """Rough dominant colour of the centre of a box (HSV medians). An estimate, not ground truth."""
     import cv2
@@ -158,7 +148,6 @@ def estimate_color(image: Any, bbox: tuple[int, int, int, int]) -> str | None:
         return None
     h, w = image.shape[:2]
     x1, y1, x2, y2 = bbox
-    # use the middle half of the box to avoid background at the edges
     cx1, cy1 = max(0, x1 + (x2 - x1) // 4), max(0, y1 + (y2 - y1) // 4)
     cx2, cy2 = min(w, x2 - (x2 - x1) // 4), min(h, y2 - (y2 - y1) // 4)
     crop = image[cy1:cy2, cx1:cx2]
@@ -190,13 +179,13 @@ class YoloDetector(Detector):
     ) -> None:
         self.conf_threshold = conf_threshold
         self.classes = set(classes)
-        self._prev: list[tuple[int, str, tuple[int, int, int, int]]] = []  # (track_id, label, bbox)
+        self._prev: list[tuple[int, str, tuple[int, int, int, int]]] = []
         self._next_id = 1
         if model is not None:
             self.model = model
         else:
             try:
-                from ultralytics import YOLO  # heavy import, only in YOLO mode
+                from ultralytics import YOLO
             except ImportError as exc:
                 raise ImportError("YOLO mode needs `pip install ultralytics`.") from exc
             try:
@@ -278,8 +267,6 @@ class RecordedDetector(Detector):
     def detect(self, frame: Frame) -> list[Detection]:
         return list(self.by_frame.get(frame.frame_id, []))
 
-
-# --- Structured output ---------------------------------------------------------------------
 
 def detection_record(frame: Frame, detections: list[Detection], mode: str) -> dict[str, Any]:
     """One JSON-ready record per frame; frames with no objects are kept, with an empty list."""

@@ -64,8 +64,6 @@ def offline(db):
     return SecurityAgent(db, llm=LLMClient(api_key=""))
 
 
-# --- Tools --------------------------------------------------------------------------------
-
 def test_tool_search_by_object(offline):
     out = offline.search_frames_by_object("truck", color="blue")
     assert [f["frame_id"] for f in out["frames"]["items"]] == [6, 7, 11, 14, 16, 17, 25, 37, 38]
@@ -122,8 +120,6 @@ def test_only_read_only_tools_exist(offline):
     assert not any(w in n for n in names for w in ("create", "raise", "delete", "update", "save", "set_"))
 
 
-# --- Fallback mode (no API key) -----------------------------------------------------------
-
 def test_missing_key_uses_fallback_with_warning(offline):
     r = offline.ask("What objects were detected?")
     assert r.mode == "fallback" and "LLM_API_KEY" in r.warnings[0]
@@ -162,8 +158,6 @@ def test_fallback_object_not_present(offline):
     assert "no motorcycle" in offline.ask("How many times did a motorcycle appear?").answer
 
 
-# --- LLM mode -----------------------------------------------------------------------------
-
 def test_llm_answers_from_tool_evidence(db):
     fake = FakeLLM([tool("get_object_tracks", object_type="truck", color="blue"),
                     final("Observed: the blue Ford F150 was seen in 9 events and entered at 08:03:00 and 15:31:00.")])
@@ -179,7 +173,7 @@ def test_llm_invented_times_and_frames_are_flagged(db):
                     final("Observed: a person broke in at 13:37:00 (frame 99) and at 23:58:00.")])
     r = SecurityAgent(db, llm=fake).ask("Show high alerts")
     assert any("13:37" in w for w in r.warnings) and any("frame 99" in w for w in r.warnings)
-    assert not any("23:58" in w for w in r.warnings)  # real time from alert #3
+    assert not any("23:58" in w for w in r.warnings)
     assert "unverified" in r.answer
 
 
@@ -229,8 +223,6 @@ def test_history_is_capped(offline):
     assert len(offline.history) == 2 * config.AGENT_HISTORY_TURNS
 
 
-# --- One-sentence summary -----------------------------------------------------------------
-
 def test_summary_fallback_is_one_factual_sentence(offline):
     r = offline.summarize_day()
     assert r.mode == "fallback" and r.answer.count(". ") == 0 and r.answer.endswith(".")
@@ -259,8 +251,6 @@ def test_agent_needs_a_session(tmp_path):
     with pytest.raises(ValueError):
         SecurityAgent(empty, llm=LLMClient(api_key=""))
 
-
-# --- LLM client ---------------------------------------------------------------------------
 
 class FakeResponse(io.BytesIO):
     def __enter__(self):

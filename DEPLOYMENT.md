@@ -37,13 +37,13 @@ Run in PowerShell from the project folder. Commits use your own Git name and ema
 ```powershell
 cd "D:\Mech-Project\company assignment\aerosentinel"
 git init
-git config user.name  "Sanidhya Jindal"
+git config user.name  "Shudhanshu Dhakrey"
 git config user.email "your-github-email@example.com"
 git add .
 git status            # check: no .env, no .streamlit/secrets.toml, no .venv, no database/*.db, no *.pt
 git commit -m "AeroSentinel: agentic drone security analyst"
 git branch -M main
-git remote add origin https://github.com/Sanidhya-Jindal/aerosentinel.git   # create the empty repo on GitHub first
+git remote add origin https://github.com/Shxdhanshu/AeroSentinal.git   # create the empty repo on GitHub first
 git push -u origin main
 ```
 
@@ -57,7 +57,7 @@ from git history.
 
 1. Open https://share.streamlit.io and sign in with GitHub.
 2. Click **Create app** (older screens say **New app**) and pick deploying from a GitHub repo.
-3. Repository `Sanidhya-Jindal/aerosentinel`, branch `main`, main file path `app.py`.
+3. Repository `Shxdhanshu/AeroSentinal`, branch `main`, main file path `app.py`.
 4. Optional: choose a custom subdomain, e.g. `aerosentinel`.
 5. Open **Advanced settings**:
    - **Python version: 3.12.** Choose it here. Community Cloud ignores `runtime.txt` and `.python-version`,

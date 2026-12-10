@@ -65,7 +65,7 @@ def _cap(items: list, limit: int = config.AGENT_MAX_ITEMS) -> dict[str, Any]:
 class AgentAnswer:
     question: str
     answer: str
-    mode: str  # "llm" | "fallback"
+    mode: str
     tool_calls: list[dict[str, Any]] = field(default_factory=list)
     evidence: dict[str, Any] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
@@ -79,8 +79,8 @@ class SecurityAgent:
         if not self.session_id:
             raise ValueError("No sessions in the database; run the pipeline first.")
         self.llm = llm or LLMClient()
-        self.history: list[dict[str, str]] = []  # past user/assistant turns for follow-ups
-        self.focus: dict[str, str | None] = {}  # last object/zone discussed, for "it"/"there" follow-ups
+        self.history: list[dict[str, str]] = []
+        self.focus: dict[str, str | None] = {}
         self.tools: dict[str, Callable[..., dict]] = {
             "search_frames_by_object": self.search_frames_by_object,
             "search_frames_by_time": self.search_frames_by_time,
@@ -91,9 +91,6 @@ class SecurityAgent:
             "get_monitoring_summary": self.get_monitoring_summary,
         }
 
-    # ======================================================================================
-    # Tools (read-only)
-    # ======================================================================================
 
     def _event_frame_map(self) -> dict[int, list[int]]:
         rows = self.db.conn.execute(
@@ -228,9 +225,6 @@ class SecurityAgent:
             "note": "tracked_objects_by_type counts label-only sightings separately, so people may be over-counted.",
         }
 
-    # ======================================================================================
-    # Tool schemas for the LLM
-    # ======================================================================================
 
     @staticmethod
     def tool_schemas() -> list[dict[str, Any]]:
@@ -268,13 +262,10 @@ class SecurityAgent:
             return tool(**args)
         except (TypeError, ValueError) as exc:
             return {"error": f"Bad arguments for {name}: {exc}"}
-        except Exception as exc:  # database or unexpected error: report it to the LLM, never crash the chat
+        except Exception as exc:
             log.exception("Tool %s failed", name)
             return {"error": f"{name} failed: {exc.__class__.__name__}"}
 
-    # ======================================================================================
-    # Answering
-    # ======================================================================================
 
     def ask(self, question: str) -> AgentAnswer:
         question = question.strip()
@@ -320,7 +311,7 @@ class SecurityAgent:
                     messages.append({"role": "tool", "tool_call_id": call.id,
                                      "content": json.dumps(output, default=str)})
                 continue
-            if not result.tool_calls and not nudged:  # evidence first: insist once
+            if not result.tool_calls and not nudged:
                 nudged = True
                 messages.append({"role": "user", "content": "Call a tool to get evidence from the database first."})
                 continue
@@ -353,9 +344,6 @@ class SecurityAgent:
                 missing.append(f"frame {m.group(1)}")
         return [f"unverified: {x}" for x in dict.fromkeys(missing)]
 
-    # ======================================================================================
-    # Rule-based fallback (no LLM): same tools, templated answers
-    # ======================================================================================
 
     @staticmethod
     def _parse_object(q: str) -> tuple[str | None, str | None]:
@@ -384,7 +372,7 @@ class SecurityAgent:
         label, color = self._parse_object(q)
         zone = self._parse_zone(q)
         words = set(re.findall(r"[a-z]+", q))
-        if not label and not zone and words & PRONOUNS and self.focus:  # follow-up: "when did it leave?"
+        if not label and not zone and words & PRONOUNS and self.focus:
             label, color, zone = self.focus.get("label"), self.focus.get("color"), self.focus.get("zone")
             ans.warnings.append(f"Follow-up: using '{' '.join(x for x in (color, label or zone) if x)}' from the previous question.")
         if label or zone:
@@ -543,9 +531,6 @@ class SecurityAgent:
             text += "\n\nMost serious alerts:\n" + "\n".join(self._alert_lines(s["top_alerts"]))
         return text
 
-    # ======================================================================================
-    # One-sentence summary
-    # ======================================================================================
 
     @staticmethod
     def _summary_sentence(s: dict) -> str:
@@ -553,7 +538,7 @@ class SecurityAgent:
         parts = [f"{s['frames']} frames from {s['first_frame']} to {s['last_frame']} across {len(s['zones'])} zones"]
         for v in s["repeat_vehicles"]:
             if v["entries"] < config.REPEAT_VEHICLE_MIN_ENTRIES:
-                continue  # one visit seen in two zones is not a repeat
+                continue
             name = " ".join(str(x) for x in (v["attributes"].get("color"), v["attributes"].get("make"),
                                               v["attributes"].get("model")) if x)
             parts.append(f"a {name} {v['object']} entered {v['entries']} times and left {v['exits']} times")

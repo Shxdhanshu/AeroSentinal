@@ -3,7 +3,6 @@ from pathlib import Path
 
 import pytest
 
-# Make project root importable (config, modules, dashboard) when running pytest from anywhere.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 

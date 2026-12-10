@@ -19,20 +19,20 @@ class Activity(str, Enum):
     """What one object did over a whole event."""
     ENTERING = "entering"
     LEAVING = "leaving"
-    PASSING_THROUGH = "passing_through"  # entered and left within one event
-    LOITERING = "loitering"  # person staying in one zone for a long time
-    PARKED = "parked"  # stationary vehicle
+    PASSING_THROUGH = "passing_through"
+    LOITERING = "loitering"
+    PARKED = "parked"
     STATIONARY = "stationary"
     MOVING = "moving"
-    PRESENT = "present"  # seen, but not enough evidence to say more
+    PRESENT = "present"
 
 
 class IdentityEvidence(str, Enum):
     """How confident we are that two sightings are the same real object."""
-    STATED_MAKE_MODEL = "stated_make_model"  # e.g. "blue Ford F150" written in the description
-    TRACKER_ID = "tracker_id"  # same YOLO tracker id (video mode)
-    APPEARANCE = "appearance"  # same label + colour only; could be a different object
-    NONE = "none"  # label only; never linked across separate events
+    STATED_MAKE_MODEL = "stated_make_model"
+    TRACKER_ID = "tracker_id"
+    APPEARANCE = "appearance"
+    NONE = "none"
 
 
 class Severity(str, Enum):
@@ -49,13 +49,13 @@ class Severity(str, Enum):
 @dataclass
 class Frame:
     frame_id: int
-    ts: str  # "HH:MM:SS" within the simulated day
-    description: str = ""  # text in simulated mode, auto-generated in YOLO mode
+    ts: str
+    description: str = ""
     image_path: str | None = None
-    source: str = "simulated"  # "simulated" or "video"
-    frame_number: int | None = None  # index in the original video (video mode)
-    video_time_s: float | None = None  # seconds from the start of the video (video mode)
-    image: Any = field(default=None, repr=False, compare=False)  # BGR numpy array (video mode)
+    source: str = "simulated"
+    frame_number: int | None = None
+    video_time_s: float | None = None
+    image: Any = field(default=None, repr=False, compare=False)
 
 
 @dataclass
@@ -63,11 +63,11 @@ class Telemetry:
     ts: str
     lat: float
     lon: float
-    altitude: float  # metres above ground
-    speed: float  # metres per second
-    heading: float  # degrees, 0 = north, clockwise
-    battery: float  # percent
-    zone: str  # current monitoring location
+    altitude: float
+    speed: float
+    heading: float
+    battery: float
+    zone: str
     frame_id: int | None = None
 
 
@@ -85,7 +85,7 @@ class Detection:
 class Observation:
     """One sighting of one object in one frame, with where the drone was."""
     frame_id: int
-    abs_s: int  # seconds since midnight of the session's first day (keeps counting past midnight)
+    abs_s: int
     ts: str
     zone: str
     label: str
@@ -93,7 +93,7 @@ class Observation:
     confidence: float
     bbox: tuple[int, int, int, int] | None
     telemetry: Telemetry | None
-    det_index: int | None = None  # position of the detection in its frame (links detections to events)
+    det_index: int | None = None
 
 
 @dataclass
@@ -106,11 +106,11 @@ class Event:
     attributes: dict[str, Any]
     identity_evidence: IdentityEvidence
     observations: list[Observation] = field(default_factory=list, repr=False)
-    status: str = "open"  # "open" | "closed"
-    close_reason: str | None = None  # "absent_in_view" | "gap_timeout" | "zone_change" | "session_end"
+    status: str = "open"
+    close_reason: str | None = None
     activity: Activity = Activity.PRESENT
     time_of_day: str = "day"
-    start_dt: str | None = None  # ISO datetime when the session date is known
+    start_dt: str | None = None
     end_dt: str | None = None
 
     @property
@@ -176,7 +176,7 @@ class Track:
     entry_count: int = 0
     exit_count: int = 0
     observed_frames: int = 0
-    last_direction: str | None = field(default=None, repr=False)  # "in" / "out", to avoid double counting
+    last_direction: str | None = field(default=None, repr=False)
     last_direction_s: int = field(default=0, repr=False)
 
     def to_dict(self) -> dict[str, Any]:
@@ -194,17 +194,17 @@ class Track:
 class Alert:
     alert_id: int
     ts: str
-    dt: str | None  # ISO datetime when the session date is known
-    category: str  # = rule id, e.g. "night_gate_loitering"
+    dt: str | None
+    category: str
     severity: Severity
-    location: str  # zone
-    event_id: int | None  # None for drone-health alerts
+    location: str
+    event_id: int | None
     track_id: int | None
     frame_id: int | None
     title: str
-    explanation: str  # why the rule fired, with the observed values
+    explanation: str
     recommended_action: str
-    evidence: dict[str, Any] = field(default_factory=dict)  # numbers the rule compared
+    evidence: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         d = {k: getattr(self, k) for k in self.__dataclass_fields__}

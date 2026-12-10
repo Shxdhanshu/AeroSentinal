@@ -17,7 +17,7 @@ SEV_COLOR = {"CRITICAL": "#EF4444", "HIGH": "#F97316", "MEDIUM": "#EAB308", "LOW
 SEVERITIES = ["CRITICAL", "HIGH", "MEDIUM", "LOW"]
 ACTIVITY_COLOR = {"entering": "#22C55E", "leaving": "#A855F7", "passing_through": "#14B8A6", "loitering": "#EF4444",
                   "parked": "#64748B", "stationary": "#94A3B8", "moving": "#3B82F6", "present": "#475569"}
-PAGES: dict[str, Any] = {}  # filled by app.py so pages can link to each other
+PAGES: dict[str, Any] = {}
 log = get_logger(__name__)
 
 CSS = """
@@ -117,9 +117,9 @@ def show_image(path: str | None, caption: str | None = None) -> bool:
     if not path:
         return False
     p = Path(path)
-    p = p if p.is_absolute() else config.ROOT_DIR / p  # stored relative to the project root
+    p = p if p.is_absolute() else config.ROOT_DIR / p
     try:
-        p.resolve().relative_to(config.ROOT_DIR.resolve())  # only serve files from inside the project
+        p.resolve().relative_to(config.ROOT_DIR.resolve())
     except ValueError:
         return False
     if p.exists():
@@ -127,8 +127,6 @@ def show_image(path: str | None, caption: str | None = None) -> bool:
         return True
     return False
 
-
-# --- data access ------------------------------------------------------------------------
 
 @st.cache_resource
 def _ensure_schema(path: str) -> bool:
@@ -139,7 +137,7 @@ def _ensure_schema(path: str) -> bool:
         if not db.sessions():
             try:
                 seed_samples(db)
-            except Exception:  # the app still opens; the sidebar button can retry
+            except Exception:
                 log.exception("Loading the bundled samples failed")
     return True
 

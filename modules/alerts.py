@@ -51,7 +51,6 @@ class AlertEngine:
         self._episode: dict[str, str | None] = {"altitude": None, "battery": None}
         self._last_battery: float | None = None
 
-    # --- public -------------------------------------------------------------------------
 
     def evaluate(self, frame_id: int | None, ts: str, abs_s: int, telemetry: Telemetry | None,
                  update: dict[str, list[Event]], ctx: ContextManager) -> list[Alert]:
@@ -69,7 +68,6 @@ class AlertEngine:
             self._low_battery(telemetry, frame_id, ts, abs_s)
         return self.alerts[before:]
 
-    # --- helpers ------------------------------------------------------------------------
 
     def _rule(self, name: str) -> dict[str, Any] | None:
         rule = self.rules.get(name)
@@ -115,7 +113,6 @@ class AlertEngine:
     def _track_alerts(self, track_id: int, categories: set[str]) -> list[Alert]:
         return [a for a in self.alerts if a.track_id == track_id and a.category in categories]
 
-    # --- rule 1: night loitering at the gate --------------------------------------------
 
     def _night_gate_loitering(self, event: Event, frame_id, ts, abs_s) -> None:
         rule = self._rule("night_gate_loitering")
@@ -146,7 +143,6 @@ class AlertEngine:
                       "min_frames": rule["min_frames"], "event_start": night_obs[0].ts, "label": event.label},
         )
 
-    # --- rule 2: restricted zone entry --------------------------------------------------
 
     def _restricted_zone_entry(self, event: Event, frame_id, ts, abs_s) -> None:
         rule = self._rule("restricted_zone_entry")
@@ -174,7 +170,7 @@ class AlertEngine:
         if ("restricted_zone_entry", event.event_id) in self._fired:
             return
         if self._recent_duplicate("restricted_zone_entry", event, severity, abs_s):
-            self._fired.add(("restricted_zone_entry", event.event_id))  # same intruder re-entering view
+            self._fired.add(("restricted_zone_entry", event.event_id))
             return
         if event.label != "person":
             action = action.replace("keep the drone on the person", "keep the drone on the vehicle")
@@ -189,7 +185,6 @@ class AlertEngine:
                       "identity_evidence": event.identity_evidence.value},
         )
 
-    # --- rule 3: repeated vehicle -------------------------------------------------------
 
     def _repeated_vehicle(self, event: Event, ctx: ContextManager, frame_id, ts, abs_s) -> None:
         rule = self._rule("repeated_vehicle")
@@ -218,7 +213,6 @@ class AlertEngine:
                       "identity_evidence": track.identity_evidence.value},
         )
 
-    # --- rule 5a: vehicle moving at night -----------------------------------------------
 
     def _night_vehicle_movement(self, event: Event, frame_id, ts, abs_s) -> None:
         rule = self._rule("night_vehicle_movement")
@@ -232,7 +226,7 @@ class AlertEngine:
         recent_same = [a for a in self._track_alerts(event.track_id, {"night_vehicle_movement"})
                        if abs_s - a.evidence["abs_s"] <= window]
         if recent_same:
-            return  # same trip already alerted (e.g. seen in parking, then at the gate)
+            return
         related = [a for a in self.alerts if a.category in ("night_gate_loitering", "restricted_zone_entry")
                    and a.severity.rank >= Severity.HIGH.rank and abs_s - a.evidence["abs_s"] <= window]
         who = _describe(event)
@@ -257,7 +251,6 @@ class AlertEngine:
                       "correlation_window_s": window},
         )
 
-    # --- rule 4: unsafe altitude (drone safety) -----------------------------------------
 
     def _unsafe_altitude(self, t: Telemetry, frame_id, ts, abs_s) -> None:
         rule = self._rule("unsafe_altitude")
@@ -265,11 +258,11 @@ class AlertEngine:
             return
         alt = t.altitude
         if rule["min_m"] <= alt <= rule["max_m"]:
-            self._episode["altitude"] = None  # back to safe: re-arm
+            self._episode["altitude"] = None
             return
         level = "CRITICAL" if alt < rule["critical_below_m"] else rule["severity"]
         if self._episode["altitude"] == level:
-            return  # same unsafe episode, same level: no duplicate
+            return
         self._episode["altitude"] = level
         side = "below" if alt < rule["min_m"] else "above"
         self._raise(
@@ -285,14 +278,13 @@ class AlertEngine:
                       "critical_below_m": rule["critical_below_m"]},
         )
 
-    # --- rule 5b: low battery (drone safety) --------------------------------------------
 
     def _low_battery(self, t: Telemetry, frame_id, ts, abs_s) -> None:
         rule = self._rule("low_battery")
         if not rule:
             return
         if self._last_battery is not None and t.battery > self._last_battery:
-            self._episode["battery"] = None  # recharged: new mission, re-arm
+            self._episode["battery"] = None
         self._last_battery = t.battery
         if t.battery >= rule["warn_pct"]:
             return
@@ -311,7 +303,6 @@ class AlertEngine:
             evidence={"battery_pct": t.battery, "warn_pct": rule["warn_pct"], "critical_pct": rule["critical_pct"]},
         )
 
-    # --- summaries ----------------------------------------------------------------------
 
     def summary(self) -> dict[str, Any]:
         return {

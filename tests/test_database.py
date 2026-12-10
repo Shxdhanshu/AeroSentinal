@@ -41,8 +41,6 @@ def alert(alert_id=1, severity="HIGH", abs_s=100):
                  title="t", explanation="e", recommended_action="r", evidence={"abs_s": abs_s})
 
 
-# --- Schema & persistence -----------------------------------------------------------------
-
 def test_all_tables_and_indexes_exist(db):
     assert {"sessions", "frames", "telemetry", "detections", "tracks", "events", "event_frames", "alerts",
             "frames_fts"} <= set(db.table_names())
@@ -64,7 +62,7 @@ def test_data_survives_restart(tmp_path, result):
         save_analysis(first, result)
         first.set_alert_status(S, 3, "acknowledged")
     with Database(path) as second:
-        second.init_schema()  # app restart: schema already current, nothing dropped
+        second.init_schema()
         assert second.counts(S)["frames"] == 41
         assert 3 not in [a["alert_id"] for a in second.active_alerts(S)]
 
@@ -81,8 +79,6 @@ def test_outdated_schema_is_rebuilt(tmp_path):
         assert "severity_rank" in cols and "threat_score" not in cols
         assert d.conn.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION
 
-
-# --- Saving + duplicate safety ------------------------------------------------------------
 
 def test_save_frame_twice_updates_not_duplicates(db):
     db.save_session("s")
@@ -108,7 +104,7 @@ def test_save_alert_upsert_keeps_status(db):
     db.save_session("s")
     db.save_alert("s", alert())
     db.set_alert_status("s", 1, "acknowledged")
-    db.save_alert("s", alert())  # pipeline re-run
+    db.save_alert("s", alert())
     rows = db.alerts("s")
     assert len(rows) == 1 and rows[0]["status"] == "acknowledged"
 
@@ -119,7 +115,7 @@ def test_rerunning_scenario_is_idempotent(db):
     assert first == second == {"frames": 41, "telemetry": 41, "detections": 35, "events": 25,
                                "tracks": 13, "alerts": 5}
     links = db.conn.execute("SELECT COUNT(*) FROM event_frames WHERE session_id = ?", (S,)).fetchone()[0]
-    assert links == first["detections"]  # every detection belongs to exactly one event
+    assert links == first["detections"]
     unlinked = db.conn.execute("SELECT COUNT(*) FROM detections WHERE session_id = ? AND event_id IS NULL", (S,))
     assert unlinked.fetchone()[0] == 0
 
@@ -137,12 +133,10 @@ def test_sessions_are_isolated_and_deletable(db, result):
     save_analysis(db, result, "run_a")
     save_analysis(db, result, "run_b")
     assert len(db.frames_by_object("truck", "run_a")) == 9
-    assert len(db.frames_by_object("truck")) == 18  # all sessions
+    assert len(db.frames_by_object("truck")) == 18
     db.delete_session("run_a")
     assert db.counts("run_a")["frames"] == 0 and db.counts("run_b")["frames"] == 41
 
-
-# --- Frame search -------------------------------------------------------------------------
 
 def test_get_frame_by_id_has_everything(day):
     f = day.get_frame(30, S)
@@ -159,7 +153,7 @@ def test_get_missing_frame_returns_none(day):
 
 def test_frames_by_object(day):
     assert [f["frame_id"] for f in day.frames_by_object("truck", S)] == [6, 7, 11, 14, 16, 17, 25, 37, 38]
-    assert [f["frame_id"] for f in day.frames_by_object("VAN", S)] == [9, 10, 13]  # case-insensitive
+    assert [f["frame_id"] for f in day.frames_by_object("VAN", S)] == [9, 10, 13]
     assert len(day.frames_by_object("person", S, color="black")) == 10
     assert day.frames_by_object("helicopter", S) == []
 
@@ -170,7 +164,7 @@ def test_frames_by_clock_time(day):
 
 def test_frames_by_clock_time_across_midnight(day):
     frames = day.frames_between("23:58:00", "00:02:00", S)
-    assert [f["frame_id"] for f in frames] == [30, 31, 32, 33, 34]  # ordered by real time, not by text
+    assert [f["frame_id"] for f in frames] == [30, 31, 32, 33, 34]
 
 
 def test_frames_by_iso_datetime(day):
@@ -200,8 +194,6 @@ def test_text_search(day):
     assert day.search_text("", S) == []
 
 
-# --- Events & alerts ----------------------------------------------------------------------
-
 def test_event_history_for_track(day):
     truck = day.get_tracks(S, label="truck")[0]
     assert truck["entry_count"] == 2 and truck["zones_visited"] == ["main_gate", "garage", "parking"]
@@ -220,7 +212,7 @@ def test_event_history_filters(day):
 def test_active_alerts_sorted_by_severity(day):
     rows = day.active_alerts(S)
     assert [r["severity"] for r in rows] == ["CRITICAL", "CRITICAL", "HIGH", "MEDIUM", "LOW"]
-    assert rows[0]["abs_s"] > rows[1]["abs_s"]  # newest first within a severity
+    assert rows[0]["abs_s"] > rows[1]["abs_s"]
     assert [r["severity"] for r in day.active_alerts(S, min_severity="HIGH")] == ["CRITICAL", "CRITICAL", "HIGH"]
 
 
@@ -234,11 +226,9 @@ def test_acknowledged_alerts_leave_active_list(day):
         day.active_alerts(S, min_severity="EXTREME")
 
 
-# --- SQL injection safety -----------------------------------------------------------------
-
 @pytest.mark.parametrize("evil", ["truck' OR '1'='1", "x'; DROP TABLE frames; --"])
 def test_inputs_are_parameterised(day, evil):
     assert day.frames_by_object(evil, S) == []
     assert day.frames_by_location(evil, S) == []
     assert day.event_history(S, zone=evil) == []
-    assert day.counts(S)["frames"] == 41  # tables intact
+    assert day.counts(S)["frames"] == 41

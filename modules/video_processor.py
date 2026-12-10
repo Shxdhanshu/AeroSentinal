@@ -46,7 +46,7 @@ class OpenCVVideoSource:
             raise ValueError("sample_every_s must be > 0")
         if max_frames <= 0:
             raise ValueError("max_frames must be > 0")
-        from modules.telemetry import parse_ts  # validates HH:MM:SS
+        from modules.telemetry import parse_ts
 
         self.video_path = Path(video_path)
         self.sample_every_s = sample_every_s
@@ -88,7 +88,7 @@ class OpenCVVideoSource:
             while kept < self.max_frames:
                 ok, image = cap.read()
                 if not ok:
-                    break  # end of video (or unreadable frame at the end)
+                    break
                 if frame_number % step == 0:
                     video_time_s = round(frame_number / self.fps, 3)
                     image_path = None

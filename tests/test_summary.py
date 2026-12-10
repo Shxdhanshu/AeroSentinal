@@ -43,8 +43,6 @@ def report(db):
     return SessionSummarizer(db, llm=LLMClient(api_key="")).build()
 
 
-# --- Sections -----------------------------------------------------------------------------
-
 def test_period_and_missions(report):
     p = report.period
     assert (p["frames"], p["missions"], p["crosses_midnight"]) == (41, 5, True)
@@ -106,8 +104,6 @@ def test_telemetry_observations(report):
     assert sum(t["coverage_by_zone"].values()) == 41 and t["drone_alerts"] == []
 
 
-# --- Timeline -----------------------------------------------------------------------------
-
 def test_timeline_is_chronological_across_midnight(report):
     dts = [i["dt"] for i in report.timeline]
     assert dts == sorted(dts) and dts[-1].startswith("2026-12-10")
@@ -121,10 +117,8 @@ def test_timeline_includes_every_alert_and_key_events(report):
 
 
 def test_timeline_skips_routine_parked_events(report):
-    assert "event 3" not in [i["ref"] for i in report.timeline]  # truck parked at garage
+    assert "event 3" not in [i["ref"] for i in report.timeline]
 
-
-# --- Executive summary --------------------------------------------------------------------
 
 def test_deterministic_summary_covers_key_facts(report):
     s = report.executive_summary
@@ -148,9 +142,9 @@ def test_llm_summary_used_when_it_matches_facts(db):
 
 
 @pytest.mark.parametrize("bad", [
-    "A burglary happened at 03:15.",                    # invented time
-    "The drone indexed 412 frames and saw 17 trucks.",  # invented numbers
-    "",                                                 # empty
+    "A burglary happened at 03:15.",
+    "The drone indexed 412 frames and saw 17 trucks.",
+    "",
 ])
 def test_llm_summary_rejected_when_not_supported(db, bad):
     r = SessionSummarizer(db, llm=FakeLLM(bad)).build()
@@ -169,11 +163,9 @@ def test_needs_a_session(tmp_path):
         SessionSummarizer(empty, llm=LLMClient(api_key=""))
 
 
-# --- Export and app -----------------------------------------------------------------------
-
 def test_markdown_has_all_sections(report):
     md = to_markdown(report)
     for heading in ["Executive summary", "Significant events (chronological)", "Vehicles", "People",
                     "Locations", "Suspicious events", "Alerts", "Drone telemetry"]:
         assert f"## {heading}" in md
-    assert "['" not in md  # no raw Python lists
+    assert "['" not in md

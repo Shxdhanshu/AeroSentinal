@@ -15,8 +15,6 @@ def records():
     return TelemetrySimulator().generate()
 
 
-# --- Valid telemetry generation ---------------------------------------------------------
-
 def test_generates_at_least_30_records(records):
     assert len(records) >= 30
 
@@ -34,7 +32,6 @@ def test_all_monitoring_locations_visited(records):
 
 
 def test_position_stays_near_property(records):
-    # every point within ~150 m of the property origin
     for r in records:
         assert abs(r.lat - config.SIM_BASE_LAT) < 0.0015
         assert abs(r.lon - config.SIM_BASE_LON) < 0.0015
@@ -48,12 +45,10 @@ def test_same_seed_gives_same_output():
 
 def test_speed_jumps_when_changing_zone(records):
     fpz = config.SIM_FRAMES_PER_ZONE
-    moving = records[fpz]  # first frame in the second zone
+    moving = records[fpz]
     hovering = records[fpz + 1]
     assert moving.speed > hovering.speed
 
-
-# --- Correct timestamps -----------------------------------------------------------------
 
 def test_timestamps_start_at_config_and_step_by_interval(records):
     assert records[0].ts == config.SIM_START_TIME
@@ -64,7 +59,7 @@ def test_timestamps_start_at_config_and_step_by_interval(records):
 
 def test_timestamps_wrap_past_midnight(records):
     tss = [r.ts for r in records]
-    assert "00:00:00" in tss  # default run crosses midnight
+    assert "00:00:00" in tss
     gaps = elapsed_seconds(tss)
     assert all(b > a for a, b in zip(gaps, gaps[1:]))
 
@@ -78,8 +73,6 @@ def test_bad_timestamp_rejected(bad):
     with pytest.raises(ValueError):
         parse_ts(bad)
 
-
-# --- Valid altitude and battery values --------------------------------------------------
 
 def test_altitude_within_safe_range(records):
     lo, hi = config.SAFE_ALTITUDE_RANGE_M
@@ -106,8 +99,6 @@ def test_invalid_config_rejected(kwargs):
         TelemetryConfig(**kwargs)
 
 
-# --- Frame-to-telemetry association -----------------------------------------------------
-
 def test_one_telemetry_record_per_frame_with_matching_ts():
     frames = list(SimulatedVideoSource(SCENARIO).frames())
     tele = TelemetrySimulator().for_frames(frames)
@@ -123,7 +114,7 @@ def test_frame_descriptions_match_telemetry_zone():
     keywords = {"main_gate": "gate", "garage": "garage", "parking": "parking", "restricted_zone": "restricted"}
     for f in frames:
         word = keywords[tele[f.frame_id].zone]
-        if "Ford F150 entering" not in f.description:  # vehicle seen at gate during gate watch
+        if "Ford F150 entering" not in f.description:
             assert word in f.description.lower(), (f.frame_id, f.description)
 
 
@@ -139,8 +130,6 @@ def test_empty_frames_rejected():
     with pytest.raises(ValueError):
         TelemetrySimulator().for_frames([])
 
-
-# --- Zone overrides and recharge (used by the frame dataset) ----------------------------
 
 def test_zone_override_is_followed():
     zones = ["garage", "restricted_zone", "main_gate"]

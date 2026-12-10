@@ -20,7 +20,7 @@ def main() -> None:
     frames_dir = OUT_DIR / "video_frames"
     frames_dir.mkdir(parents=True, exist_ok=True)
     result = run_video_analysis(config.DATA_DIR / "videos" / "sample_property.mp4", zone=ZONE, start_time=START)
-    for r in result.frames:  # move frame images next to the sample so they are committed with it
+    for r in result.frames:
         src = config.ROOT_DIR / r.frame.image_path
         dst = frames_dir / Path(r.frame.image_path).name
         shutil.copyfile(src, dst)

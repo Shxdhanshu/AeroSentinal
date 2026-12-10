@@ -68,8 +68,8 @@ class SessionReport:
     timeline: list[dict[str, Any]]
     activity_log: list[dict[str, Any]] = field(default_factory=list)
     executive_summary: str = ""
-    one_liner: str = ""  # one-sentence summary of the whole video/session
-    summary_mode: str = "deterministic"  # "deterministic" | "llm"
+    one_liner: str = ""
+    summary_mode: str = "deterministic"
     one_liner_mode: str = "deterministic"
     warnings: list[str] = field(default_factory=list)
 
@@ -89,7 +89,6 @@ class SessionSummarizer:
             raise ValueError("No sessions in the database; run the pipeline first.")
         self.llm = llm or LLMClient()
 
-    # --- evidence ----------------------------------------------------------------------
 
     def _load(self) -> dict[str, Any]:
         sid = self.session_id
@@ -107,7 +106,6 @@ class SessionSummarizer:
         return {"frames": frames, "events": events, "tracks": self.db.get_tracks(sid), "alerts": alerts,
                 "telemetry": self.db.telemetry(sid), "labels": self.db.label_counts(sid)}
 
-    # --- sections ----------------------------------------------------------------------
 
     @staticmethod
     def _period(frames: list[dict], telemetry: list[dict]) -> dict[str, Any]:
@@ -267,7 +265,6 @@ class SessionSummarizer:
                 "text": a["title"], "frames": [a["frame_id"]] if a["frame_id"] else []}))
         return [i for _, _, i in sorted(items, key=lambda x: (x[0], -x[1]))]
 
-    # --- report ------------------------------------------------------------------------
 
     def build(self, use_llm: bool = True) -> SessionReport:
         d = self._load()

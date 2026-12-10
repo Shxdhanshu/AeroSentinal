@@ -22,8 +22,6 @@ JUNIT = REPORTS / "junit.xml"
 BEFORE = REPORTS / "junit_before_fixes.xml"
 OUT = REPORTS / "TEST_REPORT.md"
 
-# Root cause and fix for each failure found during the audit (written by the developer; the
-# pass/fail columns next to them are read from the two JUnit files, not from this text).
 FIX_NOTES = {
     "test_telemetry_rejects_out_of_order_times":
         "elapsed_seconds() treated any backwards step (10:00 -> 09:59) as midnight and added 24 h. Now only a "

@@ -16,9 +16,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import config  # noqa: E402
-from modules.models import Frame  # noqa: E402
-from modules.telemetry import TelemetryConfig, TelemetrySimulator  # noqa: E402
+import config
+from modules.models import Frame
+from modules.telemetry import TelemetryConfig, TelemetrySimulator
 
 OUTPUT_PATH = config.SCENARIO_DIR / "aerosentinel_day.json"
 START_DATE = "2026-12-09"
@@ -32,8 +32,6 @@ def obj(label: str, activity: str, color: str | None = None, make: str | None = 
 
 TRUCK = dict(color="blue", make="Ford", model="F150")
 
-# Each mission: (mission_id, name, start "YYYY-MM-DD HH:MM:SS", seconds between frames, scenes)
-# Each scene:   (location, description, objects, frame activity, tags)
 MISSIONS: list[tuple] = [
     ("M1", "Morning patrol", f"{START_DATE} 07:58:00", 60, [
         ("main_gate", "Main gate closed, property empty at dawn", [], "no_activity", ["empty"]),
@@ -87,7 +85,6 @@ MISSIONS: list[tuple] = [
         ("parking", "Parking area quiet, blue Ford F150 parked for the night",
          [obj("truck", "parked", **TRUCK)], "vehicle_parked", ["blue_truck"]),
     ]),
-    # Night mission: the gate-loitering + intrusion event starts at 23:55 and continues past midnight.
     ("M5", "Night patrol", f"{START_DATE} 23:54:00", 60, [
         ("main_gate", "Main gate closed, area dark and empty", [], "no_activity", ["empty"]),
         ("main_gate", "Person in black hoodie approaching the main gate on foot",

@@ -29,8 +29,6 @@ def day_db(tmp_path):
     db.close()
 
 
-# --- Detection: destinations are not objects in view --------------------------------------
-
 def test_destination_is_not_a_detection():
     det = SimulatedDetector()
     labels = [d.label for d in det.detect(Frame(1, "19:00:00", "Two employees walking to their cars in the parking area"))]
@@ -49,8 +47,6 @@ def test_detection_accuracy_is_now_complete():
               != Counter((o["label"], o["color"]) for o in f["objects"])]
     assert misses == []
 
-
-# --- Video mode: IoU tracking, fixed zone, day/night, relative paths ----------------------
 
 class Box:
     def __init__(self, cls, conf, xyxy):
@@ -89,9 +85,9 @@ def test_tracker_keeps_id_for_overlapping_boxes():
                            [Box(0, .9, [150, 10, 190, 100])], [Box(7, .9, [150, 10, 190, 100])]])
     d = YoloDetector(model=model)
     ids = [d.detect(frame(i))[0].track_id for i in range(4)]
-    assert ids[0] == ids[1]  # moved a little: same person
-    assert ids[2] != ids[1]  # far away: new object
-    assert ids[3] != ids[2]  # different label: new object
+    assert ids[0] == ids[1]
+    assert ids[2] != ids[1]
+    assert ids[3] != ids[2]
 
 
 @pytest.fixture
@@ -112,20 +108,18 @@ def test_video_session_uses_one_zone_daytime_and_tracks(clip, tmp_path, monkeypa
     r = run_video_analysis(clip, sample_every_s=1.0, detector=det, zone="garage", start_time="14:00:00",
                            start_date="2026-12-09")
     assert {f.telemetry.zone for f in r.frames} == {"garage"}
-    assert len(r.context.events) == 1  # one person followed across 4 frames, no zone splits
+    assert len(r.context.events) == 1
     e = r.context.events[1]
     assert e.identity_evidence.value == "tracker_id" and e.time_of_day == "day"
     assert r.frames[0].frame.ts == "14:00:00"
-    assert r.frames[0].frame.image_path == "frames/clip/frame_000000.jpg"  # relative to project root
-    assert r.alerts.alerts == []  # daytime person at a garage: nothing to alert on
+    assert r.frames[0].frame.image_path == "frames/clip/frame_000000.jpg"
+    assert r.alerts.alerts == []
 
 
 def test_video_rejects_unknown_zone(clip):
     with pytest.raises(ValueError):
         run_video_analysis(clip, detector=YoloDetector(model=ScriptedModel([])), zone="moon")
 
-
-# --- Required outputs: activity log + one-sentence summary --------------------------------
 
 def test_activity_log_matches_assignment_format(day_db):
     r = SessionSummarizer(day_db, S, llm=LLMClient(api_key="")).build()
@@ -134,8 +128,8 @@ def test_activity_log_matches_assignment_format(day_db):
     assert "ALERT HIGH: Person loitering at main gate at night, 23:58." in lines
     assert "Person in black clothing loitering at main gate, 23:55-00:01." in lines
     dts = [i["dt"] for i in r.activity_log]
-    assert dts == sorted(dts)  # chronological across midnight
-    assert len(lines) == len(day_db.event_history(S)) + len(day_db.alerts(S))  # per event, not per frame
+    assert dts == sorted(dts)
+    assert len(lines) == len(day_db.event_history(S)) + len(day_db.alerts(S))
 
 
 def test_one_sentence_summary(day_db):
@@ -158,8 +152,6 @@ def test_llm_one_liner_rejected_when_invented(day_db):
     r = SessionSummarizer(day_db, S, llm=Fake()).build()
     assert r.one_liner_mode == "deterministic" and any("rejected" in w for w in r.warnings)
 
-
-# --- Agent: follow-ups, event queries, limits, tool errors --------------------------------
 
 @pytest.fixture
 def agent(day_db):
@@ -200,16 +192,14 @@ def test_summary_tool_has_no_per_frame_queries(agent, monkeypatch):
     assert calls == [] and s["empty_frames"] == 10
 
 
-# --- Dashboard: auto-load, error boundary, safe files -------------------------------------
-
 def test_fresh_deploy_autoloads_sample(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "DB_PATH", tmp_path / "fresh.db")
     at = AppTest.from_file(str(config.ROOT_DIR / "app.py"), default_timeout=90).run()
     assert not at.exception
     with Database(tmp_path / "fresh.db") as db:
         assert db.counts(S)["frames"] == 41
-        assert db.counts("video_sample_property")["detections"] == 13  # recorded YOLO run, no torch needed
-    assert at.selectbox(key="session_id").value == S  # reviewers land on the simulated day
+        assert db.counts("video_sample_property")["detections"] == 13
+    assert at.selectbox(key="session_id").value == S
     assert "5 drone missions" in " ".join(m.value for m in at.markdown)
 
 
@@ -223,8 +213,8 @@ def test_recorded_video_replay_matches_live_yolo_run():
     result = replay_video_sample(path)
     assert result.name == "video_sample_property" and result.source == "video"
     assert len(result.frames) == 8 and sum(len(r.detections) for r in result.frames) == 13
-    assert len(result.context.events) == 6 and len(result.alerts.alerts) == 0  # report Table: 6 events with tracker
-    for r in result.frames:  # frame images ship with the repo and are stored as relative paths
+    assert len(result.context.events) == 6 and len(result.alerts.alerts) == 0
+    for r in result.frames:
         assert not Path(r.frame.image_path).is_absolute() and (config.ROOT_DIR / r.frame.image_path).exists()
     raw = json.loads(path.read_text(encoding="utf-8"))
     assert all(d["track_id"] is not None for f in raw["frames"] for d in f["detections"])
@@ -271,14 +261,10 @@ def test_upload_saved_with_safe_name(tmp_path, monkeypatch):
     assert _save_upload(Upload("payload.exe")) is None
 
 
-# =========================================================================================
-# Second review pass
-# =========================================================================================
-
-from modules.alerts import AlertEngine  # noqa: E402
-from modules.context import ContextManager  # noqa: E402
-from modules.models import Detection, Telemetry  # noqa: E402
-from modules.pipeline import inject_frame  # noqa: E402
+from modules.alerts import AlertEngine
+from modules.context import ContextManager
+from modules.models import Detection, Telemetry
+from modules.pipeline import inject_frame
 
 
 def _det(label, color=None, action=None, **extra):
@@ -302,8 +288,8 @@ class Sim:
 
 def test_single_missed_detection_does_not_split_loitering():
     s = Sim()
-    p = lambda: _det("person", "black", "stationary")  # noqa: E731
-    for ts, dets in [("23:30:00", [p()]), ("23:31:00", [p()]), ("23:32:00", []),  # detector misses one frame
+    p = lambda: _det("person", "black", "stationary")
+    for ts, dets in [("23:30:00", [p()]), ("23:31:00", [p()]), ("23:32:00", []),
                      ("23:33:00", [p()]), ("23:34:00", [p()]), ("23:35:00", [p()])]:
         s.frame(ts, "main_gate", *dets)
     assert len(s.ctx.events) == 1 and s.ctx.events[1].duration_s == 300
@@ -324,7 +310,7 @@ def test_restricted_reentry_not_duplicated():
                      ("21:03:00", [_det("person", "red", "moving")]), ("21:04:00", []), ("21:05:00", []),
                      ("21:06:00", [_det("person", "red", "moving")])]:
         s.frame(ts, "restricted_zone", *dets)
-    assert len(s.ctx.events) == 3  # three separate entries are still recorded as events
+    assert len(s.ctx.events) == 3
     assert [(a.ts, a.severity.value) for a in s.alerts("restricted_zone_entry")] == [("21:00:00", "HIGH")]
 
 
@@ -333,7 +319,7 @@ def test_reentry_after_window_alerts_again():
     s.frame("21:00:00", "restricted_zone", _det("person", "red", "moving"))
     s.frame("21:01:00", "restricted_zone")
     s.frame("21:02:00", "restricted_zone")
-    s.frame("21:20:00", "restricted_zone", _det("person", "red", "moving"))  # 20 min later
+    s.frame("21:20:00", "restricted_zone", _det("person", "red", "moving"))
     assert len(s.alerts("restricted_zone_entry")) == 2
 
 
@@ -347,12 +333,12 @@ def test_unidentified_reentry_deduplicated_by_label_and_place():
 
 def test_escalation_is_not_suppressed_as_duplicate():
     s = Sim()
-    s.frame("23:50:00", "restricted_zone", _det("person", "black", "moving"))  # HIGH (after hours)
+    s.frame("23:50:00", "restricted_zone", _det("person", "black", "moving"))
     s.frame("23:51:00", "restricted_zone")
     s.frame("23:52:00", "restricted_zone")
     for ts in ["23:53:00", "23:54:00", "23:55:00", "23:56:00"]:
-        s.frame(ts, "main_gate", _det("person", "black", "stationary"))  # loiters -> HIGH loitering alert
-    s.frame("23:57:00", "restricted_zone", _det("person", "black", "moving"))  # back in: now CRITICAL
+        s.frame(ts, "main_gate", _det("person", "black", "stationary"))
+    s.frame("23:57:00", "restricted_zone", _det("person", "black", "moving"))
     assert [a.severity.value for a in s.alerts("restricted_zone_entry")] == ["HIGH", "CRITICAL"]
 
 
@@ -369,15 +355,13 @@ def test_telemetry_half_range_rejected(day_db):
         day_db.telemetry(S, start="23:55:00")
 
 
-# --- Live frame injection -----------------------------------------------------------------
-
 def test_inject_frame_runs_full_pipeline(day_db):
     r = inject_frame(day_db, S, "White truck parked inside the restricted zone", "restricted_zone", "00:25:00",
                      altitude=12)
     assert r["session_id"] == f"{S}_live" and r["frame_id"] == 42
     assert r["detections"][0]["label"] == "truck"
     assert sorted(a["category"] for a in r["new_alerts"]) == ["restricted_zone_entry", "unsafe_altitude"]
-    assert day_db.counts(S)["frames"] == 41 and day_db.counts(f"{S}_live")["frames"] == 42  # original untouched
+    assert day_db.counts(S)["frames"] == 41 and day_db.counts(f"{S}_live")["frames"] == 42
     f = day_db.get_frame(42, f"{S}_live")
     assert f["zone"] == "restricted_zone" and f["telemetry"]["altitude"] == 12.0
 
@@ -385,9 +369,7 @@ def test_inject_frame_runs_full_pipeline(day_db):
 def test_inject_uses_context_from_earlier_frames(day_db):
     r = inject_frame(day_db, S, "Blue Ford F150 entering through the main gate", "main_gate", "00:30:00")
     truck = next(t for t in day_db.get_tracks(f"{S}_live", "truck") if t["attributes"].get("make") == "Ford")
-    assert truck["entry_count"] == 3 and truck["sightings"] == 10  # linked to the 9 earlier sightings
-    # 00:30 is night, 25 min after the last vehicle alert: a new night-movement alert is correct, but the
-    # truck already has its repeated-vehicle alert, so that one must not be raised again
+    assert truck["entry_count"] == 3 and truck["sightings"] == 10
     assert [a["category"] for a in r["new_alerts"]] == ["night_vehicle_movement"]
 
 
@@ -395,7 +377,7 @@ def test_inject_chain_and_rebuild_leave_no_stale_rows(day_db):
     inject_frame(day_db, S, "White truck parked inside the restricted zone", "restricted_zone", "00:25:00")
     inject_frame(day_db, f"{S}_live", "Restricted zone clear", "restricted_zone", "00:26:00")
     assert day_db.counts(f"{S}_live")["frames"] == 43
-    inject_frame(day_db, S, "Parking area quiet", "parking", "00:12:00")  # rebuild from the original
+    inject_frame(day_db, S, "Parking area quiet", "parking", "00:12:00")
     c = day_db.counts(f"{S}_live")
     assert c["frames"] == 42 and c["alerts"] == 5
     assert not [a for a in day_db.alerts(f"{S}_live") if "Truck" in a["title"]]
@@ -419,8 +401,6 @@ def test_inject_rejected_for_video_sessions(day_db):
     with pytest.raises(ValueError, match="simulated"):
         inject_frame(day_db, "video_clip", "Person at gate", "main_gate")
 
-
-# --- Dashboard buttons that switch session (previously crashed) ---------------------------
 
 def _app(db_path, monkeypatch):
     monkeypatch.setattr(config, "DB_PATH", db_path)
@@ -452,7 +432,6 @@ def test_assistant_rate_limit(day_db, monkeypatch):
     from modules import llm_client
     from tests.test_dashboard import TEMPLATE
 
-    # pretend an LLM key is configured (the limit protects paid API calls); restored automatically afterwards
     monkeypatch.setattr(llm_client.LLMClient, "available", property(lambda self: True))
     monkeypatch.setattr(llm_client.LLMClient, "chat",
                         lambda self, *a, **k: (_ for _ in ()).throw(llm_client.LLMError("offline")))
@@ -462,4 +441,4 @@ def test_assistant_rate_limit(day_db, monkeypatch):
     at.chat_input[0].set_value("What objects were detected?").run()
     at.chat_input[0].set_value("Show all high-priority alerts.").run()
     assert any("1 AI questions per minute" in w.value for w in at.warning)
-    assert len(at.session_state[f"chat::{S}"]) == 2  # only the first question was answered
+    assert len(at.session_state[f"chat::{S}"]) == 2

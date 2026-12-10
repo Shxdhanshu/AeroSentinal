@@ -41,7 +41,7 @@ class FakeModel:
 
 def image_with_blue_box():
     img = np.full((200, 200, 3), 128, np.uint8)
-    img[50:150, 50:150] = (200, 60, 20)  # BGR blue
+    img[50:150, 50:150] = (200, 60, 20)
     return img
 
 
@@ -97,8 +97,6 @@ def test_colour_estimate_empty_box():
     assert estimate_color(np.zeros((10, 10, 3), np.uint8), (5, 5, 5, 5)) is None
 
 
-# --- Integration: real YOLO on a real video -----------------------------------------------
-
 needs_yolo = pytest.mark.skipif(importlib.util.find_spec("ultralytics") is None,
                                 reason="ultralytics not installed")
 
@@ -123,12 +121,12 @@ def sample_video(tmp_path_factory) -> Path:
 def test_real_yolo_on_video(sample_video):
     try:
         detector = YoloDetector(config.YOLO_MODEL)
-    except RuntimeError as exc:  # weights could not be downloaded
+    except RuntimeError as exc:
         pytest.skip(str(exc))
     records = run_detection(OpenCVVideoSource(sample_video, sample_every_s=1.0).frames(), detector)
 
     assert [r["frame_number"] for r in records] == [0, 5, 10, 15]
-    assert records[0]["no_objects"] and records[1]["no_objects"]  # empty scene
+    assert records[0]["no_objects"] and records[1]["no_objects"]
     street = records[2]["detections"]
     labels = [d["label"] for d in street]
     assert labels.count("person") >= 2 and "bus" in labels

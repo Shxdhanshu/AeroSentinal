@@ -17,7 +17,6 @@ from modules.logger import get_logger
 
 log = get_logger(__name__)
 
-# Defaults can go stale as providers rename models: override with LLM_MODEL / LLM_BASE_URL in .env.
 PROVIDERS: dict[str, tuple[str, str]] = {
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", "gemini-2.5-flash"),
     "groq": ("https://api.groq.com/openai/v1", "llama-3.3-70b-versatile"),
@@ -47,7 +46,6 @@ class ChatReply:
 class LLMClient:
     def __init__(self, provider: str | None = None, model: str | None = None, api_key: str | None = None,
                  base_url: str | None = None, timeout_s: float | None = None, max_retries: int = 2) -> None:
-        # read config at call time (not import time) so settings and tests can change it
         provider = config.LLM_PROVIDER if provider is None else provider
         model = config.LLM_MODEL if model is None else model
         api_key = config.LLM_API_KEY if api_key is None else api_key
@@ -74,7 +72,6 @@ class LLMClient:
             return "LLM_MODEL is not set"
         return None
 
-    # --- requests -----------------------------------------------------------------------
 
     def _post(self, payload: dict[str, Any]) -> dict[str, Any]:
         reason = self.why_unavailable()

@@ -76,7 +76,6 @@ def test_accuracy_against_ground_truth():
         if got != truth:
             misses.append(f["frame_id"])
     accuracy = 1 - len(misses) / len(data["frames"])
-    # Known miss: frame 21 "walking to their cars" -> parser adds a car that is not in the scene.
     assert accuracy >= 0.95, f"misses: {misses}"
 
 

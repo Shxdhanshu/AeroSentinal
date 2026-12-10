@@ -22,9 +22,9 @@ def sidebar() -> None:
     with st.sidebar:
         st.markdown('<div class="as-muted" style="margin:-6px 0 12px 0">Agentic drone security analyst</div>',
                     unsafe_allow_html=True)
-        sessions = [s["session_id"] for s in db.sessions()]  # samples are seeded by get_db() on a fresh database
+        sessions = [s["session_id"] for s in db.sessions()]
         pending = st.session_state.pop("pending_session", None)
-        if pending in sessions:  # set by a page (video analysis, frame injection) on the previous run
+        if pending in sessions:
             st.session_state.session_id = pending
         if sessions:
             if st.session_state.get("session_id") not in sessions:
@@ -59,7 +59,7 @@ def main() -> None:
     st.logo(str(config.ROOT_DIR / "assets" / "logo.svg"), size="large")
     try:
         get_db()
-    except Exception as exc:  # show the error instead of a blank page
+    except Exception as exc:
         log.exception("Startup failed")
         st.error(f"Could not open the database: {exc}")
         return
@@ -78,7 +78,7 @@ def main() -> None:
     sidebar_footer()
     try:
         page.run()
-    except Exception as exc:  # Streamlit's rerun/stop signals are BaseException, so they pass through
+    except Exception as exc:
         log.exception("Page %s failed", page.title)
         st.error(f"This page hit an unexpected error ({exc.__class__.__name__}). The details are in the server log; "
                  "other pages still work. Reloading the sample day from the sidebar usually fixes data problems.")

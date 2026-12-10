@@ -33,7 +33,7 @@ def test_interval_is_configurable(video):
 def test_frame_ids_timestamps_and_images(video):
     frames = list(OpenCVVideoSource(video, sample_every_s=2.0, start_time="23:59:59").frames())
     assert [f.frame_id for f in frames] == [1, 2, 3]
-    assert [f.ts for f in frames] == ["23:59:59", "00:00:01", "00:00:03"]  # wraps past midnight
+    assert [f.ts for f in frames] == ["23:59:59", "00:00:01", "00:00:03"]
     assert all(f.source == "video" and f.image.shape == (120, 160, 3) for f in frames)
 
 

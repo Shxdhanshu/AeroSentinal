@@ -74,10 +74,6 @@ class Run:
         return [a for a in self.engine.alerts if a.category == category]
 
 
-# =========================================================================================
-# 1. Telemetry generation
-# =========================================================================================
-
 def test_telemetry_generates_valid_records(check):
     recs = TelemetrySimulator().generate()
     lo, hi = config.SAFE_ALTITUDE_RANGE_M
@@ -116,10 +112,6 @@ def test_telemetry_invalid_config_rejected(check):
     assert errors == ["rejected"] * 4
 
 
-# =========================================================================================
-# 2. Frame processing
-# =========================================================================================
-
 def test_frames_load_in_order_with_ids(check):
     frames = list(SimulatedVideoSource(DATASET).frames())
     actual = {"count": len(frames), "ids_sequential": [f.frame_id for f in frames] == list(range(1, len(frames) + 1)),
@@ -144,10 +136,6 @@ def test_missing_scenario_file_fails_cleanly(check, tmp_path):
     check("2. Frame processing", "FileNotFoundError", actual)
     assert actual.startswith("FileNotFoundError")
 
-
-# =========================================================================================
-# 3. Object detection output
-# =========================================================================================
 
 @pytest.mark.parametrize("text, expected", [
     ("Blue Ford F150 pickup truck entering through the main gate", [("truck", "blue", "entering")]),
@@ -180,10 +168,6 @@ def test_detection_accuracy_vs_ground_truth(check):
     assert hits / len(data["frames"]) >= 0.95
 
 
-# =========================================================================================
-# 4. Event extraction
-# =========================================================================================
-
 def test_consecutive_detections_become_one_event(check):
     r = Run()
     for ts in ["10:00:00", "10:01:00", "10:02:00"]:
@@ -198,8 +182,8 @@ def test_event_start_end_duration(check):
     r = Run()
     for ts in ["09:00:00", "09:00:30", "09:02:00"]:
         r.frame(ts, "parking", det("van", "white", "stationary"))
-    r.frame("09:03:00", "parking")  # drone still watching, van gone (could be a detector miss)
-    r.frame("09:04:00", "parking")  # second empty frame in view: van has left
+    r.frame("09:03:00", "parking")
+    r.frame("09:04:00", "parking")
     e = r.ctx.events[1]
     actual = {"start": e.start_ts, "end": e.end_ts, "duration_s": e.duration_s, "closed": e.close_reason}
     check("4. Event extraction", "start 09:00:00, end 09:02:00, 120 s, closed absent_in_view", actual)
@@ -215,10 +199,6 @@ def test_entering_leaving_classified_from_observations(check):
     check("4. Event extraction", "car passing_through; van present (no action evidence)", actual)
     assert actual == ["passing_through", "present"]
 
-
-# =========================================================================================
-# 5. Cross-frame context
-# =========================================================================================
 
 def test_object_followed_across_zones(check):
     r = Run()
@@ -257,10 +237,6 @@ def test_context_history_available(check):
     assert actual == {"previous_sightings": 2, "previous_entries": 1}
 
 
-# =========================================================================================
-# 6. Repeated vehicle appearances
-# =========================================================================================
-
 def test_repeated_vehicle_alert_with_strong_identity(check):
     r = Run()
     for ts in ["08:00:00", "08:01:00"]:
@@ -293,10 +269,6 @@ def test_colour_only_repeat_is_low_with_caveat(check):
     assert actual == [("LOW", True)]
 
 
-# =========================================================================================
-# 7. Nighttime loitering
-# =========================================================================================
-
 def test_night_loitering_alert(check):
     r = Run()
     for ts in ["23:30:00", "23:31:00", "23:32:00", "23:33:00"]:
@@ -327,10 +299,6 @@ def test_loitering_across_midnight_is_one_event(check):
     assert actual == {"events": 1, "activity": "loitering", "duration_s": 180, "alerts": 1}
 
 
-# =========================================================================================
-# 8. Restricted-zone access
-# =========================================================================================
-
 @pytest.mark.parametrize("ts, expected", [("15:33:00", "LOW"), ("21:00:00", "HIGH")])
 def test_restricted_entry_severity_by_hours(check, ts, expected):
     r = Run()
@@ -351,10 +319,6 @@ def test_restricted_entry_after_loitering_is_critical(check):
     assert actual == {"severity": "CRITICAL", "prior_alerts": [1], "dt": "2026-12-10T00:02:00"}
 
 
-# =========================================================================================
-# 9. Drone altitude alerts
-# =========================================================================================
-
 @pytest.mark.parametrize("alt, expected", [(45.0, []), (15.0, ["HIGH"]), (130.0, ["HIGH"]), (8.0, ["CRITICAL"])])
 def test_altitude_alert_levels(check, alt, expected):
     r = Run()
@@ -372,10 +336,6 @@ def test_altitude_episode_and_rearm(check):
     check("9. Drone altitude alerts", "alerts at 15.0 and 12.0 only (one per unsafe episode)", actual)
     assert actual == [15.0, 12.0]
 
-
-# =========================================================================================
-# 10. Database insertion
-# =========================================================================================
 
 def test_full_session_inserted(check, day_db):
     actual = day_db.counts(S)
@@ -410,10 +370,6 @@ def test_persistence_after_reopen(check, tmp_path):
     assert actual == 41
 
 
-# =========================================================================================
-# 11. Frame search
-# =========================================================================================
-
 def test_search_by_object(check, day_db):
     actual = [f["frame_id"] for f in day_db.frames_by_object("truck", S)]
     check("11. Frame search", "truck frames [6, 7, 11, 14, 16, 17, 25, 37, 38]", actual)
@@ -439,10 +395,6 @@ def test_search_is_injection_safe(check, day_db):
     assert actual == {"result": [], "frames_left": 41}
 
 
-# =========================================================================================
-# 12. Time-based search
-# =========================================================================================
-
 def test_time_range_same_day(check, day_db):
     actual = [f["frame_id"] for f in day_db.frames_between("12:00:00", "12:02:00", S)]
     check("12. Time-based search", "frames [9, 10, 11]", actual)
@@ -464,10 +416,6 @@ def test_time_range_bad_input(check, day_db):
     check("12. Time-based search", "ValueError for non-time input", actual)
     assert actual == "ValueError"
 
-
-# =========================================================================================
-# 13. AI agent retrieval
-# =========================================================================================
 
 @pytest.fixture
 def agent(day_db):
@@ -501,10 +449,6 @@ def test_agent_has_no_write_tools(check, agent):
     check("13. AI agent retrieval", "no tools that create/change data", {"tools": names, "write_tools": bad})
     assert bad == []
 
-
-# =========================================================================================
-# 14. Duplicate alert prevention
-# =========================================================================================
 
 def test_ongoing_event_one_alert(check):
     r = Run()
@@ -546,10 +490,6 @@ def test_db_resave_keeps_one_alert_and_status(check, tmp_path):
     assert actual == {"alerts": 5, "alert3_status": "acknowledged"}
 
 
-# =========================================================================================
-# 15. Midnight timestamp handling
-# =========================================================================================
-
 def test_session_clock_wraps_once(check):
     ctx = ContextManager()
     actual = [ctx.clock.to_abs(t) for t in ["23:59:50", "00:00:10", "00:00:30"]]
@@ -575,10 +515,6 @@ def test_alert_times_ordered_across_midnight(check, day_db):
     check("15. Midnight timestamp handling", "alert datetimes strictly increasing, last ones dated Dec 10", dts)
     assert dts == sorted(dts) and dts[-1].startswith("2026-12-10")
 
-
-# =========================================================================================
-# End-to-end simulated surveillance session
-# =========================================================================================
 
 def test_end_to_end_session(check, tmp_path):
     """Fresh DB -> pipeline -> stored index -> searches -> agent questions -> summary -> alert handling."""

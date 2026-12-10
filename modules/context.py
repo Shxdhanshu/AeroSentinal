@@ -38,7 +38,7 @@ class SessionClock:
     def to_abs(self, ts: str) -> int:
         abs_s = self.day * DAY_S + parse_ts(ts)
         if self.last is not None and abs_s < self.last:
-            if self.last - abs_s > DAY_S // 2:  # big backwards jump = midnight passed
+            if self.last - abs_s > DAY_S // 2:
                 self.day += 1
                 abs_s += DAY_S
             else:
@@ -53,7 +53,7 @@ class ContextManager:
         self.clock = SessionClock()
         self.max_gap_s = max_gap_s
         self.absent_frames = max(1, absent_frames)
-        self._misses: dict[int, int] = {}  # event_id -> consecutive in-view frames without the object
+        self._misses: dict[int, int] = {}
         self.session_date = date.fromisoformat(session_date) if isinstance(session_date, str) else session_date
         self.events: dict[int, Event] = {}
         self.tracks: dict[int, Track] = {}
@@ -61,7 +61,6 @@ class ContextManager:
         self._track_by_sig: dict[str, int] = {}
         self.frames_seen = 0
 
-    # --- per-frame update ---------------------------------------------------------------
 
     def process_frame(self, frame: Frame, telemetry: Telemetry | None, detections: list[Detection]) -> dict[str, list[Event]]:
         """Update context with one frame. Returns the events opened, extended and closed by it."""
@@ -84,10 +83,10 @@ class ContextManager:
                 continue
             track_id = None
             moved = next((e for e in candidates if can_link_across_events(evidence)), None)
-            if moved:  # same object, new zone
+            if moved:
                 closed.append(self._close(moved, "zone_change"))
                 track_id = moved.track_id
-            busy = {self.events[i].track_id for i in matched}  # tracks already seen in this frame
+            busy = {self.events[i].track_id for i in matched}
             event = self._open_event(frame, telemetry, det, abs_s, zone, sig, evidence, track_id, det_index, busy)
             matched.add(event.event_id)
             opened.append(event)
@@ -95,9 +94,9 @@ class ContextManager:
         for e in list(self._open):
             if e.event_id in matched:
                 self._misses.pop(e.event_id, None)
-            elif e.zone == zone:  # the drone is looking and the object is not there
+            elif e.zone == zone:
                 self._misses[e.event_id] = self._misses.get(e.event_id, 0) + 1
-                if self._misses[e.event_id] >= self.absent_frames:  # tolerate single-frame detector misses
+                if self._misses[e.event_id] >= self.absent_frames:
                     closed.append(self._close(e, "absent_in_view"))
         return {"opened": opened, "extended": extended, "closed": closed}
 
@@ -105,7 +104,6 @@ class ContextManager:
         """Close everything still open at the end of the session."""
         return [self._close(e, "session_end") for e in list(self._open)]
 
-    # --- internals ----------------------------------------------------------------------
 
     def _sig(self, event: Event) -> str:
         return self.tracks[event.track_id].signature
@@ -118,7 +116,7 @@ class ContextManager:
     def _observation(self, frame: Frame, telemetry: Telemetry | None, det: Detection, abs_s: int, zone: str,
                      prev: Observation | None) -> Observation:
         action = action_from_text(det)
-        if action is None and prev is not None:  # video mode: infer from box movement
+        if action is None and prev is not None:
             shape = getattr(frame.image, "shape", None)
             action = action_from_boxes(prev.bbox, det.bbox, shape)
         return Observation(frame.frame_id, abs_s, frame.ts, zone, det.label, action, det.confidence, det.bbox, telemetry)
@@ -128,7 +126,7 @@ class ContextManager:
         if track_id is None and can_link_across_events(evidence):
             track_id = self._track_by_sig.get(sig)
             if track_id in (busy or set()):
-                track_id = None  # same look, same frame: a second object, not the same one
+                track_id = None
         if track_id is None:
             track_id = len(self.tracks) + 1
             attrs = {k: v for k, v in det.attributes.items() if k in ("color", "make", "model")}
@@ -149,7 +147,7 @@ class ContextManager:
         obs = self._observation(frame, telemetry, det, abs_s, zone, prev)
         obs.det_index = det_index
         event.observations.append(obs)
-        event.activity = classify_activity(event)  # provisional while open, so alerts can react live
+        event.activity = classify_activity(event)
         event.time_of_day = "night" if any(is_night_abs(o.abs_s) for o in event.observations) else "day"
         event.start_dt, event.end_dt = self._iso(event.start_s), self._iso(event.end_s)
         track = self.tracks[event.track_id]
@@ -183,7 +181,6 @@ class ContextManager:
                 track.exit_count += 1
         track.last_direction, track.last_direction_s = direction, event.end_s
 
-    # --- history queries ----------------------------------------------------------------
 
     @property
     def open_events(self) -> list[Event]:

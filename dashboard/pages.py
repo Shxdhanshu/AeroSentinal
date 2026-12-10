@@ -76,10 +76,6 @@ def _chart(chart: alt.Chart, height: int = 240) -> None:
                     width="stretch")
 
 
-# =========================================================================================
-# PAGE 1: OVERVIEW
-# =========================================================================================
-
 def overview_page() -> None:
     page_header("Overview", "Monitoring session at a glance. All figures are read from the SQLite index.")
     ctx = require_session()
@@ -157,10 +153,6 @@ def overview_page() -> None:
                 tooltip=["Time:T", "Metric", "value"]))
 
 
-# =========================================================================================
-# PAGE 2: LIVE MONITORING
-# =========================================================================================
-
 def _property_map(tele: list[dict], upto: int) -> alt.Chart | None:
     if not tele:
         return None
@@ -170,8 +162,6 @@ def _property_map(tele: list[dict], upto: int) -> alt.Chart | None:
     zdf = pd.DataFrame([{"zone": pretty_zone(z), "lat": v[0], "lon": v[1]} for z, v in zones.items()])
     trail = pd.DataFrame([{"lat": t["lat"], "lon": t["lon"], "step": i} for i, t in enumerate(tele[:upto + 1])])
     now = trail.tail(1)
-    # fixed extent = the whole property (all configured zones + margin), so hover drift of a few metres
-    # does not get stretched across the chart
     from modules.telemetry import TelemetrySimulator
     corners = [TelemetrySimulator()._to_latlon(n, e) for n, e in config.ZONE_OFFSETS_M.values()]
     pad_lat = (max(c[0] for c in corners) - min(c[0] for c in corners)) * 0.2 or 0.0002
@@ -278,7 +268,7 @@ def live_page() -> None:
             st.markdown(chips([f"event {e['event_id']}: {describe(e['label'], json.loads(e['attributes'] or '{}'))} "
                                f"{e['activity']}" for e in evs]) or '<span class="as-muted">None</span>',
                         unsafe_allow_html=True)
-        _ = tele_by_frame  # telemetry indexed per frame for the map/cards above
+        _ = tele_by_frame
 
     player()
     _inject_section(db, sid)
@@ -321,7 +311,7 @@ def _inject_section(db, sid) -> None:
         bump_version()
         st.session_state["inject_result"] = result
         st.session_state.pending_session = result["session_id"]
-        st.session_state.live_session = None  # jump the replay to the new frame on rerun
+        st.session_state.live_session = None
         st.session_state["live_pos_target"] = len(_all_frames(db, result["session_id"]))
         st.rerun()
     result = st.session_state.get("inject_result")
@@ -402,15 +392,11 @@ def _video_section(db) -> None:
             except Exception as exc:
                 st.error(f"Video analysis failed: {exc}")
             else:
-                st.session_state.pending_session = sid  # applied by the sidebar before its selectbox is drawn
+                st.session_state.pending_session = sid
                 bump_version()
                 st.success(f"Created session {sid}.")
                 st.rerun()
 
-
-# =========================================================================================
-# PAGE 3: EVENT TIMELINE
-# =========================================================================================
 
 def timeline_page() -> None:
     page_header("Event timeline", "Detections grouped into events: one object, one zone, consecutive frames.")
@@ -446,7 +432,7 @@ def timeline_page() -> None:
 
     if all(r["start_dt"] for r in sel):
         span = (pd.to_datetime(max(r["end_dt"] for r in sel)) - pd.to_datetime(min(r["start_dt"] for r in sel))).total_seconds()
-        min_bar = max(60, span / 160)  # keep short events visible on long timelines
+        min_bar = max(60, span / 160)
         gantt = pd.DataFrame([{
             "Object": f"#{r['track_id']} {r['description']}", "Start": pd.to_datetime(r["start_dt"]),
             "End": pd.to_datetime(r["start_dt"]) + timedelta(seconds=max(r["duration_s"], min_bar)),
@@ -493,10 +479,6 @@ def timeline_page() -> None:
     else:
         st.caption("Select a row to see the event's frames, the object's history and related alerts.")
 
-
-# =========================================================================================
-# PAGE 4: SECURITY ALERTS
-# =========================================================================================
 
 def alerts_page() -> None:
     page_header("Security alerts", "Raised by the deterministic rule engine. The AI assistant can explain them but never creates them.")
@@ -548,10 +530,6 @@ def alerts_page() -> None:
                 color=alt.Color("Severity:N", scale=alt.Scale(domain=list(SEV_COLOR), range=list(SEV_COLOR.values())))),
                 200)
 
-
-# =========================================================================================
-# PAGE 5: FRAME EXPLORER
-# =========================================================================================
 
 def explorer_page() -> None:
     page_header("Frame explorer", "Search the frame-by-frame index by object, time, location, text or frame id.")
@@ -640,10 +618,6 @@ def explorer_page() -> None:
         for a_ in f["alerts"]:
             _alert_card(a_)
 
-
-# =========================================================================================
-# PAGE 6: AI ASSISTANT
-# =========================================================================================
 
 SUGGESTIONS = ["What objects were detected?", "How many times did the blue truck appear?",
                "What happened near the main gate?", "Were there suspicious activities during nighttime?",

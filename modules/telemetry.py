@@ -38,7 +38,7 @@ class TelemetryConfig:
     seed: int | None = config.SIM_SEED
 
     def __post_init__(self) -> None:
-        parse_ts(self.start_time)  # raises on bad format
+        parse_ts(self.start_time)
         min_alt, max_alt = config.SAFE_ALTITUDE_RANGE_M
         checks = {
             "interval_s must be > 0": self.interval_s > 0,
@@ -142,7 +142,7 @@ class TelemetrySimulator:
                 dist = math.hypot(dn, de)
                 dt = max(elapsed[i] - elapsed[i - 1], 1)
                 speed = dist / dt
-                if dist > 0.5:  # keep last heading while hovering
+                if dist > 0.5:
                     heading = math.degrees(math.atan2(de, dn)) % 360
 
             altitude = min(max(self.cfg.cruise_alt_m + self._rng.uniform(-1, 1) * self.cfg.alt_jitter_m, min_alt), max_alt)

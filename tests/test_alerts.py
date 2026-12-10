@@ -50,8 +50,6 @@ def rules_with(**changes):
     return rules
 
 
-# --- Normal: no alerts ---------------------------------------------------------------------
-
 def test_quiet_patrol_raises_nothing():
     h = Harness()
     for i, zone in enumerate(["main_gate", "garage", "parking", "restricted_zone"]):
@@ -71,7 +69,7 @@ def test_single_vehicle_entry_and_parked_vehicle_raise_nothing():
     h = Harness()
     h.frame("08:00:00", "main_gate", det("truck", action="entering", **TRUCK))
     h.frame("08:01:00", "garage", det("truck", action="stationary", **TRUCK))
-    h.frame("23:30:00", "garage", det("truck", action="stationary", **TRUCK))  # parked at night = fine
+    h.frame("23:30:00", "garage", det("truck", action="stationary", **TRUCK))
     h.finish()
     assert h.alerts == []
 
@@ -83,14 +81,12 @@ def test_safe_altitude_and_good_battery_raise_nothing():
     assert h.alerts == []
 
 
-# --- Suspicious ----------------------------------------------------------------------------
-
 def test_night_loitering_fires_once_with_explanation():
     h = Harness()
     for ts in ["23:30:00", "23:31:00", "23:32:00", "23:33:00", "23:34:00", "23:35:00"]:
         h.frame(ts, "main_gate", det("person", "black", "stationary"))
     loiter = h.of("night_gate_loitering")
-    assert len(loiter) == 1  # 6 frames, one ongoing event, one alert
+    assert len(loiter) == 1
     a = loiter[0]
     assert a.severity == Severity.HIGH and a.location == "main_gate" and a.ts == "23:33:00"
     assert a.event_id == 1 and "3 min" in a.explanation and "4 frames" in a.explanation
@@ -100,7 +96,7 @@ def test_night_loitering_fires_once_with_explanation():
 def test_loitering_needs_enough_time_and_frames():
     h = Harness()
     h.frame("23:30:00", "main_gate", det("person", "black", "stationary"))
-    h.frame("23:33:00", "main_gate", det("person", "black", "stationary"))  # 180 s but only 2 frames
+    h.frame("23:33:00", "main_gate", det("person", "black", "stationary"))
     assert h.of("night_gate_loitering") == []
 
 
@@ -151,8 +147,6 @@ def test_night_vehicle_movement_alone_is_high():
     assert h.of("night_vehicle_movement")[0].severity == Severity.HIGH
 
 
-# --- Emergency -----------------------------------------------------------------------------
-
 def _intrusion(h):
     for ts in ["23:55:00", "23:56:00", "23:57:00", "23:58:00"]:
         h.frame(ts, "main_gate", det("person", "black", "stationary"))
@@ -165,14 +159,14 @@ def test_loiterer_entering_restricted_zone_is_critical():
     a = h.of("restricted_zone_entry")[0]
     assert a.severity == Severity.CRITICAL
     assert a.evidence["prior_alert_ids"] == [h.of("night_gate_loitering")[0].alert_id]
-    assert a.dt == "2026-12-10T00:02:00"  # after midnight, next day
+    assert a.dt == "2026-12-10T00:02:00"
 
 
 def test_vehicle_leaving_after_intrusion_is_critical_and_not_duplicated():
     h = Harness()
     _intrusion(h)
     h.frame("00:05:00", "parking", det("truck", action="moving", **TRUCK))
-    h.frame("00:06:00", "main_gate", det("truck", action="leaving", **TRUCK))  # same trip, new zone
+    h.frame("00:06:00", "main_gate", det("truck", action="leaving", **TRUCK))
     moves = h.of("night_vehicle_movement")
     assert len(moves) == 1 and moves[0].severity == Severity.CRITICAL
     assert moves[0].evidence["related_alert_ids"]
@@ -209,8 +203,6 @@ def test_battery_warning_then_critical_then_rearm_after_recharge():
         ("HIGH", 19), ("CRITICAL", 9), ("HIGH", 15)]
 
 
-# --- Configuration -------------------------------------------------------------------------
-
 def test_thresholds_are_configurable():
     h = Harness(rules_with(night_gate_loitering__min_duration_s=60, night_gate_loitering__min_frames=2))
     h.frame("23:30:00", "main_gate", det("person", "black", "stationary"))
@@ -236,8 +228,6 @@ def test_engine_does_not_mutate_config():
     assert config.ALERT_RULES == before
 
 
-# --- Output format -------------------------------------------------------------------------
-
 def test_every_alert_has_required_fields_and_valid_severity():
     h = Harness()
     _intrusion(h)
@@ -257,8 +247,6 @@ def test_people_described_by_clothing_not_bare_colour():
     assert "person in black clothing" in h.alerts[0].explanation
     assert "black person" not in h.alerts[0].explanation
 
-
-# --- Full dataset --------------------------------------------------------------------------
 
 @pytest.fixture(scope="module")
 def day():

@@ -19,13 +19,13 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 logging.disable(logging.WARNING)
 
-import config  # noqa: E402
-from modules.alerts import AlertEngine  # noqa: E402
-from modules.context import ContextManager  # noqa: E402
-from modules.database import Database  # noqa: E402
-from modules.detection import SimulatedDetector, YoloDetector  # noqa: E402
-from modules.models import Detection, Frame, Telemetry  # noqa: E402
-from modules.pipeline import run_analysis, run_scenario, run_video_analysis, save_analysis  # noqa: E402
+import config
+from modules.alerts import AlertEngine
+from modules.context import ContextManager
+from modules.database import Database
+from modules.detection import SimulatedDetector, YoloDetector
+from modules.models import Detection, Frame, Telemetry
+from modules.pipeline import run_analysis, run_scenario, run_video_analysis, save_analysis
 
 ROOT = config.ROOT_DIR
 OUT = ROOT / "reports" / "report_metrics.json"
@@ -43,7 +43,6 @@ def timeit(fn, repeat=5):
     return out, statistics.median(times)
 
 
-# --- tests (from the JUnit file written by tests/audit_report.py) ---------------------------
 def junit(path):
     root = ET.parse(path).getroot()
     rows = []
@@ -70,7 +69,6 @@ M["tests"] = {
                      "failed": [{"name": r["name"], "actual": r.get("actual")} for r in before if r["status"] != "PASS"]},
 }
 
-# --- dataset ---------------------------------------------------------------------------------
 data = json.loads(DATASET.read_text())
 frames = data["frames"]
 M["dataset"] = {
@@ -83,7 +81,6 @@ M["dataset"] = {
     "zones": dict(Counter(f["location"] for f in frames)),
 }
 
-# --- simulated detection accuracy vs hand-written ground truth --------------------------------
 det = SimulatedDetector()
 exact = labels_ok = 0
 obj_tp = obj_fp = obj_fn = 0
@@ -100,7 +97,6 @@ for f in frames:
 M["simulated_detection"] = {"frames": len(frames), "exact_frames": exact, "label_count_frames": labels_ok,
                             "objects_tp": obj_tp, "objects_fp": obj_fp, "objects_fn": obj_fn}
 
-# --- pipeline on the sample day --------------------------------------------------------------
 res = run_analysis(DATASET)
 ctx, eng = res.context, res.alerts
 M["day"] = {
@@ -116,7 +112,6 @@ M["day"] = {
 }
 
 
-# --- experiments: behaviour with and without the fixes ---------------------------------------
 def simulate(seq, absent_frames, window):
     old = config.ALERT_REPEAT_WINDOW_S
     config.ALERT_REPEAT_WINDOW_S = window
@@ -153,7 +148,6 @@ for label, window in (("no_repeat_window", 0), ("repeat_window_600s", 600)):
         "events": len(c.events), "restricted_alerts": sum(a.category == "restricted_zone_entry" for a in e.alerts)}
 M["experiments"] = exp
 
-# --- real video: YOLO on the sample clip, with and without frame-to-frame tracking ------------
 video = config.DATA_DIR / "videos" / "sample_property.mp4"
 try:
     import cv2
@@ -171,7 +165,7 @@ try:
                  for r in vr.frames]
 
     class NoTracking(YoloDetector):
-        def _assign_tracks(self, found):  # ablation: colour-only identity, as before the fix
+        def _assign_tracks(self, found):
             return None
 
     vr_nt = run_video_analysis(video, sample_every_s=1.0, detector=NoTracking(), start_date="2026-12-09")
@@ -191,16 +185,15 @@ try:
         "alerts": len(vr.alerts.alerts), "processing_s": round(v_time, 2), "per_frame": per_frame,
         "frames_with_images": [r.frame.image_path for r in vr.frames if r.detections][:1],
     }
-except Exception as exc:  # recorded, never invented
+except Exception as exc:
     M["video"] = {"error": f"{exc.__class__.__name__}: {exc}"}
 
-# --- performance -------------------------------------------------------------------------------
 perf = {}
 _, perf["pipeline_41_frames_s"] = timeit(lambda: run_analysis(DATASET))
 big = {"name": "big", "start_date": "2026-12-09", "frames": []}
-from modules.telemetry import TelemetryConfig, TelemetrySimulator  # noqa: E402
-from dataclasses import asdict  # noqa: E402
-import copy  # noqa: E402
+from modules.telemetry import TelemetryConfig, TelemetrySimulator
+from dataclasses import asdict
+import copy
 for n in (1000, 5000):
     sim = TelemetrySimulator(TelemetryConfig(seed=1, num_records=n, interval_s=15, start_time="00:00:00"))
     ts = sim.default_timestamps()
@@ -231,7 +224,6 @@ for n in (1000, 5000):
             perf[f"query_{name}_{n}_ms"] = round(seconds * 1000, 2)
             perf[f"query_{name}_{n}_rows"] = len(rows)
 
-# dashboard page render (server side, Streamlit AppTest) on the sample day
 try:
     from streamlit.testing.v1 import AppTest
     tpl = (ROOT / "tests" / "test_dashboard.py").read_text().split('TEMPLATE = """')[1].split('"""')[0]

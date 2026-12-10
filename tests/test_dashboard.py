@@ -40,8 +40,6 @@ def html(at) -> str:
     return " ".join(m.value for m in at.markdown)
 
 
-# --- Overview -----------------------------------------------------------------------------
-
 def test_overview_kpis_come_from_database(db_path):
     at = page(db_path, "overview_page")
     text = html(at)
@@ -51,7 +49,7 @@ def test_overview_kpis_come_from_database(db_path):
     for label, value in [("Frames processed", c["frames"]), ("Objects detected", c["detections"]),
                          ("Events", c["events"]), ("Alerts", c["alerts"]), ("High-priority active", high)]:
         assert f">{label}<" in text and f">{value}<" in text, label
-    assert "5 patrol missions" in text  # executive summary
+    assert "5 patrol missions" in text
 
 
 def test_overview_updates_after_acknowledging(db_path):
@@ -71,8 +69,6 @@ def test_empty_state_without_session(tmp_path):
     assert not at.exception and "Load sample data" in at.info[0].value
 
 
-# --- Live monitoring ----------------------------------------------------------------------
-
 def test_live_controls_step_and_reset(db_path):
     at = page(db_path, "live_page")
     assert at.slider(key="live_pos").value == 1
@@ -80,7 +76,7 @@ def test_live_controls_step_and_reset(db_path):
     next_btn.click().run()
     next(b for b in at.button if b.label == "Next ▶").click().run()
     assert at.session_state.live_pos == 3
-    assert "Main gate closed" not in html(at) and "Parking area empty" in html(at)  # frame 3
+    assert "Main gate closed" not in html(at) and "Parking area empty" in html(at)
     next(b for b in at.button if b.label == "⟲ Reset").click().run()
     assert at.session_state.live_pos == 1
 
@@ -96,7 +92,7 @@ def test_live_start_and_pause(db_path):
 
 def test_live_shows_frame_detections_and_alert(db_path):
     at = page(db_path, "live_page")
-    at.session_state.live_pos = 30  # 23:58, loitering alert raised on this frame
+    at.session_state.live_pos = 30
     at.run()
     text = html(at)
     assert "pacing outside the main gate" in text and "Person loitering at main gate at night" in text
@@ -104,13 +100,11 @@ def test_live_shows_frame_detections_and_alert(db_path):
     assert "Battery" in text and "Altitude" in text
 
 
-# --- Timeline -----------------------------------------------------------------------------
-
 def test_timeline_lists_all_events_and_filters(db_path):
     at = page(db_path, "timeline_page")
     table = at.dataframe[0].value
     assert len(table) == 25 and {"Start", "End", "Duration (s)", "Location", "Object"} <= set(table.columns)
-    at.multiselect[2].select("loitering").run()  # activity filter
+    at.multiselect[2].select("loitering").run()
     table = at.dataframe[0].value
     assert len(table) == 1 and table.iloc[0]["Duration (s)"] == 360
 
@@ -120,8 +114,6 @@ def test_timeline_night_filter(db_path):
     at.selectbox[0].select("night").run()
     assert set(at.dataframe[0].value["Day/night"]) == {"night"}
 
-
-# --- Alerts -------------------------------------------------------------------------------
 
 def test_alerts_page_shows_rule_engine_alerts(db_path):
     text = html(page(db_path, "alerts_page"))
@@ -143,8 +135,6 @@ def test_alerts_severity_filter(db_path):
     at.multiselect[0].set_value(["CRITICAL"]).run()
     assert "2 alerts" in " ".join(c.value for c in at.caption)
 
-
-# --- Frame explorer -----------------------------------------------------------------------
 
 def test_explorer_search_by_object_and_colour(db_path):
     at = page(db_path, "explorer_page")
@@ -183,8 +173,6 @@ def test_explorer_location_text_and_frame_id(db_path):
     assert "Frame 30" in " ".join(h.value for h in at.subheader)
 
 
-# --- AI assistant -------------------------------------------------------------------------
-
 def test_assistant_answers_with_evidence(db_path):
     at = page(db_path, "assistant_page")
     at.chat_input[0].set_value("How many times did the blue truck appear?").run()
@@ -206,8 +194,6 @@ def test_assistant_session_summary_button(db_path):
     next(b for b in at.button if b.label == "Session summary").click().run()
     assert "5 patrol missions" in html(at) and "Significant events" in html(at)
 
-
-# --- Full app -----------------------------------------------------------------------------
 
 def test_full_app_starts_with_navigation(db_path, monkeypatch):
     monkeypatch.setattr(config, "DB_PATH", db_path)
