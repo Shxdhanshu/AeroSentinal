@@ -1,5 +1,9 @@
 # AeroSentinel – Agentic Drone Security Analyst
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://aerosentinal-g9qrlhpncquclvhzbuznhi.streamlit.app/)
+
+**Live App:** https://aerosentinal-g9qrlhpncquclvhzbuznhi.streamlit.app/
+
 Processes drone video frames and telemetry, detects objects and events, keeps context across
 frames, raises security/safety alerts, indexes every frame in SQLite, and answers questions
 about surveillance history.
