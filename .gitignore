@@ -1,0 +1,19 @@
+# environments and caches
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+
+# secrets: never commit real keys
+.env
+.streamlit/secrets.toml
+
+# generated at runtime
+database/*.db
+database/*.db-wal
+database/*.db-shm
+data/video_frames/
+
+# model weights (YOLO downloads them on first use)
+*.pt
+models/

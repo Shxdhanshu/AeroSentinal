@@ -1,0 +1,136 @@
+{
+  "summary": {
+    "total": 5,
+    "by_severity": {
+      "LOW": 1,
+      "MEDIUM": 1,
+      "HIGH": 1,
+      "CRITICAL": 2
+    },
+    "by_category": {
+      "night_gate_loitering": 1,
+      "night_vehicle_movement": 1,
+      "repeated_vehicle": 1,
+      "restricted_zone_entry": 2
+    }
+  },
+  "alerts": [
+    {
+      "alert_id": 1,
+      "ts": "15:32:00",
+      "dt": "2026-12-09T15:32:00",
+      "category": "repeated_vehicle",
+      "severity": "MEDIUM",
+      "location": "main_gate",
+      "event_id": 13,
+      "track_id": 2,
+      "frame_id": 17,
+      "title": "Blue Ford F150 truck entered 2 times",
+      "explanation": "The blue Ford F150 truck has entered 2 times this session (at 08:03:00, 15:31:00), seen in 6 events across main_gate, garage, parking. Rule: 2+ entries by the same vehicle (identity: stated_make_model).",
+      "recommended_action": "Check whether this vehicle is expected (staff, delivery, contractor); add it to the known-vehicle list if so.",
+      "evidence": {
+        "entry_count": 2,
+        "exit_count": 1,
+        "sightings": 6,
+        "min_entries": 2,
+        "identity_evidence": "stated_make_model",
+        "abs_s": 55920
+      }
+    },
+    {
+      "alert_id": 2,
+      "ts": "15:33:00",
+      "dt": "2026-12-09T15:33:00",
+      "category": "restricted_zone_entry",
+      "severity": "LOW",
+      "location": "restricted_zone",
+      "event_id": 15,
+      "track_id": 9,
+      "frame_id": 18,
+      "title": "Person in restricted zone",
+      "explanation": "A person in yellow clothing was seen in restricted_zone at 15:33:00. Entry happened during working hours (07:00-19:00), likely staff.",
+      "recommended_action": "Confirm the person is authorised staff (work order or sign-in log). No dispatch needed if confirmed.",
+      "evidence": {
+        "in_work_hours": true,
+        "work_hours": [
+          7,
+          19
+        ],
+        "prior_alert_ids": [],
+        "identity_evidence": "appearance",
+        "abs_s": 55980
+      }
+    },
+    {
+      "alert_id": 3,
+      "ts": "23:58:00",
+      "dt": "2026-12-09T23:58:00",
+      "category": "night_gate_loitering",
+      "severity": "HIGH",
+      "location": "main_gate",
+      "event_id": 22,
+      "track_id": 13,
+      "frame_id": 30,
+      "title": "Person loitering at main gate at night",
+      "explanation": "A person in black clothing has stayed at main_gate for 3 min across 4 frames (23:55:00-23:58:00) during night hours. Rule: at night, a person in main_gate for at least 3 min and 3 frames.",
+      "recommended_action": "Send a guard to the main gate, keep the drone watching the gate, check the gate lock, and save the footage from this event.",
+      "evidence": {
+        "stay_s": 180,
+        "frames": 4,
+        "min_duration_s": 180,
+        "min_frames": 3,
+        "event_start": "23:55:00",
+        "abs_s": 86280
+      }
+    },
+    {
+      "alert_id": 4,
+      "ts": "00:02:00",
+      "dt": "2026-12-10T00:02:00",
+      "category": "restricted_zone_entry",
+      "severity": "CRITICAL",
+      "location": "restricted_zone",
+      "event_id": 23,
+      "track_id": 13,
+      "frame_id": 34,
+      "title": "Person in restricted zone",
+      "explanation": "A person in black clothing was seen in restricted_zone at 00:02:00. The same person in black clothing (linked by appearance) triggered alert #3 (night_gate_loitering) at 23:58:00 before entering.",
+      "recommended_action": "Treat as an active intrusion: send security to the restricted zone now, notify the property owner, keep the drone on the intruder, and consider calling the police.",
+      "evidence": {
+        "in_work_hours": false,
+        "work_hours": [
+          7,
+          19
+        ],
+        "prior_alert_ids": [
+          3
+        ],
+        "identity_evidence": "appearance",
+        "abs_s": 86520
+      }
+    },
+    {
+      "alert_id": 5,
+      "ts": "00:05:00",
+      "dt": "2026-12-10T00:05:00",
+      "category": "night_vehicle_movement",
+      "severity": "CRITICAL",
+      "location": "parking",
+      "event_id": 24,
+      "track_id": 2,
+      "frame_id": 37,
+      "title": "Blue Ford F150 truck moving at night",
+      "explanation": "The blue Ford F150 truck was seen moving in parking at 00:05:00, during night hours (22:00-05:00). This is 3 min after alert #4 (restricted_zone_entry at restricted_zone), so the two may be connected.",
+      "recommended_action": "Block or watch the main gate exit, record the vehicle leaving, and pass the vehicle description and the intrusion alert to security/police together.",
+      "evidence": {
+        "action": "moving",
+        "related_alert_ids": [
+          3,
+          4
+        ],
+        "correlation_window_s": 600,
+        "abs_s": 86700
+      }
+    }
+  ]
+}

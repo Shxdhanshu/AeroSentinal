@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="40" viewBox="0 0 240 40">
+  <g fill="none" stroke="#3B82F6" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="8" cy="8" r="5"/><circle cx="32" cy="8" r="5"/><circle cx="8" cy="32" r="5"/><circle cx="32" cy="32" r="5"/>
+    <path d="M12 12 L17 17 M28 12 L23 17 M12 28 L17 23 M28 28 L23 23"/>
+  </g>
+  <rect x="15" y="15" width="10" height="10" rx="2.5" fill="#F97316"/>
+  <text x="46" y="27" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="700" fill="#F1F5F9">AeroSentinel</text>
+</svg>

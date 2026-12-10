@@ -1,0 +1,850 @@
+{
+  "environment": {
+    "python": "3.13.18",
+    "os": "Linux 6.18.44-fc-v1478",
+    "cpu": "x86_64"
+  },
+  "tests": {
+    "total": 379,
+    "status": {
+      "PASS": 379
+    },
+    "duration_s": 16.2,
+    "by_file": {
+      "test_audit": 60,
+      "test_agent": 40,
+      "test_review_fixes": 39,
+      "test_events_context": 31,
+      "test_telemetry": 30,
+      "test_dataset": 29,
+      "test_alerts": 27,
+      "test_database": 26,
+      "test_summary": 21,
+      "test_dashboard": 19,
+      "test_detection_simulated": 18,
+      "test_setup": 16,
+      "test_detection_yolo": 13,
+      "test_video_processing": 10
+    },
+    "audit_categories": {
+      "1. Telemetry generation": 4,
+      "2. Frame processing": 3,
+      "3. Object detection output": 6,
+      "4. Event extraction": 3,
+      "5. Cross-frame context": 4,
+      "6. Repeated vehicle appearances": 3,
+      "7. Nighttime loitering": 3,
+      "8. Restricted-zone access": 3,
+      "9. Drone altitude alerts": 5,
+      "10. Database insertion": 4,
+      "11. Frame search": 4,
+      "12. Time-based search": 3,
+      "13. AI agent retrieval": 6,
+      "14. Duplicate alert prevention": 4,
+      "15. Midnight timestamp handling": 4,
+      "E2E. Simulated surveillance session": 1
+    },
+    "audit_rows": [
+      {
+        "category": "1. Telemetry generation",
+        "name": "test_telemetry_generates_valid_records",
+        "expected": "32 records, all 4 zones, altitude 20-120 m, battery 0-100%",
+        "actual": "{\"records\": 32, \"zones\": [\"garage\", \"main_gate\", \"parking\", \"restricted_zone\"], \"altitude_ok\": true, \"battery_ok\": true}",
+        "status": "PASS"
+      },
+      {
+        "category": "1. Telemetry generation",
+        "name": "test_telemetry_rejects_out_of_order_times",
+        "expected": "ValueError: a small step back in time is an ordering error, not midnight",
+        "actual": "ValueError: Timestamp 09:59:00 is earlier than the previous one; frames must be in time order.",
+        "status": "PASS"
+      },
+      {
+        "category": "1. Telemetry generation",
+        "name": "test_telemetry_midnight_step_is_forward",
+        "expected": "[0, 20, 40] seconds across midnight",
+        "actual": "[0, 20, 40]",
+        "status": "PASS"
+      },
+      {
+        "category": "1. Telemetry generation",
+        "name": "test_telemetry_invalid_config_rejected",
+        "expected": "all 4 invalid configs rejected",
+        "actual": "[\"rejected\", \"rejected\", \"rejected\", \"rejected\"]",
+        "status": "PASS"
+      },
+      {
+        "category": "2. Frame processing",
+        "name": "test_frames_load_in_order_with_ids",
+        "expected": "41 frames, ids 1..41, 07:58:00 to 00:09:00",
+        "actual": "{\"count\": 41, \"ids_sequential\": true, \"first\": \"07:58:00\", \"last\": \"00:09:00\"}",
+        "status": "PASS"
+      },
+      {
+        "category": "2. Frame processing",
+        "name": "test_pipeline_processes_every_frame",
+        "expected": "41 frames processed, 41 with telemetry",
+        "actual": "{\"frames_processed\": 41, \"with_telemetry\": 41}",
+        "status": "PASS"
+      },
+      {
+        "category": "2. Frame processing",
+        "name": "test_missing_scenario_file_fails_cleanly",
+        "expected": "FileNotFoundError",
+        "actual": "FileNotFoundError: FileNotFoundError",
+        "status": "PASS"
+      },
+      {
+        "category": "3. Object detection output",
+        "name": "test_detection_output[Blue Ford F150 pickup truck entering through the main gate-expected0]",
+        "expected": "'Blue Ford F150 pickup truck entering through the main gate' -> [('truck', 'blue', 'entering')]",
+        "actual": "[[\"truck\", \"blue\", \"entering\"]]",
+        "status": "PASS"
+      },
+      {
+        "category": "3. Object detection output",
+        "name": "test_detection_output[Two employees walking from the parking area-expected1]",
+        "expected": "'Two employees walking from the parking area' -> [('person', None, 'moving'), ('person', None, 'moving')]",
+        "actual": "[[\"person\", null, \"moving\"], [\"person\", null, \"moving\"]]",
+        "status": "PASS"
+      },
+      {
+        "category": "3. Object detection output",
+        "name": "test_detection_output[Person in grey hoodie standing at the gate-expected2]",
+        "expected": "'Person in grey hoodie standing at the gate' -> [('person', 'gray', 'stationary')]",
+        "actual": "[[\"person\", \"gray\", \"stationary\"]]",
+        "status": "PASS"
+      },
+      {
+        "category": "3. Object detection output",
+        "name": "test_detection_output[Garage door closed, no vehicles outside-expected3]",
+        "expected": "'Garage door closed, no vehicles outside' -> []",
+        "actual": "[]",
+        "status": "PASS"
+      },
+      {
+        "category": "3. Object detection output",
+        "name": "test_detection_record_structure",
+        "expected": "empty frame kept: object_count 0, no_objects true",
+        "actual": "{\"frame_id\": 5, \"object_count\": 0, \"no_objects\": true, \"detections\": []}",
+        "status": "PASS"
+      },
+      {
+        "category": "3. Object detection output",
+        "name": "test_detection_accuracy_vs_ground_truth",
+        "expected": ">= 95% of frames match ground truth (label + colour)",
+        "actual": "41/41 = 100.0%",
+        "status": "PASS"
+      },
+      {
+        "category": "4. Event extraction",
+        "name": "test_consecutive_detections_become_one_event",
+        "expected": "1 event over frames [1,2,3], activity parked",
+        "actual": "{\"events\": 1, \"frames\": [1, 2, 3], \"activity\": \"parked\"}",
+        "status": "PASS"
+      },
+      {
+        "category": "4. Event extraction",
+        "name": "test_event_start_end_duration",
+        "expected": "start 09:00:00, end 09:02:00, 120 s, closed absent_in_view",
+        "actual": "{\"start\": \"09:00:00\", \"end\": \"09:02:00\", \"duration_s\": 120, \"closed\": \"absent_in_view\"}",
+        "status": "PASS"
+      },
+      {
+        "category": "4. Event extraction",
+        "name": "test_entering_leaving_classified_from_observations",
+        "expected": "car passing_through; van present (no action evidence)",
+        "actual": "[\"passing_through\", \"present\"]",
+        "status": "PASS"
+      },
+      {
+        "category": "5. Cross-frame context",
+        "name": "test_object_followed_across_zones",
+        "expected": "1 track across main_gate -> garage; first event closed by zone_change",
+        "actual": "{\"tracks\": 1, \"zones\": [\"main_gate\", \"garage\"], \"first_close\": \"zone_change\"}",
+        "status": "PASS"
+      },
+      {
+        "category": "5. Cross-frame context",
+        "name": "test_two_lookalikes_in_one_frame_are_two_objects",
+        "expected": "2 events on 2 different tracks (seen at the same time, cannot be one object)",
+        "actual": "{\"events\": 2, \"tracks\": 2}",
+        "status": "PASS"
+      },
+      {
+        "category": "5. Cross-frame context",
+        "name": "test_unlabelled_sightings_not_linked",
+        "expected": "2 tracks (no evidence they are the same person)",
+        "actual": "2",
+        "status": "PASS"
+      },
+      {
+        "category": "5. Cross-frame context",
+        "name": "test_context_history_available",
+        "expected": "previous_sightings 2, previous_entries 1",
+        "actual": "{\"previous_sightings\": 2, \"previous_entries\": 1}",
+        "status": "PASS"
+      },
+      {
+        "category": "6. Repeated vehicle appearances",
+        "name": "test_repeated_vehicle_alert_with_strong_identity",
+        "expected": "one MEDIUM alert at the 2nd entry",
+        "actual": "[[\"MEDIUM\", 2]]",
+        "status": "PASS"
+      },
+      {
+        "category": "6. Repeated vehicle appearances",
+        "name": "test_dataset_blue_truck_counts",
+        "expected": "blue Ford F150: 9 sightings, 2 entries, 2 exits",
+        "actual": "{\"sightings\": 9, \"entries\": 2, \"exits\": 2}",
+        "status": "PASS"
+      },
+      {
+        "category": "6. Repeated vehicle appearances",
+        "name": "test_colour_only_repeat_is_low_with_caveat",
+        "expected": "LOW alert that says it may be different vehicles",
+        "actual": "[[\"LOW\", true]]",
+        "status": "PASS"
+      },
+      {
+        "category": "7. Nighttime loitering",
+        "name": "test_night_loitering_alert",
+        "expected": "one HIGH alert at 23:33:00 after 180 s",
+        "actual": "[[\"HIGH\", \"23:33:00\", 180]]",
+        "status": "PASS"
+      },
+      {
+        "category": "7. Nighttime loitering",
+        "name": "test_daytime_standing_is_not_night_loitering",
+        "expected": "0 alerts in daytime",
+        "actual": "0",
+        "status": "PASS"
+      },
+      {
+        "category": "7. Nighttime loitering",
+        "name": "test_loitering_across_midnight_is_one_event",
+        "expected": "1 loitering event of 180 s across midnight, 1 alert",
+        "actual": "{\"events\": 1, \"activity\": \"loitering\", \"duration_s\": 180, \"alerts\": 1}",
+        "status": "PASS"
+      },
+      {
+        "category": "8. Restricted-zone access",
+        "name": "test_restricted_entry_severity_by_hours[15:33:00-LOW]",
+        "expected": "entry at 15:33:00 -> LOW",
+        "actual": "[\"LOW\"]",
+        "status": "PASS"
+      },
+      {
+        "category": "8. Restricted-zone access",
+        "name": "test_restricted_entry_severity_by_hours[21:00:00-HIGH]",
+        "expected": "entry at 21:00:00 -> HIGH",
+        "actual": "[\"HIGH\"]",
+        "status": "PASS"
+      },
+      {
+        "category": "8. Restricted-zone access",
+        "name": "test_restricted_entry_after_loitering_is_critical",
+        "expected": "CRITICAL, linked to loitering alert #1, dated next day",
+        "actual": "{\"severity\": \"CRITICAL\", \"prior_alerts\": [1], \"dt\": \"2026-12-10T00:02:00\"}",
+        "status": "PASS"
+      },
+      {
+        "category": "9. Drone altitude alerts",
+        "name": "test_altitude_alert_levels[45.0-expected0]",
+        "expected": "45.0 m -> no alert",
+        "actual": "[]",
+        "status": "PASS"
+      },
+      {
+        "category": "9. Drone altitude alerts",
+        "name": "test_altitude_alert_levels[15.0-expected1]",
+        "expected": "15.0 m -> ['HIGH']",
+        "actual": "[\"HIGH\"]",
+        "status": "PASS"
+      },
+      {
+        "category": "9. Drone altitude alerts",
+        "name": "test_altitude_alert_levels[130.0-expected2]",
+        "expected": "130.0 m -> ['HIGH']",
+        "actual": "[\"HIGH\"]",
+        "status": "PASS"
+      },
+      {
+        "category": "9. Drone altitude alerts",
+        "name": "test_altitude_alert_levels[8.0-expected3]",
+        "expected": "8.0 m -> ['CRITICAL']",
+        "actual": "[\"CRITICAL\"]",
+        "status": "PASS"
+      },
+      {
+        "category": "9. Drone altitude alerts",
+        "name": "test_altitude_episode_and_rearm",
+        "expected": "alerts at 15.0 and 12.0 only (one per unsafe episode)",
+        "actual": "[15.0, 12.0]",
+        "status": "PASS"
+      },
+      {
+        "category": "10. Database insertion",
+        "name": "test_full_session_inserted",
+        "expected": "frames 41, telemetry 41, detections 35, events 25, tracks 13, alerts 5",
+        "actual": "{\"frames\": 41, \"telemetry\": 41, \"detections\": 35, \"events\": 25, \"tracks\": 13, \"alerts\": 5}",
+        "status": "PASS"
+      },
+      {
+        "category": "10. Database insertion",
+        "name": "test_reinsert_is_idempotent",
+        "expected": "same row counts after inserting the session twice",
+        "actual": "{\"first\": {\"frames\": 41, \"telemetry\": 41, \"detections\": 35, \"events\": 25, \"tracks\": 13, \"alerts\": 5}, \"second\": {\"frames\": 41, \"telemetry\": 41, \"detections\": 35, \"events\": 25, \"tracks\": 13, \"alerts\": 5}}",
+        "status": "PASS"
+      },
+      {
+        "category": "10. Database insertion",
+        "name": "test_every_detection_linked_to_event",
+        "expected": "0 detections without an event",
+        "actual": "0",
+        "status": "PASS"
+      },
+      {
+        "category": "10. Database insertion",
+        "name": "test_persistence_after_reopen",
+        "expected": "41 frames still present after closing and reopening",
+        "actual": "41",
+        "status": "PASS"
+      },
+      {
+        "category": "11. Frame search",
+        "name": "test_search_by_object",
+        "expected": "truck frames [6, 7, 11, 14, 16, 17, 25, 37, 38]",
+        "actual": "[6, 7, 11, 14, 16, 17, 25, 37, 38]",
+        "status": "PASS"
+      },
+      {
+        "category": "11. Frame search",
+        "name": "test_search_by_location",
+        "expected": "restricted_zone frames [4, 18, 19, 34, 35, 36, 39]",
+        "actual": "[4, 18, 19, 34, 35, 36, 39]",
+        "status": "PASS"
+      },
+      {
+        "category": "11. Frame search",
+        "name": "test_search_by_event_and_frame_id",
+        "expected": "event 22 -> frames 27..33; frame 30 -> event [22]",
+        "actual": "{\"event_22_frames\": [27, 28, 29, 30, 31, 32, 33], \"frame_30_events\": [22]}",
+        "status": "PASS"
+      },
+      {
+        "category": "11. Frame search",
+        "name": "test_search_is_injection_safe",
+        "expected": "no results, table intact (41 frames)",
+        "actual": "{\"result\": [], \"frames_left\": 41}",
+        "status": "PASS"
+      },
+      {
+        "category": "12. Time-based search",
+        "name": "test_time_range_same_day",
+        "expected": "frames [9, 10, 11]",
+        "actual": "[9, 10, 11]",
+        "status": "PASS"
+      },
+      {
+        "category": "12. Time-based search",
+        "name": "test_time_range_iso",
+        "expected": "23:59 (Dec 9), 00:00 and 00:01 (Dec 10)",
+        "actual": "[\"2026-12-09T23:59:00\", \"2026-12-10T00:00:00\", \"2026-12-10T00:01:00\"]",
+        "status": "PASS"
+      },
+      {
+        "category": "12. Time-based search",
+        "name": "test_time_range_bad_input",
+        "expected": "ValueError for non-time input",
+        "actual": "ValueError",
+        "status": "PASS"
+      },
+      {
+        "category": "13. AI agent retrieval",
+        "name": "test_agent_retrieves_evidence[How many times did the blue truck appear?-get_object_tracks-must0]",
+        "expected": "'How many times did the blue truck appear?': tool get_object_tracks, answer contains ['9 events', 'entered 2x']",
+        "actual": "{\"tool\": \"get_object_tracks\", \"found\": [\"9 events\", \"entered 2x\"], \"mode\": \"fallback\"}",
+        "status": "PASS"
+      },
+      {
+        "category": "13. AI agent retrieval",
+        "name": "test_agent_retrieves_evidence[Show all high-priority alerts.-get_alerts-must1]",
+        "expected": "'Show all high-priority alerts.': tool get_alerts, answer contains ['#5 CRITICAL', '#4 CRITICAL', '#3 HIGH']",
+        "actual": "{\"tool\": \"get_alerts\", \"found\": [\"#5 CRITICAL\", \"#4 CRITICAL\", \"#3 HIGH\"], \"mode\": \"fallback\"}",
+        "status": "PASS"
+      },
+      {
+        "category": "13. AI agent retrieval",
+        "name": "test_agent_retrieves_evidence[What happened between 23:55 and 00:10?-search_frames_by_time-must2]",
+        "expected": "'What happened between 23:55 and 00:10?': tool search_frames_by_time, answer contains ['15 frames']",
+        "actual": "{\"tool\": \"search_frames_by_time\", \"found\": [\"15 frames\"], \"mode\": \"fallback\"}",
+        "status": "PASS"
+      },
+      {
+        "category": "13. AI agent retrieval",
+        "name": "test_agent_retrieves_evidence[What happened near the main gate?-get_event_history-must3]",
+        "expected": "'What happened near the main gate?': tool get_event_history, answer contains ['event 22']",
+        "actual": "{\"tool\": \"get_event_history\", \"found\": [\"event 22\"], \"mode\": \"fallback\"}",
+        "status": "PASS"
+      },
+      {
+        "category": "13. AI agent retrieval",
+        "name": "test_agent_single_time_question",
+        "expected": "searches a window around 23:58 and returns frame 30",
+        "actual": "{\"tool\": \"search_frames_by_time\", \"has_frame_30\": true}",
+        "status": "PASS"
+      },
+      {
+        "category": "13. AI agent retrieval",
+        "name": "test_agent_has_no_write_tools",
+        "expected": "no tools that create/change data",
+        "actual": "{\"tools\": [\"get_alerts\", \"get_event_history\", \"get_monitoring_summary\", \"get_object_tracks\", \"get_telemetry\", \"search_frames_by_object\", \"search_frames_by_time\"], \"write_tools\": []}",
+        "status": "PASS"
+      },
+      {
+        "category": "14. Duplicate alert prevention",
+        "name": "test_ongoing_event_one_alert",
+        "expected": "1 loitering alert for a 10-frame stay",
+        "actual": "1",
+        "status": "PASS"
+      },
+      {
+        "category": "14. Duplicate alert prevention",
+        "name": "test_one_trip_two_zones_one_vehicle_alert",
+        "expected": "1 night_vehicle_movement alert for one trip",
+        "actual": "1",
+        "status": "PASS"
+      },
+      {
+        "category": "14. Duplicate alert prevention",
+        "name": "test_repeated_vehicle_alert_once_per_track",
+        "expected": "1 repeated_vehicle alert for 4 entries",
+        "actual": "1",
+        "status": "PASS"
+      },
+      {
+        "category": "14. Duplicate alert prevention",
+        "name": "test_db_resave_keeps_one_alert_and_status",
+        "expected": "still 5 alerts; alert 3 stays acknowledged",
+        "actual": "{\"alerts\": 5, \"alert3_status\": \"acknowledged\"}",
+        "status": "PASS"
+      },
+      {
+        "category": "15. Midnight timestamp handling",
+        "name": "test_session_clock_wraps_once",
+        "expected": "[86390, 86410, 86430]",
+        "actual": "[86390, 86410, 86430]",
+        "status": "PASS"
+      },
+      {
+        "category": "15. Midnight timestamp handling",
+        "name": "test_clock_range_wraps_past_midnight",
+        "expected": "frames [30, 31, 32, 33, 34] in real time order",
+        "actual": "[30, 31, 32, 33, 34]",
+        "status": "PASS"
+      },
+      {
+        "category": "15. Midnight timestamp handling",
+        "name": "test_dataset_event_dates_cross_midnight",
+        "expected": "2026-12-09T23:55:00 -> 2026-12-10T00:01:00, 360 s",
+        "actual": "{\"start\": \"2026-12-09T23:55:00\", \"end\": \"2026-12-10T00:01:00\", \"duration_s\": 360}",
+        "status": "PASS"
+      },
+      {
+        "category": "15. Midnight timestamp handling",
+        "name": "test_alert_times_ordered_across_midnight",
+        "expected": "alert datetimes strictly increasing, last ones dated Dec 10",
+        "actual": "[\"2026-12-09T15:32:00\", \"2026-12-09T15:33:00\", \"2026-12-09T23:58:00\", \"2026-12-10T00:02:00\", \"2026-12-10T00:05:00\"]",
+        "status": "PASS"
+      },
+      {
+        "category": "E2E. Simulated surveillance session",
+        "name": "test_end_to_end_session",
+        "expected": "41 frames stored; 16 night frames; 9 truck frames; HIGH+ alerts [5,4,3]; 5/5 questions answered from tools; acknowledging #4 leaves [5,3]",
+        "actual": "{\"stored\": {\"frames\": 41, \"telemetry\": 41, \"detections\": 35, \"events\": 25, \"tracks\": 13, \"alerts\": 5}, \"night_frames\": 16, \"truck_frames\": 9, \"active_high\": [5, 4, 3], \"agent_answers\": 5, \"summary_timeline_items\": 18, \"active_high_after_ack\": [5, 3]}",
+        "status": "PASS"
+      }
+    ],
+    "before_fixes": {
+      "total": 340,
+      "status": {
+        "PASS": 336,
+        "FAIL": 4
+      },
+      "failed": [
+        {
+          "name": "test_telemetry_rejects_out_of_order_times",
+          "actual": "accepted (treated 09:59 as next day)"
+        },
+        {
+          "name": "test_detection_output[Person in grey hoodie standing at the gate-expected2]",
+          "actual": "[[\"person\", \"grey\", \"stationary\"]]"
+        },
+        {
+          "name": "test_two_lookalikes_in_one_frame_are_two_objects",
+          "actual": "{\"events\": 2, \"tracks\": 1}"
+        },
+        {
+          "name": "test_agent_single_time_question",
+          "actual": "{\"tool\": null, \"has_frame_30\": false}"
+        }
+      ]
+    }
+  },
+  "dataset": {
+    "frames": 41,
+    "missions": 5,
+    "first": "2026-12-09T07:58:00",
+    "last": "2026-12-10T00:09:00",
+    "night_frames": 16,
+    "empty_frames": 10,
+    "objects_by_label": {
+      "person": 21,
+      "truck": 9,
+      "van": 3,
+      "car": 2
+    },
+    "tags": {
+      "empty": 9,
+      "people_enter": 2,
+      "blue_truck": 9,
+      "vehicle_enter": 3,
+      "people_leave": 4,
+      "vehicle_leave": 5,
+      "restricted_activity": 6,
+      "gate_person": 7,
+      "midnight_event": 12
+    },
+    "zones": {
+      "main_gate": 19,
+      "garage": 5,
+      "parking": 10,
+      "restricted_zone": 7
+    }
+  },
+  "simulated_detection": {
+    "frames": 41,
+    "exact_frames": 41,
+    "label_count_frames": 41,
+    "objects_tp": 35,
+    "objects_fp": 0,
+    "objects_fn": 0
+  },
+  "day": {
+    "detections": 35,
+    "events": 25,
+    "tracks": 13,
+    "events_by_activity": {
+      "stationary": 3,
+      "entering": 3,
+      "parked": 4,
+      "moving": 7,
+      "leaving": 7,
+      "loitering": 1
+    },
+    "evidence": {
+      "appearance": 5,
+      "stated_make_model": 1,
+      "none": 7
+    },
+    "alerts": [
+      {
+        "alert_id": 1,
+        "ts": "15:32:00",
+        "dt": "2026-12-09T15:32:00",
+        "severity": "MEDIUM",
+        "category": "repeated_vehicle",
+        "location": "main_gate",
+        "title": "Blue Ford F150 truck entered 2 times",
+        "explanation": "The blue Ford F150 truck has entered 2 times this session (at 08:03:00, 15:31:00), seen in 6 events across main_gate, garage, parking. Rule: 2+ entries by the same vehicle (identity: stated_make_model).",
+        "recommended_action": "Check whether this vehicle is expected (staff, delivery, contractor); add it to the known-vehicle list if so."
+      },
+      {
+        "alert_id": 2,
+        "ts": "15:33:00",
+        "dt": "2026-12-09T15:33:00",
+        "severity": "LOW",
+        "category": "restricted_zone_entry",
+        "location": "restricted_zone",
+        "title": "Person in restricted zone",
+        "explanation": "A person in yellow clothing was seen in restricted_zone at 15:33:00. Entry happened during working hours (07:00-19:00), likely staff.",
+        "recommended_action": "Confirm the person is authorised staff (work order or sign-in log). No dispatch needed if confirmed."
+      },
+      {
+        "alert_id": 3,
+        "ts": "23:58:00",
+        "dt": "2026-12-09T23:58:00",
+        "severity": "HIGH",
+        "category": "night_gate_loitering",
+        "location": "main_gate",
+        "title": "Person loitering at main gate at night",
+        "explanation": "A person in black clothing has stayed at main_gate for 3 min across 4 frames (23:55:00-23:58:00) during night hours. Rule: at night, a person in main_gate for at least 3 min and 3 frames.",
+        "recommended_action": "Send a guard to the main gate, keep the drone watching the gate, check the gate lock, and save the footage from this event."
+      },
+      {
+        "alert_id": 4,
+        "ts": "00:02:00",
+        "dt": "2026-12-10T00:02:00",
+        "severity": "CRITICAL",
+        "category": "restricted_zone_entry",
+        "location": "restricted_zone",
+        "title": "Person in restricted zone",
+        "explanation": "A person in black clothing was seen in restricted_zone at 00:02:00. The same person in black clothing (linked by appearance) triggered alert #3 (night_gate_loitering) at 23:58:00 before entering.",
+        "recommended_action": "Treat as an active intrusion: send security to the restricted zone now, notify the property owner, keep the drone on the intruder, and consider calling the police."
+      },
+      {
+        "alert_id": 5,
+        "ts": "00:05:00",
+        "dt": "2026-12-10T00:05:00",
+        "severity": "CRITICAL",
+        "category": "night_vehicle_movement",
+        "location": "parking",
+        "title": "Blue Ford F150 truck moving at night",
+        "explanation": "The blue Ford F150 truck was seen moving in parking at 00:05:00, during night hours (22:00-05:00). This is 3 min after alert #4 (restricted_zone_entry at restricted_zone), so the two may be connected.",
+        "recommended_action": "Block or watch the main gate exit, record the vehicle leaving, and pass the vehicle description and the intrusion alert to security/police together."
+      }
+    ],
+    "loitering": [
+      {
+        "start": "2026-12-09T23:55:00",
+        "end": "2026-12-10T00:01:00",
+        "duration_s": 360,
+        "frames": [
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ]
+      }
+    ],
+    "truck": {
+      "sightings": 9,
+      "entries": 2,
+      "exits": 2,
+      "zones": [
+        "main_gate",
+        "garage",
+        "parking"
+      ]
+    }
+  },
+  "experiments": {
+    "dropout": {
+      "close_after_1_missed_frame": {
+        "events": 2,
+        "loitering_alerts": 0
+      },
+      "close_after_2_missed_frames": {
+        "events": 1,
+        "loitering_alerts": 1
+      }
+    },
+    "reentry": {
+      "no_repeat_window": {
+        "events": 3,
+        "restricted_alerts": 3
+      },
+      "repeat_window_600s": {
+        "events": 3,
+        "restricted_alerts": 1
+      }
+    }
+  },
+  "video": {
+    "file": "sample_property.mp4",
+    "fps": 10.0,
+    "frames": 80,
+    "width": 480,
+    "height": 640,
+    "sampled_frames": 8,
+    "detections": 13,
+    "by_label": {
+      "bus": 4,
+      "person": 9
+    },
+    "confidence": {
+      "min": 0.452,
+      "median": 0.852,
+      "max": 0.895
+    },
+    "empty_frames": 5,
+    "with_tracking": {
+      "events": 6,
+      "tracks": 6
+    },
+    "without_tracking": {
+      "events": 7,
+      "tracks": 7,
+      "colours_seen_for_people": [
+        "black",
+        "blue",
+        "gray",
+        "orange"
+      ]
+    },
+    "alerts": 0,
+    "processing_s": 1.85,
+    "per_frame": [
+      {
+        "frame": 1,
+        "t": 0.0,
+        "objects": []
+      },
+      {
+        "frame": 2,
+        "t": 1.0,
+        "objects": []
+      },
+      {
+        "frame": 3,
+        "t": 2.0,
+        "objects": []
+      },
+      {
+        "frame": 4,
+        "t": 3.0,
+        "objects": []
+      },
+      {
+        "frame": 5,
+        "t": 4.0,
+        "objects": []
+      },
+      {
+        "frame": 6,
+        "t": 5.0,
+        "objects": [
+          [
+            "bus",
+            0.87,
+            1
+          ],
+          [
+            "person",
+            0.86,
+            2
+          ],
+          [
+            "person",
+            0.85,
+            3
+          ],
+          [
+            "person",
+            0.83,
+            4
+          ]
+        ]
+      },
+      {
+        "frame": 7,
+        "t": 6.0,
+        "objects": [
+          [
+            "person",
+            0.9,
+            4
+          ],
+          [
+            "person",
+            0.89,
+            2
+          ],
+          [
+            "bus",
+            0.86,
+            1
+          ],
+          [
+            "person",
+            0.54,
+            3
+          ]
+        ]
+      },
+      {
+        "frame": 8,
+        "t": 7.0,
+        "objects": [
+          [
+            "bus",
+            0.88,
+            1
+          ],
+          [
+            "person",
+            0.85,
+            2
+          ],
+          [
+            "person",
+            0.85,
+            4
+          ],
+          [
+            "bus",
+            0.47,
+            5
+          ],
+          [
+            "person",
+            0.45,
+            6
+          ]
+        ]
+      }
+    ],
+    "frames_with_images": [
+      "data/video_frames/sample_property/frame_000050.jpg"
+    ]
+  },
+  "performance": {
+    "pipeline_41_frames_s": 0.0023,
+    "pipeline_and_store_1000_frames_s": 0.252,
+    "rows_1000": {
+      "frames": 1000,
+      "telemetry": 1000,
+      "detections": 854,
+      "events": 513,
+      "tracks": 154,
+      "alerts": 126
+    },
+    "query_frames_by_object_1000_ms": 0.73,
+    "query_frames_by_object_1000_rows": 221,
+    "query_time_range_1000_ms": 0.73,
+    "query_time_range_1000_rows": 241,
+    "query_text_1000_ms": 0.3,
+    "query_text_1000_rows": 48,
+    "query_active_alerts_1000_ms": 0.82,
+    "query_active_alerts_1000_rows": 124,
+    "pipeline_and_store_5000_frames_s": 2.878,
+    "rows_5000": {
+      "frames": 5000,
+      "telemetry": 5000,
+      "detections": 4270,
+      "events": 2562,
+      "tracks": 738,
+      "alerts": 337
+    },
+    "query_frames_by_object_5000_ms": 4.82,
+    "query_frames_by_object_5000_rows": 1098,
+    "query_time_range_5000_ms": 0.74,
+    "query_time_range_5000_rows": 241,
+    "query_text_5000_ms": 0.69,
+    "query_text_5000_rows": 50,
+    "query_active_alerts_5000_ms": 1.36,
+    "query_active_alerts_5000_rows": 195,
+    "page_render_41_frames_s": {
+      "overview": 0.081,
+      "live": 0.062,
+      "timeline": 0.052,
+      "alerts": 0.032,
+      "explorer": 0.007,
+      "assistant": 0.006
+    }
+  }
+}

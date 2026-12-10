@@ -1,0 +1,288 @@
+[
+  {
+    "frame_id": 1,
+    "ts": "00:00:00",
+    "frame_number": 0,
+    "video_time_s": 0.0,
+    "image_path": "data/video_frames/sample_property/frame_000000.jpg",
+    "mode": "yolo",
+    "object_count": 0,
+    "no_objects": true,
+    "detections": []
+  },
+  {
+    "frame_id": 2,
+    "ts": "00:00:01",
+    "frame_number": 10,
+    "video_time_s": 1.0,
+    "image_path": "data/video_frames/sample_property/frame_000010.jpg",
+    "mode": "yolo",
+    "object_count": 0,
+    "no_objects": true,
+    "detections": []
+  },
+  {
+    "frame_id": 3,
+    "ts": "00:00:02",
+    "frame_number": 20,
+    "video_time_s": 2.0,
+    "image_path": "data/video_frames/sample_property/frame_000020.jpg",
+    "mode": "yolo",
+    "object_count": 0,
+    "no_objects": true,
+    "detections": []
+  },
+  {
+    "frame_id": 4,
+    "ts": "00:00:03",
+    "frame_number": 30,
+    "video_time_s": 3.0,
+    "image_path": "data/video_frames/sample_property/frame_000030.jpg",
+    "mode": "yolo",
+    "object_count": 0,
+    "no_objects": true,
+    "detections": []
+  },
+  {
+    "frame_id": 5,
+    "ts": "00:00:04",
+    "frame_number": 40,
+    "video_time_s": 4.0,
+    "image_path": "data/video_frames/sample_property/frame_000040.jpg",
+    "mode": "yolo",
+    "object_count": 0,
+    "no_objects": true,
+    "detections": []
+  },
+  {
+    "frame_id": 6,
+    "ts": "00:00:05",
+    "frame_number": 50,
+    "video_time_s": 5.0,
+    "image_path": "data/video_frames/sample_property/frame_000050.jpg",
+    "mode": "yolo",
+    "object_count": 4,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "bus",
+        "attributes": {
+          "color": "blue",
+          "color_method": "hsv_estimate"
+        },
+        "confidence": 0.874,
+        "bbox": [
+          13,
+          138,
+          477,
+          450
+        ],
+        "track_id": null
+      },
+      {
+        "label": "person",
+        "attributes": {
+          "color": "orange",
+          "color_method": "hsv_estimate"
+        },
+        "confidence": 0.861,
+        "bbox": [
+          29,
+          236,
+          145,
+          535
+        ],
+        "track_id": null
+      },
+      {
+        "label": "person",
+        "attributes": {
+          "color": "blue",
+          "color_method": "hsv_estimate"
+        },
+        "confidence": 0.852,
+        "bbox": [
+          397,
+          229,
+          480,
+          517
+        ],
+        "track_id": null
+      },
+      {
+        "label": "person",
+        "attributes": {
+          "color": "black",
+          "color_method": "hsv_estimate"
+        },
+        "confidence": 0.833,
+        "bbox": [
+          131,
+          241,
+          204,
+          508
+        ],
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 7,
+    "ts": "00:00:06",
+    "frame_number": 60,
+    "video_time_s": 6.0,
+    "image_path": "data/video_frames/sample_property/frame_000060.jpg",
+    "mode": "yolo",
+    "object_count": 4,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "person",
+        "attributes": {
+          "color": "black",
+          "color_method": "hsv_estimate"
+        },
+        "confidence": 0.895,
+        "bbox": [
+          151,
+          242,
+          224,
+          508
+        ],
+        "track_id": null
+      },
+      {
+        "label": "person",
+        "attributes": {
+          "color": "orange",
+          "color_method": "hsv_estimate"
+        },
+        "confidence": 0.885,
+        "bbox": [
+          49,
+          235,
+          164,
+          536
+        ],
+        "track_id": null
+      },
+      {
+        "label": "bus",
+        "attributes": {
+          "color": "blue",
+          "color_method": "hsv_estimate"
+        },
+        "confidence": 0.865,
+        "bbox": [
+          25,
+          137,
+          479,
+          455
+        ],
+        "track_id": null
+      },
+      {
+        "label": "person",
+        "attributes": {
+          "color": "gray",
+          "color_method": "hsv_estimate"
+        },
+        "confidence": 0.539,
+        "bbox": [
+          415,
+          315,
+          480,
+          518
+        ],
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 8,
+    "ts": "00:00:07",
+    "frame_number": 70,
+    "video_time_s": 7.0,
+    "image_path": "data/video_frames/sample_property/frame_000070.jpg",
+    "mode": "yolo",
+    "object_count": 5,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "bus",
+        "attributes": {
+          "color": "blue",
+          "color_method": "hsv_estimate"
+        },
+        "confidence": 0.881,
+        "bbox": [
+          55,
+          138,
+          480,
+          448
+        ],
+        "track_id": null
+      },
+      {
+        "label": "person",
+        "attributes": {
+          "color": "orange",
+          "color_method": "hsv_estimate"
+        },
+        "confidence": 0.85,
+        "bbox": [
+          70,
+          236,
+          186,
+          535
+        ],
+        "track_id": null
+      },
+      {
+        "label": "person",
+        "attributes": {
+          "color": "black",
+          "color_method": "hsv_estimate"
+        },
+        "confidence": 0.846,
+        "bbox": [
+          171,
+          240,
+          245,
+          509
+        ],
+        "track_id": null
+      },
+      {
+        "label": "bus",
+        "attributes": {
+          "color": "blue",
+          "color_method": "hsv_estimate"
+        },
+        "confidence": 0.468,
+        "bbox": [
+          0,
+          179,
+          38,
+          325
+        ],
+        "track_id": null
+      },
+      {
+        "label": "person",
+        "attributes": {
+          "color": "black",
+          "color_method": "hsv_estimate"
+        },
+        "confidence": 0.452,
+        "bbox": [
+          0,
+          206,
+          41,
+          513
+        ],
+        "track_id": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+digraph S {
+  rankdir=LR; bgcolor="white"; pad=0.2; nodesep=0.3; ranksep=0.5;
+  node [shape=plaintext, fontname="DejaVu Sans", fontsize=9];
+  edge [color="#64748B", arrowsize=0.6];
+  sessions [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#94A3B8"><tr><td bgcolor="#E2E8F0"><b>sessions</b></td></tr><tr><td align="left">session_id PK, source, start_date</td></tr></table>>];
+  frames [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#16A34A"><tr><td bgcolor="#DCFCE7"><b>frames</b></td></tr><tr><td align="left">(session_id, frame_id) PK</td></tr><tr><td align="left">ts, abs_s, dt, zone, description</td></tr><tr><td align="left">image_path, frame_number, video_time_s</td></tr></table>>];
+  telemetry [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#94A3B8"><tr><td bgcolor="#E2E8F0"><b>telemetry</b></td></tr><tr><td align="left">(session_id, frame_id) PK</td></tr><tr><td align="left">lat, lon, altitude, speed,</td></tr><tr><td align="left">heading, battery, zone</td></tr></table>>];
+  detections [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#94A3B8"><tr><td bgcolor="#E2E8F0"><b>detections</b></td></tr><tr><td align="left">UNIQUE(session, frame, det_index)</td></tr><tr><td align="left">label, color, make, model, action</td></tr><tr><td align="left">confidence, x1..y2, event_id, track_id</td></tr></table>>];
+  events [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#7C3AED"><tr><td bgcolor="#EDE9FE"><b>events</b></td></tr><tr><td align="left">(session_id, event_id) PK, track_id</td></tr><tr><td align="left">zone, activity, start/end ts, abs_s, dt</td></tr><tr><td align="left">duration_s, time_of_day, identity_evidence</td></tr></table>>];
+  event_frames [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#94A3B8"><tr><td bgcolor="#E2E8F0"><b>event_frames</b></td></tr><tr><td align="left">(session, event_id, frame_id) PK</td></tr></table>>];
+  tracks [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#94A3B8"><tr><td bgcolor="#E2E8F0"><b>tracks</b></td></tr><tr><td align="left">signature, identity_evidence</td></tr><tr><td align="left">sightings, entry/exit counts, zones</td></tr></table>>];
+  alerts [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#DC2626"><tr><td bgcolor="#FEE2E2"><b>alerts</b></td></tr><tr><td align="left">(session_id, alert_id) PK</td></tr><tr><td align="left">category, severity(+rank), location</td></tr><tr><td align="left">explanation, action, evidence JSON, status</td></tr></table>>];
+  fts [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#94A3B8"><tr><td bgcolor="#E2E8F0"><b>frames_fts</b> (FTS5)</td></tr><tr><td align="left">description full-text</td></tr></table>>];
+  sessions -> frames; frames -> telemetry; frames -> detections; frames -> fts;
+  frames -> event_frames; events -> event_frames; tracks -> events; detections -> events [style=dashed]; events -> alerts [style=dashed];
+}

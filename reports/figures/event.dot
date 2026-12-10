@@ -1,0 +1,14 @@
+digraph E {
+  rankdir=LR; bgcolor="white"; pad=0.2; nodesep=0.4; ranksep=0.6;
+  node [fontname="DejaVu Sans", fontsize=10, style="rounded,filled", fillcolor="#F8FAFC", color="#94A3B8", shape=box];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#475569", arrowsize=0.7];
+  start [shape=circle, label="", width=0.15, fillcolor="#334155"];
+  open [label="OPEN event\n(object, zone)\nactivity re-classified\nevery frame", fillcolor="#EDE9FE", color="#7C3AED"];
+  closed [label="CLOSED\nend = last sighting\nentry/exit counted once per trip", fillcolor="#DCFCE7", color="#16A34A"];
+  start -> open [label="detection with no\nmatching open event"];
+  open -> open [label="same object, same zone: extend\n1 empty in-view frame: tolerated (dropout)"];
+  open -> closed [label="2 empty in-view frames\n(absent_in_view)"];
+  open -> closed [label="unseen > 120 s\n(gap_timeout)"];
+  open -> closed [label="seen in another zone\n(zone_change, same track)"];
+  open -> closed [label="end of session"];
+}

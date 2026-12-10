@@ -1,0 +1,30 @@
+digraph G {
+  rankdir=TB; bgcolor="white"; pad=0.2; nodesep=0.45; ranksep=0.45;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#94A3B8", fillcolor="#F8FAFC", penwidth=1.2];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#475569", arrowsize=0.7];
+
+  subgraph cluster_in { label="Inputs"; fontname="DejaVu Sans Bold"; fontsize=11; style="rounded,dashed"; color="#CBD5E1";
+    scen [label="Scenario JSON\n41 text frames\n(simulated)", fillcolor="#E0F2FE", color="#0284C7"];
+    vid  [label="Video file\n(mp4/mov/avi)\n(real)", fillcolor="#FEF3C7", color="#D97706"];
+    inj  [label="Injected frame\n(dashboard form)", fillcolor="#E0F2FE", color="#0284C7"];
+  }
+  vp   [label="[1] Video processing\nSimulatedVideoSource |\nOpenCVVideoSource (1 frame / N s)"];
+  tel  [label="[2] Telemetry simulator\npatrol route or hover over zone\nlat, lon, alt, speed, heading, battery"];
+  det  [label="[3] Detection\nSimulatedDetector (text rules) |\nYoloDetector + IoU tracker"];
+  ctx  [label="[4]+[5] Events & context\nSessionClock (midnight-safe)\nevent grouping, tracks, identity evidence", fillcolor="#EDE9FE", color="#7C3AED"];
+  al   [label="[6] Alert engine\n6 deterministic rules\nde-duplication window", fillcolor="#FEE2E2", color="#DC2626"];
+  db   [label="[7] SQLite index\nframes, telemetry, detections,\nevents, tracks, alerts, FTS5", shape=cylinder, fillcolor="#DCFCE7", color="#16A34A"];
+  sum  [label="Summariser\nactivity log, one-liner,\nexecutive summary"];
+  ag   [label="[8] AI agent\n7 read-only SQL tools\nLLM or rule-based fallback", fillcolor="#EDE9FE", color="#7C3AED"];
+  llm  [label="LLM API\n(OpenAI-compatible:\nGemini / Groq / OpenAI)", shape=box, style="rounded,dashed", color="#7C3AED"];
+  ui   [label="[9] Streamlit dashboard\n6 pages + frame injection", fillcolor="#F1F5F9", color="#334155"];
+
+  scen -> vp; vid -> vp; inj -> vp [style=dashed, label="re-run session"];
+  vp -> det [label="Frame"]; vp -> tel [label="timestamps"];
+  det -> ctx [label="Detections"]; tel -> ctx [label="Telemetry\n(zone)"];
+  ctx -> al [label="events +\ntrack history"];
+  vp -> db; tel -> db; det -> db; ctx -> db; al -> db [label="alerts"];
+  db -> sum; db -> ag [label="parameterised\nqueries"]; ag -> llm [dir=both, style=dashed, label="tool calls"];
+  sum -> llm [dir=both, style=dashed, label="optional,\nvalidated"];
+  db -> ui; ag -> ui; sum -> ui;
+}

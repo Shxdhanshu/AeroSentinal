@@ -1,0 +1,165 @@
+{
+  "name": "sample_day",
+  "frames": [
+    {
+      "frame_id": 1,
+      "ts": "23:55:00",
+      "description": "Main gate closed, no activity"
+    },
+    {
+      "frame_id": 2,
+      "ts": "23:55:20",
+      "description": "Person walking toward main gate"
+    },
+    {
+      "frame_id": 3,
+      "ts": "23:55:40",
+      "description": "Person standing near main gate"
+    },
+    {
+      "frame_id": 4,
+      "ts": "23:56:00",
+      "description": "Person still standing at main gate, looking around"
+    },
+    {
+      "frame_id": 5,
+      "ts": "23:56:20",
+      "description": "Blue Ford F150 parked at garage"
+    },
+    {
+      "frame_id": 6,
+      "ts": "23:56:40",
+      "description": "Garage door closed, blue Ford F150 parked"
+    },
+    {
+      "frame_id": 7,
+      "ts": "23:57:00",
+      "description": "Cat crossing in front of garage"
+    },
+    {
+      "frame_id": 8,
+      "ts": "23:57:20",
+      "description": "Garage area clear"
+    },
+    {
+      "frame_id": 9,
+      "ts": "23:57:40",
+      "description": "Two cars parked in parking area"
+    },
+    {
+      "frame_id": 10,
+      "ts": "23:58:00",
+      "description": "White van entering parking area"
+    },
+    {
+      "frame_id": 11,
+      "ts": "23:58:20",
+      "description": "White van parked in parking area, driver stepping out"
+    },
+    {
+      "frame_id": 12,
+      "ts": "23:58:40",
+      "description": "Parking area quiet, three vehicles parked"
+    },
+    {
+      "frame_id": 13,
+      "ts": "23:59:00",
+      "description": "Restricted zone fence intact, no activity"
+    },
+    {
+      "frame_id": 14,
+      "ts": "23:59:20",
+      "description": "Person climbing restricted zone fence"
+    },
+    {
+      "frame_id": 15,
+      "ts": "23:59:40",
+      "description": "Person inside restricted zone near storage shed"
+    },
+    {
+      "frame_id": 16,
+      "ts": "00:00:00",
+      "description": "Restricted zone clear"
+    },
+    {
+      "frame_id": 17,
+      "ts": "00:00:20",
+      "description": "Main gate closed, no activity"
+    },
+    {
+      "frame_id": 18,
+      "ts": "00:00:40",
+      "description": "Blue Ford F150 entering through main gate"
+    },
+    {
+      "frame_id": 19,
+      "ts": "00:01:00",
+      "description": "Person standing near main gate"
+    },
+    {
+      "frame_id": 20,
+      "ts": "00:01:20",
+      "description": "Person still standing at main gate, looking around"
+    },
+    {
+      "frame_id": 21,
+      "ts": "00:01:40",
+      "description": "Blue Ford F150 parked at garage"
+    },
+    {
+      "frame_id": 22,
+      "ts": "00:02:00",
+      "description": "Garage door closed, blue Ford F150 parked"
+    },
+    {
+      "frame_id": 23,
+      "ts": "00:02:20",
+      "description": "Cat crossing in front of garage"
+    },
+    {
+      "frame_id": 24,
+      "ts": "00:02:40",
+      "description": "Garage area clear"
+    },
+    {
+      "frame_id": 25,
+      "ts": "00:03:00",
+      "description": "Two cars parked in parking area"
+    },
+    {
+      "frame_id": 26,
+      "ts": "00:03:20",
+      "description": "White van entering parking area"
+    },
+    {
+      "frame_id": 27,
+      "ts": "00:03:40",
+      "description": "White van parked in parking area, driver stepping out"
+    },
+    {
+      "frame_id": 28,
+      "ts": "00:04:00",
+      "description": "Parking area quiet, three vehicles parked"
+    },
+    {
+      "frame_id": 29,
+      "ts": "00:04:20",
+      "description": "Restricted zone fence intact, no activity"
+    },
+    {
+      "frame_id": 30,
+      "ts": "00:04:40",
+      "description": "Restricted zone clear"
+    },
+    {
+      "frame_id": 31,
+      "ts": "00:05:00",
+      "description": "Restricted zone clear"
+    },
+    {
+      "frame_id": 32,
+      "ts": "00:05:20",
+      "description": "Restricted zone clear"
+    }
+  ]
+}

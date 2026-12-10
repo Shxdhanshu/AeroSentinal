@@ -1,0 +1,1427 @@
+{
+  "summary": {
+    "frames": 41,
+    "events": 25,
+    "tracks": 13,
+    "by_activity": {
+      "entering": 3,
+      "leaving": 7,
+      "loitering": 1,
+      "parked": 4,
+      "stationary": 3,
+      "moving": 7
+    },
+    "repeat_vehicles": [
+      {
+        "track_id": 2,
+        "label": "truck",
+        "signature": "truck|blue|ford|f150",
+        "identity_evidence": "stated_make_model",
+        "attributes": {
+          "color": "blue",
+          "make": "Ford",
+          "model": "F150"
+        },
+        "first_seen_ts": "08:03:00",
+        "last_seen_ts": "00:06:00",
+        "sightings": 9,
+        "event_ids": [
+          2,
+          3,
+          9,
+          12,
+          13,
+          14,
+          21,
+          24,
+          25
+        ],
+        "zones_visited": [
+          "main_gate",
+          "garage",
+          "parking"
+        ],
+        "entry_count": 2,
+        "exit_count": 2,
+        "observed_frames": 9
+      },
+      {
+        "track_id": 6,
+        "label": "van",
+        "signature": "van|white",
+        "identity_evidence": "appearance",
+        "attributes": {
+          "color": "white"
+        },
+        "first_seen_ts": "12:00:00",
+        "last_seen_ts": "12:04:00",
+        "sightings": 2,
+        "event_ids": [
+          7,
+          11
+        ],
+        "zones_visited": [
+          "parking"
+        ],
+        "entry_count": 1,
+        "exit_count": 1,
+        "observed_frames": 3
+      },
+      {
+        "track_id": 12,
+        "label": "car",
+        "signature": "car|silver",
+        "identity_evidence": "appearance",
+        "attributes": {
+          "color": "silver"
+        },
+        "first_seen_ts": "19:01:00",
+        "last_seen_ts": "19:02:00",
+        "sightings": 2,
+        "event_ids": [
+          18,
+          19
+        ],
+        "zones_visited": [
+          "parking",
+          "main_gate"
+        ],
+        "entry_count": 0,
+        "exit_count": 1,
+        "observed_frames": 2
+      }
+    ]
+  },
+  "events": [
+    {
+      "event_id": 1,
+      "track_id": 1,
+      "label": "person",
+      "zone": "main_gate",
+      "activity": "stationary",
+      "status": "closed",
+      "close_reason": "absent_in_view",
+      "start_ts": "08:02:00",
+      "end_ts": "08:02:00",
+      "start_dt": "2026-12-09T08:02:00",
+      "end_dt": "2026-12-09T08:02:00",
+      "duration_s": 0,
+      "frame_ids": [
+        5
+      ],
+      "frame_count": 1,
+      "actions": [
+        "stationary"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": "navy"
+      },
+      "identity_evidence": "appearance",
+      "drone": {
+        "start": {
+          "lat": 22.253009,
+          "lon": 84.9010034,
+          "altitude": 43.4,
+          "battery": 96.8
+        },
+        "end": {
+          "lat": 22.253009,
+          "lon": 84.9010034,
+          "altitude": 43.4,
+          "battery": 96.8
+        }
+      }
+    },
+    {
+      "event_id": 2,
+      "track_id": 2,
+      "label": "truck",
+      "zone": "main_gate",
+      "activity": "entering",
+      "status": "closed",
+      "close_reason": "zone_change",
+      "start_ts": "08:03:00",
+      "end_ts": "08:03:00",
+      "start_dt": "2026-12-09T08:03:00",
+      "end_dt": "2026-12-09T08:03:00",
+      "duration_s": 0,
+      "frame_ids": [
+        6
+      ],
+      "frame_count": 1,
+      "actions": [
+        "entering"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": "blue",
+        "make": "Ford",
+        "model": "F150"
+      },
+      "identity_evidence": "stated_make_model",
+      "drone": {
+        "start": {
+          "lat": 22.2530041,
+          "lon": 84.9009849,
+          "altitude": 46.9,
+          "battery": 96.0
+        },
+        "end": {
+          "lat": 22.2530041,
+          "lon": 84.9009849,
+          "altitude": 46.9,
+          "battery": 96.0
+        }
+      }
+    },
+    {
+      "event_id": 3,
+      "track_id": 2,
+      "label": "truck",
+      "zone": "garage",
+      "activity": "parked",
+      "status": "closed",
+      "close_reason": "gap_timeout",
+      "start_ts": "08:04:00",
+      "end_ts": "08:04:00",
+      "start_dt": "2026-12-09T08:04:00",
+      "end_dt": "2026-12-09T08:04:00",
+      "duration_s": 0,
+      "frame_ids": [
+        7
+      ],
+      "frame_count": 1,
+      "actions": [
+        "stationary"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": "blue",
+        "make": "Ford",
+        "model": "F150"
+      },
+      "identity_evidence": "stated_make_model",
+      "drone": {
+        "start": {
+          "lat": 22.2533575,
+          "lon": 84.900721,
+          "altitude": 46.1,
+          "battery": 95.2
+        },
+        "end": {
+          "lat": 22.2533575,
+          "lon": 84.900721,
+          "altitude": 46.1,
+          "battery": 95.2
+        }
+      }
+    },
+    {
+      "event_id": 4,
+      "track_id": 3,
+      "label": "person",
+      "zone": "garage",
+      "activity": "moving",
+      "status": "closed",
+      "close_reason": "gap_timeout",
+      "start_ts": "08:04:00",
+      "end_ts": "08:04:00",
+      "start_dt": "2026-12-09T08:04:00",
+      "end_dt": "2026-12-09T08:04:00",
+      "duration_s": 0,
+      "frame_ids": [
+        7
+      ],
+      "frame_count": 1,
+      "actions": [
+        "moving"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": null
+      },
+      "identity_evidence": "none",
+      "drone": {
+        "start": {
+          "lat": 22.2533575,
+          "lon": 84.900721,
+          "altitude": 46.1,
+          "battery": 95.2
+        },
+        "end": {
+          "lat": 22.2533575,
+          "lon": 84.900721,
+          "altitude": 46.1,
+          "battery": 95.2
+        }
+      }
+    },
+    {
+      "event_id": 5,
+      "track_id": 4,
+      "label": "person",
+      "zone": "parking",
+      "activity": "moving",
+      "status": "closed",
+      "close_reason": "gap_timeout",
+      "start_ts": "08:05:00",
+      "end_ts": "08:05:00",
+      "start_dt": "2026-12-09T08:05:00",
+      "end_dt": "2026-12-09T08:05:00",
+      "duration_s": 0,
+      "frame_ids": [
+        8
+      ],
+      "frame_count": 1,
+      "actions": [
+        "moving"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": null
+      },
+      "identity_evidence": "none",
+      "drone": {
+        "start": {
+          "lat": 22.2525573,
+          "lon": 84.9011829,
+          "altitude": 43.5,
+          "battery": 94.4
+        },
+        "end": {
+          "lat": 22.2525573,
+          "lon": 84.9011829,
+          "altitude": 43.5,
+          "battery": 94.4
+        }
+      }
+    },
+    {
+      "event_id": 6,
+      "track_id": 5,
+      "label": "person",
+      "zone": "parking",
+      "activity": "moving",
+      "status": "closed",
+      "close_reason": "gap_timeout",
+      "start_ts": "08:05:00",
+      "end_ts": "08:05:00",
+      "start_dt": "2026-12-09T08:05:00",
+      "end_dt": "2026-12-09T08:05:00",
+      "duration_s": 0,
+      "frame_ids": [
+        8
+      ],
+      "frame_count": 1,
+      "actions": [
+        "moving"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": null
+      },
+      "identity_evidence": "none",
+      "drone": {
+        "start": {
+          "lat": 22.2525573,
+          "lon": 84.9011829,
+          "altitude": 43.5,
+          "battery": 94.4
+        },
+        "end": {
+          "lat": 22.2525573,
+          "lon": 84.9011829,
+          "altitude": 43.5,
+          "battery": 94.4
+        }
+      }
+    },
+    {
+      "event_id": 7,
+      "track_id": 6,
+      "label": "van",
+      "zone": "parking",
+      "activity": "entering",
+      "status": "closed",
+      "close_reason": "gap_timeout",
+      "start_ts": "12:00:00",
+      "end_ts": "12:01:00",
+      "start_dt": "2026-12-09T12:00:00",
+      "end_dt": "2026-12-09T12:01:00",
+      "duration_s": 60,
+      "frame_ids": [
+        9,
+        10
+      ],
+      "frame_count": 2,
+      "actions": [
+        "entering",
+        "stationary"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": "white"
+      },
+      "identity_evidence": "appearance",
+      "drone": {
+        "start": {
+          "lat": 22.2525681,
+          "lon": 84.9012108,
+          "altitude": 46.8,
+          "battery": 100.0
+        },
+        "end": {
+          "lat": 22.2525688,
+          "lon": 84.9011946,
+          "altitude": 42.5,
+          "battery": 99.2
+        }
+      }
+    },
+    {
+      "event_id": 8,
+      "track_id": 7,
+      "label": "person",
+      "zone": "parking",
+      "activity": "stationary",
+      "status": "closed",
+      "close_reason": "gap_timeout",
+      "start_ts": "12:01:00",
+      "end_ts": "12:01:00",
+      "start_dt": "2026-12-09T12:01:00",
+      "end_dt": "2026-12-09T12:01:00",
+      "duration_s": 0,
+      "frame_ids": [
+        10
+      ],
+      "frame_count": 1,
+      "actions": [
+        "stationary"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": null
+      },
+      "identity_evidence": "none",
+      "drone": {
+        "start": {
+          "lat": 22.2525688,
+          "lon": 84.9011946,
+          "altitude": 42.5,
+          "battery": 99.2
+        },
+        "end": {
+          "lat": 22.2525688,
+          "lon": 84.9011946,
+          "altitude": 42.5,
+          "battery": 99.2
+        }
+      }
+    },
+    {
+      "event_id": 9,
+      "track_id": 2,
+      "label": "truck",
+      "zone": "garage",
+      "activity": "parked",
+      "status": "closed",
+      "close_reason": "gap_timeout",
+      "start_ts": "12:02:00",
+      "end_ts": "12:02:00",
+      "start_dt": "2026-12-09T12:02:00",
+      "end_dt": "2026-12-09T12:02:00",
+      "duration_s": 0,
+      "frame_ids": [
+        11
+      ],
+      "frame_count": 1,
+      "actions": [
+        "stationary"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": "blue",
+        "make": "Ford",
+        "model": "F150"
+      },
+      "identity_evidence": "stated_make_model",
+      "drone": {
+        "start": {
+          "lat": 22.2533536,
+          "lon": 84.9007111,
+          "altitude": 43.8,
+          "battery": 98.4
+        },
+        "end": {
+          "lat": 22.2533536,
+          "lon": 84.9007111,
+          "altitude": 43.8,
+          "battery": 98.4
+        }
+      }
+    },
+    {
+      "event_id": 10,
+      "track_id": 8,
+      "label": "person",
+      "zone": "main_gate",
+      "activity": "leaving",
+      "status": "closed",
+      "close_reason": "absent_in_view",
+      "start_ts": "12:03:00",
+      "end_ts": "12:03:00",
+      "start_dt": "2026-12-09T12:03:00",
+      "end_dt": "2026-12-09T12:03:00",
+      "duration_s": 0,
+      "frame_ids": [
+        12
+      ],
+      "frame_count": 1,
+      "actions": [
+        "leaving"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": null
+      },
+      "identity_evidence": "none",
+      "drone": {
+        "start": {
+          "lat": 22.2529985,
+          "lon": 84.9010146,
+          "altitude": 46.2,
+          "battery": 97.6
+        },
+        "end": {
+          "lat": 22.2529985,
+          "lon": 84.9010146,
+          "altitude": 46.2,
+          "battery": 97.6
+        }
+      }
+    },
+    {
+      "event_id": 11,
+      "track_id": 6,
+      "label": "van",
+      "zone": "parking",
+      "activity": "leaving",
+      "status": "closed",
+      "close_reason": "gap_timeout",
+      "start_ts": "12:04:00",
+      "end_ts": "12:04:00",
+      "start_dt": "2026-12-09T12:04:00",
+      "end_dt": "2026-12-09T12:04:00",
+      "duration_s": 0,
+      "frame_ids": [
+        13
+      ],
+      "frame_count": 1,
+      "actions": [
+        "leaving"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": "white"
+      },
+      "identity_evidence": "appearance",
+      "drone": {
+        "start": {
+          "lat": 22.2525536,
+          "lon": 84.9011757,
+          "altitude": 46.3,
+          "battery": 96.8
+        },
+        "end": {
+          "lat": 22.2525536,
+          "lon": 84.9011757,
+          "altitude": 46.3,
+          "battery": 96.8
+        }
+      }
+    },
+    {
+      "event_id": 12,
+      "track_id": 2,
+      "label": "truck",
+      "zone": "main_gate",
+      "activity": "leaving",
+      "status": "closed",
+      "close_reason": "gap_timeout",
+      "start_ts": "12:05:00",
+      "end_ts": "12:05:00",
+      "start_dt": "2026-12-09T12:05:00",
+      "end_dt": "2026-12-09T12:05:00",
+      "duration_s": 0,
+      "frame_ids": [
+        14
+      ],
+      "frame_count": 1,
+      "actions": [
+        "leaving"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": "blue",
+        "make": "Ford",
+        "model": "F150"
+      },
+      "identity_evidence": "stated_make_model",
+      "drone": {
+        "start": {
+          "lat": 22.2529951,
+          "lon": 84.900997,
+          "altitude": 44.4,
+          "battery": 96.0
+        },
+        "end": {
+          "lat": 22.2529951,
+          "lon": 84.900997,
+          "altitude": 44.4,
+          "battery": 96.0
+        }
+      }
+    },
+    {
+      "event_id": 13,
+      "track_id": 2,
+      "label": "truck",
+      "zone": "main_gate",
+      "activity": "entering",
+      "status": "closed",
+      "close_reason": "zone_change",
+      "start_ts": "15:31:00",
+      "end_ts": "15:31:00",
+      "start_dt": "2026-12-09T15:31:00",
+      "end_dt": "2026-12-09T15:31:00",
+      "duration_s": 0,
+      "frame_ids": [
+        16
+      ],
+      "frame_count": 1,
+      "actions": [
+        "entering"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": "blue",
+        "make": "Ford",
+        "model": "F150"
+      },
+      "identity_evidence": "stated_make_model",
+      "drone": {
+        "start": {
+          "lat": 22.2530002,
+          "lon": 84.9010097,
+          "altitude": 45.6,
+          "battery": 99.2
+        },
+        "end": {
+          "lat": 22.2530002,
+          "lon": 84.9010097,
+          "altitude": 45.6,
+          "battery": 99.2
+        }
+      }
+    },
+    {
+      "event_id": 14,
+      "track_id": 2,
+      "label": "truck",
+      "zone": "parking",
+      "activity": "parked",
+      "status": "closed",
+      "close_reason": "gap_timeout",
+      "start_ts": "15:32:00",
+      "end_ts": "15:32:00",
+      "start_dt": "2026-12-09T15:32:00",
+      "end_dt": "2026-12-09T15:32:00",
+      "duration_s": 0,
+      "frame_ids": [
+        17
+      ],
+      "frame_count": 1,
+      "actions": [
+        "stationary"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": "blue",
+        "make": "Ford",
+        "model": "F150"
+      },
+      "identity_evidence": "stated_make_model",
+      "drone": {
+        "start": {
+          "lat": 22.2525505,
+          "lon": 84.9012103,
+          "altitude": 43.6,
+          "battery": 98.4
+        },
+        "end": {
+          "lat": 22.2525505,
+          "lon": 84.9012103,
+          "altitude": 43.6,
+          "battery": 98.4
+        }
+      }
+    },
+    {
+      "event_id": 15,
+      "track_id": 9,
+      "label": "person",
+      "zone": "restricted_zone",
+      "activity": "leaving",
+      "status": "closed",
+      "close_reason": "gap_timeout",
+      "start_ts": "15:33:00",
+      "end_ts": "15:34:00",
+      "start_dt": "2026-12-09T15:33:00",
+      "end_dt": "2026-12-09T15:34:00",
+      "duration_s": 60,
+      "frame_ids": [
+        18,
+        19
+      ],
+      "frame_count": 2,
+      "actions": [
+        "stationary",
+        "leaving"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": "yellow"
+      },
+      "identity_evidence": "appearance",
+      "drone": {
+        "start": {
+          "lat": 22.2535361,
+          "lon": 84.901696,
+          "altitude": 44.9,
+          "battery": 97.6
+        },
+        "end": {
+          "lat": 22.2535396,
+          "lon": 84.901661,
+          "altitude": 43.3,
+          "battery": 96.8
+        }
+      }
+    },
+    {
+      "event_id": 16,
+      "track_id": 10,
+      "label": "person",
+      "zone": "parking",
+      "activity": "moving",
+      "status": "closed",
+      "close_reason": "absent_in_view",
+      "start_ts": "19:00:00",
+      "end_ts": "19:00:00",
+      "start_dt": "2026-12-09T19:00:00",
+      "end_dt": "2026-12-09T19:00:00",
+      "duration_s": 0,
+      "frame_ids": [
+        21
+      ],
+      "frame_count": 1,
+      "actions": [
+        "moving"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": null
+      },
+      "identity_evidence": "none",
+      "drone": {
+        "start": {
+          "lat": 22.2525647,
+          "lon": 84.9011787,
+          "altitude": 45.7,
+          "battery": 100.0
+        },
+        "end": {
+          "lat": 22.2525647,
+          "lon": 84.9011787,
+          "altitude": 45.7,
+          "battery": 100.0
+        }
+      }
+    },
+    {
+      "event_id": 17,
+      "track_id": 11,
+      "label": "person",
+      "zone": "parking",
+      "activity": "moving",
+      "status": "closed",
+      "close_reason": "absent_in_view",
+      "start_ts": "19:00:00",
+      "end_ts": "19:00:00",
+      "start_dt": "2026-12-09T19:00:00",
+      "end_dt": "2026-12-09T19:00:00",
+      "duration_s": 0,
+      "frame_ids": [
+        21
+      ],
+      "frame_count": 1,
+      "actions": [
+        "moving"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": null
+      },
+      "identity_evidence": "none",
+      "drone": {
+        "start": {
+          "lat": 22.2525647,
+          "lon": 84.9011787,
+          "altitude": 45.7,
+          "battery": 100.0
+        },
+        "end": {
+          "lat": 22.2525647,
+          "lon": 84.9011787,
+          "altitude": 45.7,
+          "battery": 100.0
+        }
+      }
+    },
+    {
+      "event_id": 18,
+      "track_id": 12,
+      "label": "car",
+      "zone": "parking",
+      "activity": "leaving",
+      "status": "closed",
+      "close_reason": "zone_change",
+      "start_ts": "19:01:00",
+      "end_ts": "19:01:00",
+      "start_dt": "2026-12-09T19:01:00",
+      "end_dt": "2026-12-09T19:01:00",
+      "duration_s": 0,
+      "frame_ids": [
+        22
+      ],
+      "frame_count": 1,
+      "actions": [
+        "leaving"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": "silver"
+      },
+      "identity_evidence": "appearance",
+      "drone": {
+        "start": {
+          "lat": 22.2525498,
+          "lon": 84.9011934,
+          "altitude": 43.4,
+          "battery": 99.2
+        },
+        "end": {
+          "lat": 22.2525498,
+          "lon": 84.9011934,
+          "altitude": 43.4,
+          "battery": 99.2
+        }
+      }
+    },
+    {
+      "event_id": 19,
+      "track_id": 12,
+      "label": "car",
+      "zone": "main_gate",
+      "activity": "leaving",
+      "status": "closed",
+      "close_reason": "absent_in_view",
+      "start_ts": "19:02:00",
+      "end_ts": "19:02:00",
+      "start_dt": "2026-12-09T19:02:00",
+      "end_dt": "2026-12-09T19:02:00",
+      "duration_s": 0,
+      "frame_ids": [
+        23
+      ],
+      "frame_count": 1,
+      "actions": [
+        "leaving"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": "silver"
+      },
+      "identity_evidence": "appearance",
+      "drone": {
+        "start": {
+          "lat": 22.2530139,
+          "lon": 84.9010049,
+          "altitude": 44.7,
+          "battery": 98.4
+        },
+        "end": {
+          "lat": 22.2530139,
+          "lon": 84.9010049,
+          "altitude": 44.7,
+          "battery": 98.4
+        }
+      }
+    },
+    {
+      "event_id": 20,
+      "track_id": 1,
+      "label": "person",
+      "zone": "main_gate",
+      "activity": "stationary",
+      "status": "closed",
+      "close_reason": "gap_timeout",
+      "start_ts": "19:03:00",
+      "end_ts": "19:03:00",
+      "start_dt": "2026-12-09T19:03:00",
+      "end_dt": "2026-12-09T19:03:00",
+      "duration_s": 0,
+      "frame_ids": [
+        24
+      ],
+      "frame_count": 1,
+      "actions": [
+        "stationary"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": "navy"
+      },
+      "identity_evidence": "appearance",
+      "drone": {
+        "start": {
+          "lat": 22.2529989,
+          "lon": 84.9010167,
+          "altitude": 47.9,
+          "battery": 97.6
+        },
+        "end": {
+          "lat": 22.2529989,
+          "lon": 84.9010167,
+          "altitude": 47.9,
+          "battery": 97.6
+        }
+      }
+    },
+    {
+      "event_id": 21,
+      "track_id": 2,
+      "label": "truck",
+      "zone": "parking",
+      "activity": "parked",
+      "status": "closed",
+      "close_reason": "gap_timeout",
+      "start_ts": "19:04:00",
+      "end_ts": "19:04:00",
+      "start_dt": "2026-12-09T19:04:00",
+      "end_dt": "2026-12-09T19:04:00",
+      "duration_s": 0,
+      "frame_ids": [
+        25
+      ],
+      "frame_count": 1,
+      "actions": [
+        "stationary"
+      ],
+      "time_of_day": "day",
+      "attributes": {
+        "color": "blue",
+        "make": "Ford",
+        "model": "F150"
+      },
+      "identity_evidence": "stated_make_model",
+      "drone": {
+        "start": {
+          "lat": 22.2525525,
+          "lon": 84.9011964,
+          "altitude": 46.0,
+          "battery": 96.8
+        },
+        "end": {
+          "lat": 22.2525525,
+          "lon": 84.9011964,
+          "altitude": 46.0,
+          "battery": 96.8
+        }
+      }
+    },
+    {
+      "event_id": 22,
+      "track_id": 13,
+      "label": "person",
+      "zone": "main_gate",
+      "activity": "loitering",
+      "status": "closed",
+      "close_reason": "zone_change",
+      "start_ts": "23:55:00",
+      "end_ts": "00:01:00",
+      "start_dt": "2026-12-09T23:55:00",
+      "end_dt": "2026-12-10T00:01:00",
+      "duration_s": 360,
+      "frame_ids": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "frame_count": 7,
+      "actions": [
+        "approaching",
+        "stationary",
+        "stationary",
+        "moving",
+        "stationary",
+        "stationary",
+        "stationary"
+      ],
+      "time_of_day": "night",
+      "attributes": {
+        "color": "black"
+      },
+      "identity_evidence": "appearance",
+      "drone": {
+        "start": {
+          "lat": 22.2529992,
+          "lon": 84.9010149,
+          "altitude": 44.6,
+          "battery": 99.2
+        },
+        "end": {
+          "lat": 22.2530146,
+          "lon": 84.9010129,
+          "altitude": 43.9,
+          "battery": 94.4
+        }
+      }
+    },
+    {
+      "event_id": 23,
+      "track_id": 13,
+      "label": "person",
+      "zone": "restricted_zone",
+      "activity": "moving",
+      "status": "closed",
+      "close_reason": "gap_timeout",
+      "start_ts": "00:02:00",
+      "end_ts": "00:04:00",
+      "start_dt": "2026-12-10T00:02:00",
+      "end_dt": "2026-12-10T00:04:00",
+      "duration_s": 120,
+      "frame_ids": [
+        34,
+        35,
+        36
+      ],
+      "frame_count": 3,
+      "actions": [
+        "moving",
+        "moving"
+      ],
+      "time_of_day": "night",
+      "attributes": {
+        "color": "black"
+      },
+      "identity_evidence": "appearance",
+      "drone": {
+        "start": {
+          "lat": 22.253554,
+          "lon": 84.9016638,
+          "altitude": 46.1,
+          "battery": 93.6
+        },
+        "end": {
+          "lat": 22.2535557,
+          "lon": 84.9016976,
+          "altitude": 47.1,
+          "battery": 92.0
+        }
+      }
+    },
+    {
+      "event_id": 24,
+      "track_id": 2,
+      "label": "truck",
+      "zone": "parking",
+      "activity": "moving",
+      "status": "closed",
+      "close_reason": "zone_change",
+      "start_ts": "00:05:00",
+      "end_ts": "00:05:00",
+      "start_dt": "2026-12-10T00:05:00",
+      "end_dt": "2026-12-10T00:05:00",
+      "duration_s": 0,
+      "frame_ids": [
+        37
+      ],
+      "frame_count": 1,
+      "actions": [
+        "moving"
+      ],
+      "time_of_day": "night",
+      "attributes": {
+        "color": "blue",
+        "make": "Ford",
+        "model": "F150"
+      },
+      "identity_evidence": "stated_make_model",
+      "drone": {
+        "start": {
+          "lat": 22.2525501,
+          "lon": 84.9011772,
+          "altitude": 43.6,
+          "battery": 91.2
+        },
+        "end": {
+          "lat": 22.2525501,
+          "lon": 84.9011772,
+          "altitude": 43.6,
+          "battery": 91.2
+        }
+      }
+    },
+    {
+      "event_id": 25,
+      "track_id": 2,
+      "label": "truck",
+      "zone": "main_gate",
+      "activity": "leaving",
+      "status": "closed",
+      "close_reason": "absent_in_view",
+      "start_ts": "00:06:00",
+      "end_ts": "00:06:00",
+      "start_dt": "2026-12-10T00:06:00",
+      "end_dt": "2026-12-10T00:06:00",
+      "duration_s": 0,
+      "frame_ids": [
+        38
+      ],
+      "frame_count": 1,
+      "actions": [
+        "leaving"
+      ],
+      "time_of_day": "night",
+      "attributes": {
+        "color": "blue",
+        "make": "Ford",
+        "model": "F150"
+      },
+      "identity_evidence": "stated_make_model",
+      "drone": {
+        "start": {
+          "lat": 22.2529999,
+          "lon": 84.9009843,
+          "altitude": 46.5,
+          "battery": 90.4
+        },
+        "end": {
+          "lat": 22.2529999,
+          "lon": 84.9009843,
+          "altitude": 46.5,
+          "battery": 90.4
+        }
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "track_id": 1,
+      "label": "person",
+      "signature": "person|navy",
+      "identity_evidence": "appearance",
+      "attributes": {
+        "color": "navy"
+      },
+      "first_seen_ts": "08:02:00",
+      "last_seen_ts": "19:03:00",
+      "sightings": 2,
+      "event_ids": [
+        1,
+        20
+      ],
+      "zones_visited": [
+        "main_gate"
+      ],
+      "entry_count": 0,
+      "exit_count": 0,
+      "observed_frames": 2
+    },
+    {
+      "track_id": 2,
+      "label": "truck",
+      "signature": "truck|blue|ford|f150",
+      "identity_evidence": "stated_make_model",
+      "attributes": {
+        "color": "blue",
+        "make": "Ford",
+        "model": "F150"
+      },
+      "first_seen_ts": "08:03:00",
+      "last_seen_ts": "00:06:00",
+      "sightings": 9,
+      "event_ids": [
+        2,
+        3,
+        9,
+        12,
+        13,
+        14,
+        21,
+        24,
+        25
+      ],
+      "zones_visited": [
+        "main_gate",
+        "garage",
+        "parking"
+      ],
+      "entry_count": 2,
+      "exit_count": 2,
+      "observed_frames": 9
+    },
+    {
+      "track_id": 3,
+      "label": "person",
+      "signature": "person|?",
+      "identity_evidence": "none",
+      "attributes": {
+        "color": null
+      },
+      "first_seen_ts": "08:04:00",
+      "last_seen_ts": "08:04:00",
+      "sightings": 1,
+      "event_ids": [
+        4
+      ],
+      "zones_visited": [
+        "garage"
+      ],
+      "entry_count": 0,
+      "exit_count": 0,
+      "observed_frames": 1
+    },
+    {
+      "track_id": 4,
+      "label": "person",
+      "signature": "person|?",
+      "identity_evidence": "none",
+      "attributes": {
+        "color": null
+      },
+      "first_seen_ts": "08:05:00",
+      "last_seen_ts": "08:05:00",
+      "sightings": 1,
+      "event_ids": [
+        5
+      ],
+      "zones_visited": [
+        "parking"
+      ],
+      "entry_count": 0,
+      "exit_count": 0,
+      "observed_frames": 1
+    },
+    {
+      "track_id": 5,
+      "label": "person",
+      "signature": "person|?",
+      "identity_evidence": "none",
+      "attributes": {
+        "color": null
+      },
+      "first_seen_ts": "08:05:00",
+      "last_seen_ts": "08:05:00",
+      "sightings": 1,
+      "event_ids": [
+        6
+      ],
+      "zones_visited": [
+        "parking"
+      ],
+      "entry_count": 0,
+      "exit_count": 0,
+      "observed_frames": 1
+    },
+    {
+      "track_id": 6,
+      "label": "van",
+      "signature": "van|white",
+      "identity_evidence": "appearance",
+      "attributes": {
+        "color": "white"
+      },
+      "first_seen_ts": "12:00:00",
+      "last_seen_ts": "12:04:00",
+      "sightings": 2,
+      "event_ids": [
+        7,
+        11
+      ],
+      "zones_visited": [
+        "parking"
+      ],
+      "entry_count": 1,
+      "exit_count": 1,
+      "observed_frames": 3
+    },
+    {
+      "track_id": 7,
+      "label": "person",
+      "signature": "person|?",
+      "identity_evidence": "none",
+      "attributes": {
+        "color": null
+      },
+      "first_seen_ts": "12:01:00",
+      "last_seen_ts": "12:01:00",
+      "sightings": 1,
+      "event_ids": [
+        8
+      ],
+      "zones_visited": [
+        "parking"
+      ],
+      "entry_count": 0,
+      "exit_count": 0,
+      "observed_frames": 1
+    },
+    {
+      "track_id": 8,
+      "label": "person",
+      "signature": "person|?",
+      "identity_evidence": "none",
+      "attributes": {
+        "color": null
+      },
+      "first_seen_ts": "12:03:00",
+      "last_seen_ts": "12:03:00",
+      "sightings": 1,
+      "event_ids": [
+        10
+      ],
+      "zones_visited": [
+        "main_gate"
+      ],
+      "entry_count": 0,
+      "exit_count": 1,
+      "observed_frames": 1
+    },
+    {
+      "track_id": 9,
+      "label": "person",
+      "signature": "person|yellow",
+      "identity_evidence": "appearance",
+      "attributes": {
+        "color": "yellow"
+      },
+      "first_seen_ts": "15:33:00",
+      "last_seen_ts": "15:34:00",
+      "sightings": 1,
+      "event_ids": [
+        15
+      ],
+      "zones_visited": [
+        "restricted_zone"
+      ],
+      "entry_count": 0,
+      "exit_count": 1,
+      "observed_frames": 2
+    },
+    {
+      "track_id": 10,
+      "label": "person",
+      "signature": "person|?",
+      "identity_evidence": "none",
+      "attributes": {
+        "color": null
+      },
+      "first_seen_ts": "19:00:00",
+      "last_seen_ts": "19:00:00",
+      "sightings": 1,
+      "event_ids": [
+        16
+      ],
+      "zones_visited": [
+        "parking"
+      ],
+      "entry_count": 0,
+      "exit_count": 0,
+      "observed_frames": 1
+    },
+    {
+      "track_id": 11,
+      "label": "person",
+      "signature": "person|?",
+      "identity_evidence": "none",
+      "attributes": {
+        "color": null
+      },
+      "first_seen_ts": "19:00:00",
+      "last_seen_ts": "19:00:00",
+      "sightings": 1,
+      "event_ids": [
+        17
+      ],
+      "zones_visited": [
+        "parking"
+      ],
+      "entry_count": 0,
+      "exit_count": 0,
+      "observed_frames": 1
+    },
+    {
+      "track_id": 12,
+      "label": "car",
+      "signature": "car|silver",
+      "identity_evidence": "appearance",
+      "attributes": {
+        "color": "silver"
+      },
+      "first_seen_ts": "19:01:00",
+      "last_seen_ts": "19:02:00",
+      "sightings": 2,
+      "event_ids": [
+        18,
+        19
+      ],
+      "zones_visited": [
+        "parking",
+        "main_gate"
+      ],
+      "entry_count": 0,
+      "exit_count": 1,
+      "observed_frames": 2
+    },
+    {
+      "track_id": 13,
+      "label": "person",
+      "signature": "person|black",
+      "identity_evidence": "appearance",
+      "attributes": {
+        "color": "black"
+      },
+      "first_seen_ts": "23:55:00",
+      "last_seen_ts": "00:04:00",
+      "sightings": 2,
+      "event_ids": [
+        22,
+        23
+      ],
+      "zones_visited": [
+        "main_gate",
+        "restricted_zone"
+      ],
+      "entry_count": 0,
+      "exit_count": 0,
+      "observed_frames": 10
+    }
+  ]
+}

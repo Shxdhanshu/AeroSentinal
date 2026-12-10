@@ -1,0 +1,1331 @@
+{
+  "name": "aerosentinel_day",
+  "description": "One day at a monitored property: 5 patrol missions, including a gate-loitering and restricted-zone intrusion event that starts before midnight and ends after it.",
+  "seed": 2026,
+  "start_date": "2026-12-09",
+  "zones": [
+    "main_gate",
+    "garage",
+    "parking",
+    "restricted_zone"
+  ],
+  "frame_count": 41,
+  "frames": [
+    {
+      "frame_id": 1,
+      "ts": "07:58:00",
+      "datetime": "2026-12-09T07:58:00",
+      "mission_id": "M1",
+      "mission_name": "Morning patrol",
+      "time_of_day": "day",
+      "location": "main_gate",
+      "description": "Main gate closed, property empty at dawn",
+      "objects": [],
+      "activity": "no_activity",
+      "tags": [
+        "empty"
+      ],
+      "telemetry": {
+        "ts": "07:58:00",
+        "lat": 22.2529863,
+        "lon": 84.9010001,
+        "altitude": 45.1,
+        "speed": 0.0,
+        "heading": 0.0,
+        "battery": 100.0,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 2,
+      "ts": "07:59:00",
+      "datetime": "2026-12-09T07:59:00",
+      "mission_id": "M1",
+      "mission_name": "Morning patrol",
+      "time_of_day": "day",
+      "location": "garage",
+      "description": "Garage door closed, no vehicles outside the garage",
+      "objects": [],
+      "activity": "no_activity",
+      "tags": [
+        "empty"
+      ],
+      "telemetry": {
+        "ts": "07:59:00",
+        "lat": 22.2533723,
+        "lon": 84.9006934,
+        "altitude": 43.3,
+        "speed": 0.89,
+        "heading": 323.7,
+        "battery": 99.2,
+        "zone": "garage"
+      }
+    },
+    {
+      "frame_id": 3,
+      "ts": "08:00:00",
+      "datetime": "2026-12-09T08:00:00",
+      "mission_id": "M1",
+      "mission_name": "Morning patrol",
+      "time_of_day": "day",
+      "location": "parking",
+      "description": "Parking area empty",
+      "objects": [],
+      "activity": "no_activity",
+      "tags": [
+        "empty"
+      ],
+      "telemetry": {
+        "ts": "08:00:00",
+        "lat": 22.2525545,
+        "lon": 84.9011963,
+        "altitude": 46.7,
+        "speed": 1.75,
+        "heading": 150.4,
+        "battery": 98.4,
+        "zone": "parking"
+      }
+    },
+    {
+      "frame_id": 4,
+      "ts": "08:01:00",
+      "datetime": "2026-12-09T08:01:00",
+      "mission_id": "M1",
+      "mission_name": "Morning patrol",
+      "time_of_day": "day",
+      "location": "restricted_zone",
+      "description": "Restricted zone fence intact, no activity",
+      "objects": [],
+      "activity": "no_activity",
+      "tags": [
+        "empty"
+      ],
+      "telemetry": {
+        "ts": "08:01:00",
+        "lat": 22.2535407,
+        "lon": 84.9016884,
+        "altitude": 46.6,
+        "speed": 2.02,
+        "heading": 24.8,
+        "battery": 97.6,
+        "zone": "restricted_zone"
+      }
+    },
+    {
+      "frame_id": 5,
+      "ts": "08:02:00",
+      "datetime": "2026-12-09T08:02:00",
+      "mission_id": "M1",
+      "mission_name": "Morning patrol",
+      "time_of_day": "day",
+      "location": "main_gate",
+      "description": "Security guard in navy uniform opening the main gate",
+      "objects": [
+        {
+          "label": "person",
+          "color": "navy",
+          "make": null,
+          "model": null,
+          "activity": "opening_gate"
+        }
+      ],
+      "activity": "gate_opened",
+      "tags": [
+        "people_enter"
+      ],
+      "telemetry": {
+        "ts": "08:02:00",
+        "lat": 22.253009,
+        "lon": 84.9010034,
+        "altitude": 43.4,
+        "speed": 1.54,
+        "heading": 230.0,
+        "battery": 96.8,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 6,
+      "ts": "08:03:00",
+      "datetime": "2026-12-09T08:03:00",
+      "mission_id": "M1",
+      "mission_name": "Morning patrol",
+      "time_of_day": "day",
+      "location": "main_gate",
+      "description": "Blue Ford F150 pickup truck entering through the main gate",
+      "objects": [
+        {
+          "label": "truck",
+          "color": "blue",
+          "make": "Ford",
+          "model": "F150",
+          "activity": "entering"
+        }
+      ],
+      "activity": "vehicle_entering",
+      "tags": [
+        "blue_truck",
+        "vehicle_enter"
+      ],
+      "telemetry": {
+        "ts": "08:03:00",
+        "lat": 22.2530041,
+        "lon": 84.9009849,
+        "altitude": 46.9,
+        "speed": 0.03,
+        "heading": 254.0,
+        "battery": 96.0,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 7,
+      "ts": "08:04:00",
+      "datetime": "2026-12-09T08:04:00",
+      "mission_id": "M1",
+      "mission_name": "Morning patrol",
+      "time_of_day": "day",
+      "location": "garage",
+      "description": "Blue Ford F150 parking at the garage, driver stepping out",
+      "objects": [
+        {
+          "label": "truck",
+          "color": "blue",
+          "make": "Ford",
+          "model": "F150",
+          "activity": "parked"
+        },
+        {
+          "label": "person",
+          "color": null,
+          "make": null,
+          "model": null,
+          "activity": "walking"
+        }
+      ],
+      "activity": "vehicle_parked",
+      "tags": [
+        "blue_truck"
+      ],
+      "telemetry": {
+        "ts": "08:04:00",
+        "lat": 22.2533575,
+        "lon": 84.900721,
+        "altitude": 46.1,
+        "speed": 0.8,
+        "heading": 325.4,
+        "battery": 95.2,
+        "zone": "garage"
+      }
+    },
+    {
+      "frame_id": 8,
+      "ts": "08:05:00",
+      "datetime": "2026-12-09T08:05:00",
+      "mission_id": "M1",
+      "mission_name": "Morning patrol",
+      "time_of_day": "day",
+      "location": "parking",
+      "description": "Two employees walking from the parking area to the office",
+      "objects": [
+        {
+          "label": "person",
+          "color": null,
+          "make": null,
+          "model": null,
+          "activity": "walking"
+        },
+        {
+          "label": "person",
+          "color": null,
+          "make": null,
+          "model": null,
+          "activity": "walking"
+        }
+      ],
+      "activity": "people_walking",
+      "tags": [
+        "people_enter"
+      ],
+      "telemetry": {
+        "ts": "08:05:00",
+        "lat": 22.2525573,
+        "lon": 84.9011829,
+        "altitude": 43.5,
+        "speed": 1.68,
+        "heading": 151.9,
+        "battery": 94.4,
+        "zone": "parking"
+      }
+    },
+    {
+      "frame_id": 9,
+      "ts": "12:00:00",
+      "datetime": "2026-12-09T12:00:00",
+      "mission_id": "M2",
+      "mission_name": "Midday patrol",
+      "time_of_day": "day",
+      "location": "parking",
+      "description": "White delivery van entering the parking area",
+      "objects": [
+        {
+          "label": "van",
+          "color": "white",
+          "make": null,
+          "model": null,
+          "activity": "entering"
+        }
+      ],
+      "activity": "vehicle_entering",
+      "tags": [
+        "vehicle_enter"
+      ],
+      "telemetry": {
+        "ts": "12:00:00",
+        "lat": 22.2525681,
+        "lon": 84.9012108,
+        "altitude": 46.8,
+        "speed": 0.0,
+        "heading": 0.0,
+        "battery": 100.0,
+        "zone": "parking"
+      }
+    },
+    {
+      "frame_id": 10,
+      "ts": "12:01:00",
+      "datetime": "2026-12-09T12:01:00",
+      "mission_id": "M2",
+      "mission_name": "Midday patrol",
+      "time_of_day": "day",
+      "location": "parking",
+      "description": "White van parked in the parking area, driver unloading boxes",
+      "objects": [
+        {
+          "label": "van",
+          "color": "white",
+          "make": null,
+          "model": null,
+          "activity": "parked"
+        },
+        {
+          "label": "person",
+          "color": null,
+          "make": null,
+          "model": null,
+          "activity": "unloading"
+        }
+      ],
+      "activity": "delivery",
+      "tags": [],
+      "telemetry": {
+        "ts": "12:01:00",
+        "lat": 22.2525688,
+        "lon": 84.9011946,
+        "altitude": 42.5,
+        "speed": 0.03,
+        "heading": 272.7,
+        "battery": 99.2,
+        "zone": "parking"
+      }
+    },
+    {
+      "frame_id": 11,
+      "ts": "12:02:00",
+      "datetime": "2026-12-09T12:02:00",
+      "mission_id": "M2",
+      "mission_name": "Midday patrol",
+      "time_of_day": "day",
+      "location": "garage",
+      "description": "Blue Ford F150 still parked at the garage",
+      "objects": [
+        {
+          "label": "truck",
+          "color": "blue",
+          "make": "Ford",
+          "model": "F150",
+          "activity": "parked"
+        }
+      ],
+      "activity": "vehicle_parked",
+      "tags": [
+        "blue_truck"
+      ],
+      "telemetry": {
+        "ts": "12:02:00",
+        "lat": 22.2533536,
+        "lon": 84.9007111,
+        "altitude": 43.8,
+        "speed": 1.68,
+        "heading": 330.3,
+        "battery": 98.4,
+        "zone": "garage"
+      }
+    },
+    {
+      "frame_id": 12,
+      "ts": "12:03:00",
+      "datetime": "2026-12-09T12:03:00",
+      "mission_id": "M2",
+      "mission_name": "Midday patrol",
+      "time_of_day": "day",
+      "location": "main_gate",
+      "description": "Courier walking out through the main gate",
+      "objects": [
+        {
+          "label": "person",
+          "color": null,
+          "make": null,
+          "model": null,
+          "activity": "leaving"
+        }
+      ],
+      "activity": "person_leaving",
+      "tags": [
+        "people_leave"
+      ],
+      "telemetry": {
+        "ts": "12:03:00",
+        "lat": 22.2529985,
+        "lon": 84.9010146,
+        "altitude": 46.2,
+        "speed": 0.84,
+        "heading": 141.7,
+        "battery": 97.6,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 13,
+      "ts": "12:04:00",
+      "datetime": "2026-12-09T12:04:00",
+      "mission_id": "M2",
+      "mission_name": "Midday patrol",
+      "time_of_day": "day",
+      "location": "parking",
+      "description": "White van leaving the parking area",
+      "objects": [
+        {
+          "label": "van",
+          "color": "white",
+          "make": null,
+          "model": null,
+          "activity": "leaving"
+        }
+      ],
+      "activity": "vehicle_leaving",
+      "tags": [
+        "vehicle_leave"
+      ],
+      "telemetry": {
+        "ts": "12:04:00",
+        "lat": 22.2525536,
+        "lon": 84.9011757,
+        "altitude": 46.3,
+        "speed": 0.87,
+        "heading": 161.5,
+        "battery": 96.8,
+        "zone": "parking"
+      }
+    },
+    {
+      "frame_id": 14,
+      "ts": "12:05:00",
+      "datetime": "2026-12-09T12:05:00",
+      "mission_id": "M2",
+      "mission_name": "Midday patrol",
+      "time_of_day": "day",
+      "location": "main_gate",
+      "description": "Blue Ford F150 leaving through the main gate",
+      "objects": [
+        {
+          "label": "truck",
+          "color": "blue",
+          "make": "Ford",
+          "model": "F150",
+          "activity": "leaving"
+        }
+      ],
+      "activity": "vehicle_leaving",
+      "tags": [
+        "blue_truck",
+        "vehicle_leave"
+      ],
+      "telemetry": {
+        "ts": "12:05:00",
+        "lat": 22.2529951,
+        "lon": 84.900997,
+        "altitude": 44.4,
+        "speed": 0.87,
+        "heading": 339.5,
+        "battery": 96.0,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 15,
+      "ts": "15:30:00",
+      "datetime": "2026-12-09T15:30:00",
+      "mission_id": "M3",
+      "mission_name": "Afternoon patrol",
+      "time_of_day": "day",
+      "location": "main_gate",
+      "description": "Main gate open, no activity",
+      "objects": [],
+      "activity": "no_activity",
+      "tags": [
+        "empty"
+      ],
+      "telemetry": {
+        "ts": "15:30:00",
+        "lat": 22.2530031,
+        "lon": 84.9009999,
+        "altitude": 42.7,
+        "speed": 0.0,
+        "heading": 0.0,
+        "battery": 100.0,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 16,
+      "ts": "15:31:00",
+      "datetime": "2026-12-09T15:31:00",
+      "mission_id": "M3",
+      "mission_name": "Afternoon patrol",
+      "time_of_day": "day",
+      "location": "main_gate",
+      "description": "Blue Ford F150 entering through the main gate again",
+      "objects": [
+        {
+          "label": "truck",
+          "color": "blue",
+          "make": "Ford",
+          "model": "F150",
+          "activity": "entering"
+        }
+      ],
+      "activity": "vehicle_entering",
+      "tags": [
+        "blue_truck",
+        "vehicle_enter"
+      ],
+      "telemetry": {
+        "ts": "15:31:00",
+        "lat": 22.2530002,
+        "lon": 84.9010097,
+        "altitude": 45.6,
+        "speed": 0.02,
+        "heading": 107.5,
+        "battery": 99.2,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 17,
+      "ts": "15:32:00",
+      "datetime": "2026-12-09T15:32:00",
+      "mission_id": "M3",
+      "mission_name": "Afternoon patrol",
+      "time_of_day": "day",
+      "location": "parking",
+      "description": "Blue Ford F150 parked in the parking area",
+      "objects": [
+        {
+          "label": "truck",
+          "color": "blue",
+          "make": "Ford",
+          "model": "F150",
+          "activity": "parked"
+        }
+      ],
+      "activity": "vehicle_parked",
+      "tags": [
+        "blue_truck"
+      ],
+      "telemetry": {
+        "ts": "15:32:00",
+        "lat": 22.2525505,
+        "lon": 84.9012103,
+        "altitude": 43.6,
+        "speed": 0.9,
+        "heading": 157.6,
+        "battery": 98.4,
+        "zone": "parking"
+      }
+    },
+    {
+      "frame_id": 18,
+      "ts": "15:33:00",
+      "datetime": "2026-12-09T15:33:00",
+      "mission_id": "M3",
+      "mission_name": "Afternoon patrol",
+      "time_of_day": "day",
+      "location": "restricted_zone",
+      "description": "Maintenance worker in yellow hi-vis vest inspecting the restricted zone fence",
+      "objects": [
+        {
+          "label": "person",
+          "color": "yellow",
+          "make": null,
+          "model": null,
+          "activity": "inspecting"
+        }
+      ],
+      "activity": "maintenance",
+      "tags": [
+        "restricted_activity"
+      ],
+      "telemetry": {
+        "ts": "15:33:00",
+        "lat": 22.2535361,
+        "lon": 84.901696,
+        "altitude": 44.9,
+        "speed": 2.01,
+        "heading": 24.5,
+        "battery": 97.6,
+        "zone": "restricted_zone"
+      }
+    },
+    {
+      "frame_id": 19,
+      "ts": "15:34:00",
+      "datetime": "2026-12-09T15:34:00",
+      "mission_id": "M3",
+      "mission_name": "Afternoon patrol",
+      "time_of_day": "day",
+      "location": "restricted_zone",
+      "description": "Maintenance worker in yellow hi-vis vest leaving the restricted zone",
+      "objects": [
+        {
+          "label": "person",
+          "color": "yellow",
+          "make": null,
+          "model": null,
+          "activity": "leaving"
+        }
+      ],
+      "activity": "person_leaving",
+      "tags": [
+        "restricted_activity",
+        "people_leave"
+      ],
+      "telemetry": {
+        "ts": "15:34:00",
+        "lat": 22.2535396,
+        "lon": 84.901661,
+        "altitude": 43.3,
+        "speed": 0.06,
+        "heading": 276.2,
+        "battery": 96.8,
+        "zone": "restricted_zone"
+      }
+    },
+    {
+      "frame_id": 20,
+      "ts": "15:35:00",
+      "datetime": "2026-12-09T15:35:00",
+      "mission_id": "M3",
+      "mission_name": "Afternoon patrol",
+      "time_of_day": "day",
+      "location": "garage",
+      "description": "Garage area clear",
+      "objects": [],
+      "activity": "no_activity",
+      "tags": [
+        "empty"
+      ],
+      "telemetry": {
+        "ts": "15:35:00",
+        "lat": 22.253346,
+        "lon": 84.9006913,
+        "altitude": 46.2,
+        "speed": 1.7,
+        "heading": 257.8,
+        "battery": 96.0,
+        "zone": "garage"
+      }
+    },
+    {
+      "frame_id": 21,
+      "ts": "19:00:00",
+      "datetime": "2026-12-09T19:00:00",
+      "mission_id": "M4",
+      "mission_name": "Evening patrol",
+      "time_of_day": "day",
+      "location": "parking",
+      "description": "Two employees walking to their cars in the parking area",
+      "objects": [
+        {
+          "label": "person",
+          "color": null,
+          "make": null,
+          "model": null,
+          "activity": "walking"
+        },
+        {
+          "label": "person",
+          "color": null,
+          "make": null,
+          "model": null,
+          "activity": "walking"
+        }
+      ],
+      "activity": "people_walking",
+      "tags": [
+        "people_leave"
+      ],
+      "telemetry": {
+        "ts": "19:00:00",
+        "lat": 22.2525647,
+        "lon": 84.9011787,
+        "altitude": 45.7,
+        "speed": 0.0,
+        "heading": 0.0,
+        "battery": 100.0,
+        "zone": "parking"
+      }
+    },
+    {
+      "frame_id": 22,
+      "ts": "19:01:00",
+      "datetime": "2026-12-09T19:01:00",
+      "mission_id": "M4",
+      "mission_name": "Evening patrol",
+      "time_of_day": "day",
+      "location": "parking",
+      "description": "Silver sedan leaving the parking area",
+      "objects": [
+        {
+          "label": "car",
+          "color": "silver",
+          "make": null,
+          "model": null,
+          "activity": "leaving"
+        }
+      ],
+      "activity": "vehicle_leaving",
+      "tags": [
+        "vehicle_leave"
+      ],
+      "telemetry": {
+        "ts": "19:01:00",
+        "lat": 22.2525498,
+        "lon": 84.9011934,
+        "altitude": 43.4,
+        "speed": 0.04,
+        "heading": 137.7,
+        "battery": 99.2,
+        "zone": "parking"
+      }
+    },
+    {
+      "frame_id": 23,
+      "ts": "19:02:00",
+      "datetime": "2026-12-09T19:02:00",
+      "mission_id": "M4",
+      "mission_name": "Evening patrol",
+      "time_of_day": "day",
+      "location": "main_gate",
+      "description": "Silver sedan exiting through the main gate",
+      "objects": [
+        {
+          "label": "car",
+          "color": "silver",
+          "make": null,
+          "model": null,
+          "activity": "leaving"
+        }
+      ],
+      "activity": "vehicle_leaving",
+      "tags": [
+        "vehicle_leave"
+      ],
+      "telemetry": {
+        "ts": "19:02:00",
+        "lat": 22.2530139,
+        "lon": 84.9010049,
+        "altitude": 44.7,
+        "speed": 0.92,
+        "heading": 339.4,
+        "battery": 98.4,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 24,
+      "ts": "19:03:00",
+      "datetime": "2026-12-09T19:03:00",
+      "mission_id": "M4",
+      "mission_name": "Evening patrol",
+      "time_of_day": "day",
+      "location": "main_gate",
+      "description": "Security guard in navy uniform closing the main gate",
+      "objects": [
+        {
+          "label": "person",
+          "color": "navy",
+          "make": null,
+          "model": null,
+          "activity": "closing_gate"
+        }
+      ],
+      "activity": "gate_closed",
+      "tags": [
+        "people_leave"
+      ],
+      "telemetry": {
+        "ts": "19:03:00",
+        "lat": 22.2529989,
+        "lon": 84.9010167,
+        "altitude": 47.9,
+        "speed": 0.03,
+        "heading": 144.0,
+        "battery": 97.6,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 25,
+      "ts": "19:04:00",
+      "datetime": "2026-12-09T19:04:00",
+      "mission_id": "M4",
+      "mission_name": "Evening patrol",
+      "time_of_day": "day",
+      "location": "parking",
+      "description": "Parking area quiet, blue Ford F150 parked for the night",
+      "objects": [
+        {
+          "label": "truck",
+          "color": "blue",
+          "make": "Ford",
+          "model": "F150",
+          "activity": "parked"
+        }
+      ],
+      "activity": "vehicle_parked",
+      "tags": [
+        "blue_truck"
+      ],
+      "telemetry": {
+        "ts": "19:04:00",
+        "lat": 22.2525525,
+        "lon": 84.9011964,
+        "altitude": 46.0,
+        "speed": 0.88,
+        "heading": 159.6,
+        "battery": 96.8,
+        "zone": "parking"
+      }
+    },
+    {
+      "frame_id": 26,
+      "ts": "23:54:00",
+      "datetime": "2026-12-09T23:54:00",
+      "mission_id": "M5",
+      "mission_name": "Night patrol",
+      "time_of_day": "night",
+      "location": "main_gate",
+      "description": "Main gate closed, area dark and empty",
+      "objects": [],
+      "activity": "no_activity",
+      "tags": [
+        "empty"
+      ],
+      "telemetry": {
+        "ts": "23:54:00",
+        "lat": 22.2529931,
+        "lon": 84.9010116,
+        "altitude": 45.0,
+        "speed": 0.0,
+        "heading": 0.0,
+        "battery": 100.0,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 27,
+      "ts": "23:55:00",
+      "datetime": "2026-12-09T23:55:00",
+      "mission_id": "M5",
+      "mission_name": "Night patrol",
+      "time_of_day": "night",
+      "location": "main_gate",
+      "description": "Person in black hoodie approaching the main gate on foot",
+      "objects": [
+        {
+          "label": "person",
+          "color": "black",
+          "make": null,
+          "model": null,
+          "activity": "approaching"
+        }
+      ],
+      "activity": "person_approaching",
+      "tags": [
+        "gate_person",
+        "midnight_event"
+      ],
+      "telemetry": {
+        "ts": "23:55:00",
+        "lat": 22.2529992,
+        "lon": 84.9010149,
+        "altitude": 44.6,
+        "speed": 0.01,
+        "heading": 26.3,
+        "battery": 99.2,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 28,
+      "ts": "23:56:00",
+      "datetime": "2026-12-09T23:56:00",
+      "mission_id": "M5",
+      "mission_name": "Night patrol",
+      "time_of_day": "night",
+      "location": "main_gate",
+      "description": "Person in black hoodie standing near the main gate",
+      "objects": [
+        {
+          "label": "person",
+          "color": "black",
+          "make": null,
+          "model": null,
+          "activity": "standing"
+        }
+      ],
+      "activity": "loitering",
+      "tags": [
+        "gate_person",
+        "midnight_event"
+      ],
+      "telemetry": {
+        "ts": "23:56:00",
+        "lat": 22.2529926,
+        "lon": 84.900991,
+        "altitude": 42.2,
+        "speed": 0.04,
+        "heading": 253.3,
+        "battery": 98.4,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 29,
+      "ts": "23:57:00",
+      "datetime": "2026-12-09T23:57:00",
+      "mission_id": "M5",
+      "mission_name": "Night patrol",
+      "time_of_day": "night",
+      "location": "main_gate",
+      "description": "Person in black hoodie still standing at the main gate, looking at the lock",
+      "objects": [
+        {
+          "label": "person",
+          "color": "black",
+          "make": null,
+          "model": null,
+          "activity": "standing"
+        }
+      ],
+      "activity": "loitering",
+      "tags": [
+        "gate_person",
+        "midnight_event"
+      ],
+      "telemetry": {
+        "ts": "23:57:00",
+        "lat": 22.2530056,
+        "lon": 84.9010038,
+        "altitude": 44.7,
+        "speed": 0.03,
+        "heading": 42.3,
+        "battery": 97.6,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 30,
+      "ts": "23:58:00",
+      "datetime": "2026-12-09T23:58:00",
+      "mission_id": "M5",
+      "mission_name": "Night patrol",
+      "time_of_day": "night",
+      "location": "main_gate",
+      "description": "Person in black hoodie pacing outside the main gate",
+      "objects": [
+        {
+          "label": "person",
+          "color": "black",
+          "make": null,
+          "model": null,
+          "activity": "pacing"
+        }
+      ],
+      "activity": "loitering",
+      "tags": [
+        "gate_person",
+        "midnight_event"
+      ],
+      "telemetry": {
+        "ts": "23:58:00",
+        "lat": 22.2530008,
+        "lon": 84.9009996,
+        "altitude": 47.5,
+        "speed": 0.01,
+        "heading": 219.1,
+        "battery": 96.8,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 31,
+      "ts": "23:59:00",
+      "datetime": "2026-12-09T23:59:00",
+      "mission_id": "M5",
+      "mission_name": "Night patrol",
+      "time_of_day": "night",
+      "location": "main_gate",
+      "description": "Person in black hoodie at the main gate, using a phone",
+      "objects": [
+        {
+          "label": "person",
+          "color": "black",
+          "make": null,
+          "model": null,
+          "activity": "standing"
+        }
+      ],
+      "activity": "loitering",
+      "tags": [
+        "gate_person",
+        "midnight_event"
+      ],
+      "telemetry": {
+        "ts": "23:59:00",
+        "lat": 22.2529914,
+        "lon": 84.9009994,
+        "altitude": 45.1,
+        "speed": 0.02,
+        "heading": 180.9,
+        "battery": 96.0,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 32,
+      "ts": "00:00:00",
+      "datetime": "2026-12-10T00:00:00",
+      "mission_id": "M5",
+      "mission_name": "Night patrol",
+      "time_of_day": "night",
+      "location": "main_gate",
+      "description": "Person in black hoodie still loitering at the main gate after midnight",
+      "objects": [
+        {
+          "label": "person",
+          "color": "black",
+          "make": null,
+          "model": null,
+          "activity": "standing"
+        }
+      ],
+      "activity": "loitering",
+      "tags": [
+        "gate_person",
+        "midnight_event"
+      ],
+      "telemetry": {
+        "ts": "00:00:00",
+        "lat": 22.2530117,
+        "lon": 84.901012,
+        "altitude": 45.3,
+        "speed": 0.04,
+        "heading": 29.7,
+        "battery": 95.2,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 33,
+      "ts": "00:01:00",
+      "datetime": "2026-12-10T00:01:00",
+      "mission_id": "M5",
+      "mission_name": "Night patrol",
+      "time_of_day": "night",
+      "location": "main_gate",
+      "description": "Person in black hoodie loitering at the main gate",
+      "objects": [
+        {
+          "label": "person",
+          "color": "black",
+          "make": null,
+          "model": null,
+          "activity": "standing"
+        }
+      ],
+      "activity": "loitering",
+      "tags": [
+        "gate_person",
+        "midnight_event"
+      ],
+      "telemetry": {
+        "ts": "00:01:00",
+        "lat": 22.2530146,
+        "lon": 84.9010129,
+        "altitude": 43.9,
+        "speed": 0.01,
+        "heading": 29.7,
+        "battery": 94.4,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 34,
+      "ts": "00:02:00",
+      "datetime": "2026-12-10T00:02:00",
+      "mission_id": "M5",
+      "mission_name": "Night patrol",
+      "time_of_day": "night",
+      "location": "restricted_zone",
+      "description": "Person in black hoodie walking along the restricted zone fence",
+      "objects": [
+        {
+          "label": "person",
+          "color": "black",
+          "make": null,
+          "model": null,
+          "activity": "walking"
+        }
+      ],
+      "activity": "suspicious_movement",
+      "tags": [
+        "restricted_activity",
+        "midnight_event"
+      ],
+      "telemetry": {
+        "ts": "00:02:00",
+        "lat": 22.253554,
+        "lon": 84.9016638,
+        "altitude": 46.1,
+        "speed": 1.5,
+        "heading": 48.2,
+        "battery": 93.6,
+        "zone": "restricted_zone"
+      }
+    },
+    {
+      "frame_id": 35,
+      "ts": "00:03:00",
+      "datetime": "2026-12-10T00:03:00",
+      "mission_id": "M5",
+      "mission_name": "Night patrol",
+      "time_of_day": "night",
+      "location": "restricted_zone",
+      "description": "Person in black hoodie climbing the restricted zone fence",
+      "objects": [
+        {
+          "label": "person",
+          "color": "black",
+          "make": null,
+          "model": null,
+          "activity": "climbing"
+        }
+      ],
+      "activity": "intrusion",
+      "tags": [
+        "restricted_activity",
+        "midnight_event"
+      ],
+      "telemetry": {
+        "ts": "00:03:00",
+        "lat": 22.2535492,
+        "lon": 84.90168,
+        "altitude": 44.7,
+        "speed": 0.03,
+        "heading": 107.5,
+        "battery": 92.8,
+        "zone": "restricted_zone"
+      }
+    },
+    {
+      "frame_id": 36,
+      "ts": "00:04:00",
+      "datetime": "2026-12-10T00:04:00",
+      "mission_id": "M5",
+      "mission_name": "Night patrol",
+      "time_of_day": "night",
+      "location": "restricted_zone",
+      "description": "Person in black hoodie inside the restricted zone near the storage shed",
+      "objects": [
+        {
+          "label": "person",
+          "color": "black",
+          "make": null,
+          "model": null,
+          "activity": "intruding"
+        }
+      ],
+      "activity": "intrusion",
+      "tags": [
+        "restricted_activity",
+        "midnight_event"
+      ],
+      "telemetry": {
+        "ts": "00:04:00",
+        "lat": 22.2535557,
+        "lon": 84.9016976,
+        "altitude": 47.1,
+        "speed": 0.03,
+        "heading": 68.3,
+        "battery": 92.0,
+        "zone": "restricted_zone"
+      }
+    },
+    {
+      "frame_id": 37,
+      "ts": "00:05:00",
+      "datetime": "2026-12-10T00:05:00",
+      "mission_id": "M5",
+      "mission_name": "Night patrol",
+      "time_of_day": "night",
+      "location": "parking",
+      "description": "Blue Ford F150 moving in the parking area with headlights off",
+      "objects": [
+        {
+          "label": "truck",
+          "color": "blue",
+          "make": "Ford",
+          "model": "F150",
+          "activity": "moving"
+        }
+      ],
+      "activity": "vehicle_moving",
+      "tags": [
+        "blue_truck",
+        "midnight_event"
+      ],
+      "telemetry": {
+        "ts": "00:05:00",
+        "lat": 22.2525501,
+        "lon": 84.9011772,
+        "altitude": 43.6,
+        "speed": 2.07,
+        "heading": 205.6,
+        "battery": 91.2,
+        "zone": "parking"
+      }
+    },
+    {
+      "frame_id": 38,
+      "ts": "00:06:00",
+      "datetime": "2026-12-10T00:06:00",
+      "mission_id": "M5",
+      "mission_name": "Night patrol",
+      "time_of_day": "night",
+      "location": "main_gate",
+      "description": "Blue Ford F150 leaving through the main gate with headlights off",
+      "objects": [
+        {
+          "label": "truck",
+          "color": "blue",
+          "make": "Ford",
+          "model": "F150",
+          "activity": "leaving"
+        }
+      ],
+      "activity": "vehicle_leaving",
+      "tags": [
+        "blue_truck",
+        "vehicle_leave",
+        "midnight_event"
+      ],
+      "telemetry": {
+        "ts": "00:06:00",
+        "lat": 22.2529999,
+        "lon": 84.9009843,
+        "altitude": 46.5,
+        "speed": 0.9,
+        "heading": 338.4,
+        "battery": 90.4,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 39,
+      "ts": "00:07:00",
+      "datetime": "2026-12-10T00:07:00",
+      "mission_id": "M5",
+      "mission_name": "Night patrol",
+      "time_of_day": "night",
+      "location": "restricted_zone",
+      "description": "Restricted zone clear, storage shed door left open",
+      "objects": [],
+      "activity": "door_open",
+      "tags": [
+        "restricted_activity"
+      ],
+      "telemetry": {
+        "ts": "00:07:00",
+        "lat": 22.2535358,
+        "lon": 84.9016775,
+        "altitude": 42.1,
+        "speed": 1.55,
+        "heading": 50.1,
+        "battery": 89.6,
+        "zone": "restricted_zone"
+      }
+    },
+    {
+      "frame_id": 40,
+      "ts": "00:08:00",
+      "datetime": "2026-12-10T00:08:00",
+      "mission_id": "M5",
+      "mission_name": "Night patrol",
+      "time_of_day": "night",
+      "location": "main_gate",
+      "description": "Main gate area empty",
+      "objects": [],
+      "activity": "no_activity",
+      "tags": [
+        "empty"
+      ],
+      "telemetry": {
+        "ts": "00:08:00",
+        "lat": 22.252982,
+        "lon": 84.9010031,
+        "altitude": 47.6,
+        "speed": 1.55,
+        "heading": 228.4,
+        "battery": 88.8,
+        "zone": "main_gate"
+      }
+    },
+    {
+      "frame_id": 41,
+      "ts": "00:09:00",
+      "datetime": "2026-12-10T00:09:00",
+      "mission_id": "M5",
+      "mission_name": "Night patrol",
+      "time_of_day": "night",
+      "location": "garage",
+      "description": "Garage area dark and empty",
+      "objects": [],
+      "activity": "no_activity",
+      "tags": [
+        "empty"
+      ],
+      "telemetry": {
+        "ts": "00:09:00",
+        "lat": 22.2533443,
+        "lon": 84.9007202,
+        "altitude": 43.5,
+        "speed": 0.83,
+        "heading": 324.1,
+        "battery": 88.0,
+        "zone": "garage"
+      }
+    }
+  ]
+}

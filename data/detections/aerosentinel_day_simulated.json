@@ -1,0 +1,871 @@
+[
+  {
+    "frame_id": 1,
+    "ts": "07:58:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 0,
+    "no_objects": true,
+    "detections": []
+  },
+  {
+    "frame_id": 2,
+    "ts": "07:59:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 0,
+    "no_objects": true,
+    "detections": []
+  },
+  {
+    "frame_id": 3,
+    "ts": "08:00:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 0,
+    "no_objects": true,
+    "detections": []
+  },
+  {
+    "frame_id": 4,
+    "ts": "08:01:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 0,
+    "no_objects": true,
+    "detections": []
+  },
+  {
+    "frame_id": 5,
+    "ts": "08:02:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "person",
+        "attributes": {
+          "color": "navy",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 6,
+    "ts": "08:03:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "truck",
+        "attributes": {
+          "color": "blue",
+          "color_method": "text",
+          "make": "Ford",
+          "model": "F150",
+          "make_model_source": "stated_in_description"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 7,
+    "ts": "08:04:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 2,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "truck",
+        "attributes": {
+          "color": "blue",
+          "color_method": "text",
+          "make": "Ford",
+          "model": "F150",
+          "make_model_source": "stated_in_description"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      },
+      {
+        "label": "person",
+        "attributes": {
+          "color": null,
+          "color_method": null
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 8,
+    "ts": "08:05:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 2,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "person",
+        "attributes": {
+          "color": null,
+          "color_method": null
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      },
+      {
+        "label": "person",
+        "attributes": {
+          "color": null,
+          "color_method": null
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 9,
+    "ts": "12:00:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "van",
+        "attributes": {
+          "color": "white",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 10,
+    "ts": "12:01:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 2,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "van",
+        "attributes": {
+          "color": "white",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      },
+      {
+        "label": "person",
+        "attributes": {
+          "color": null,
+          "color_method": null
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 11,
+    "ts": "12:02:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "truck",
+        "attributes": {
+          "color": "blue",
+          "color_method": "text",
+          "make": "Ford",
+          "model": "F150",
+          "make_model_source": "stated_in_description"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 12,
+    "ts": "12:03:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "person",
+        "attributes": {
+          "color": null,
+          "color_method": null
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 13,
+    "ts": "12:04:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "van",
+        "attributes": {
+          "color": "white",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 14,
+    "ts": "12:05:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "truck",
+        "attributes": {
+          "color": "blue",
+          "color_method": "text",
+          "make": "Ford",
+          "model": "F150",
+          "make_model_source": "stated_in_description"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 15,
+    "ts": "15:30:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 0,
+    "no_objects": true,
+    "detections": []
+  },
+  {
+    "frame_id": 16,
+    "ts": "15:31:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "truck",
+        "attributes": {
+          "color": "blue",
+          "color_method": "text",
+          "make": "Ford",
+          "model": "F150",
+          "make_model_source": "stated_in_description"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 17,
+    "ts": "15:32:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "truck",
+        "attributes": {
+          "color": "blue",
+          "color_method": "text",
+          "make": "Ford",
+          "model": "F150",
+          "make_model_source": "stated_in_description"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 18,
+    "ts": "15:33:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "person",
+        "attributes": {
+          "color": "yellow",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 19,
+    "ts": "15:34:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "person",
+        "attributes": {
+          "color": "yellow",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 20,
+    "ts": "15:35:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 0,
+    "no_objects": true,
+    "detections": []
+  },
+  {
+    "frame_id": 21,
+    "ts": "19:00:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 3,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "person",
+        "attributes": {
+          "color": null,
+          "color_method": null
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      },
+      {
+        "label": "person",
+        "attributes": {
+          "color": null,
+          "color_method": null
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      },
+      {
+        "label": "car",
+        "attributes": {
+          "color": null,
+          "color_method": null
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 22,
+    "ts": "19:01:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "car",
+        "attributes": {
+          "color": "silver",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 23,
+    "ts": "19:02:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "car",
+        "attributes": {
+          "color": "silver",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 24,
+    "ts": "19:03:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "person",
+        "attributes": {
+          "color": "navy",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 25,
+    "ts": "19:04:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "truck",
+        "attributes": {
+          "color": "blue",
+          "color_method": "text",
+          "make": "Ford",
+          "model": "F150",
+          "make_model_source": "stated_in_description"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 26,
+    "ts": "23:54:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 0,
+    "no_objects": true,
+    "detections": []
+  },
+  {
+    "frame_id": 27,
+    "ts": "23:55:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "person",
+        "attributes": {
+          "color": "black",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 28,
+    "ts": "23:56:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "person",
+        "attributes": {
+          "color": "black",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 29,
+    "ts": "23:57:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "person",
+        "attributes": {
+          "color": "black",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 30,
+    "ts": "23:58:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "person",
+        "attributes": {
+          "color": "black",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 31,
+    "ts": "23:59:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "person",
+        "attributes": {
+          "color": "black",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 32,
+    "ts": "00:00:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "person",
+        "attributes": {
+          "color": "black",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 33,
+    "ts": "00:01:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "person",
+        "attributes": {
+          "color": "black",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 34,
+    "ts": "00:02:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "person",
+        "attributes": {
+          "color": "black",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 35,
+    "ts": "00:03:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "person",
+        "attributes": {
+          "color": "black",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 36,
+    "ts": "00:04:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "person",
+        "attributes": {
+          "color": "black",
+          "color_method": "text"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 37,
+    "ts": "00:05:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "truck",
+        "attributes": {
+          "color": "blue",
+          "color_method": "text",
+          "make": "Ford",
+          "model": "F150",
+          "make_model_source": "stated_in_description"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 38,
+    "ts": "00:06:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 1,
+    "no_objects": false,
+    "detections": [
+      {
+        "label": "truck",
+        "attributes": {
+          "color": "blue",
+          "color_method": "text",
+          "make": "Ford",
+          "model": "F150",
+          "make_model_source": "stated_in_description"
+        },
+        "confidence": 1.0,
+        "bbox": null,
+        "track_id": null
+      }
+    ]
+  },
+  {
+    "frame_id": 39,
+    "ts": "00:07:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 0,
+    "no_objects": true,
+    "detections": []
+  },
+  {
+    "frame_id": 40,
+    "ts": "00:08:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 0,
+    "no_objects": true,
+    "detections": []
+  },
+  {
+    "frame_id": 41,
+    "ts": "00:09:00",
+    "frame_number": null,
+    "video_time_s": null,
+    "image_path": null,
+    "mode": "simulated",
+    "object_count": 0,
+    "no_objects": true,
+    "detections": []
+  }
+]

@@ -1,0 +1,11 @@
+# Runtime dependencies for the dashboard (this is what Streamlit Community Cloud installs).
+# Versions are the ones the full test suite passed with on Python 3.12.
+streamlit==1.68.0
+pandas==3.1.2
+numpy==2.5.5
+altair==6.4.0
+opencv-python-headless==5.1.0.95
+python-dotenv==1.2.4
+
+# Not installed on the cloud: YOLO (ultralytics pulls in torch, ~2 GB). The deployed app replays a
+# recorded YOLO run instead (data/samples/). To run YOLO yourself locally:  pip install ultralytics==8.4.231
